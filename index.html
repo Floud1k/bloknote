@@ -61,7 +61,11 @@ button,input,textarea{font-family:inherit;color:inherit}
 .field input::placeholder,.note::placeholder{color:var(--muted);opacity:.8}
 .field:focus-within,.note:focus{outline:2px solid var(--p);outline-offset:1px}
 .field b{font-size:15px;font-weight:700;color:var(--muted)}
-.note{width:100%;box-sizing:border-box;padding:12px 14px;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.5;resize:none}
+.note{width:100%;box-sizing:border-box;padding:12px 14px;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.5;resize:none;min-height:80px;max-height:45vh;field-sizing:content;overflow-wrap:anywhere}
+.ntext{font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.ngrp{font-size:13px;font-weight:700;color:var(--muted);padding:6px 4px 0}
+.cd .nmark{position:absolute;top:5px;right:6px;width:6px;height:6px;border-radius:3px;background:var(--c)}
+.app{overflow-wrap:break-word}
 .lbl{font-size:13px;font-weight:600;color:var(--muted)}
 .nav{display:flex;flex-shrink:0;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:8px 10px 14px}
 .nb{flex:1;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;background:transparent;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
@@ -376,20 +380,22 @@ button{-webkit-tap-highlight-color:transparent}
       <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; flex-direction: column; gap: 10px">
           <textarea id="note" class="note" rows="2" aria-label="Новая заметка" placeholder="Новая заметка: что важно запомнить" value="{{ noteText }}" onChange="{{ onNote }}"></textarea>
-          <button type="button" class="btn pri" disabled="{{ noNoteText }}" onClick="{{ saveNote }}">Сохранить заметку</button>
+          <button type="button" class="btn pri" onClick="{{ saveNote }}">Сохранить заметку</button>
           <sc-if value="{{ cNoNotes }}" hint-placeholder-val="{{ false }}">
             <div class="card muted" style="padding: 14px 16px; font-size: 14px">Заметок пока нет.</div>
           </sc-if>
-          <sc-for list="{{ cNotes }}" as="n" hint-placeholder-count="1">
+          <sc-for list="{{ cNoteGroups }}" as="g" hint-placeholder-count="1">
+          <span class="ngrp">{{ g.title }}</span>
+          <sc-for list="{{ g.items }}" as="n" hint-placeholder-count="1">
             <div class="card" style="padding: 12px 8px 12px 16px; display: flex; align-items: flex-start; gap: 8px">
               <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-                <span style="font-size: 12.5px; font-weight: 700; color: var(--c)">{{ n.d }}</span>
-                <span style="font-size: 15px; line-height: 1.5">{{ n.t }}</span>
+                <span class="ntext">{{ n.t }}</span>
               </div>
               <button type="button" class="ibtn" aria-label="Удалить заметку" onClick="{{ n.del }}" style="width: 40px; height: 40px; border-radius: 12px">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
               </button>
             </div>
+          </sc-for>
           </sc-for>
         </div>
       </sc-if>
@@ -626,6 +632,7 @@ button{-webkit-tap-highlight-color:transparent}
           <sc-if value="{{ c.empty }}" hint-placeholder-val="{{ false }}"><span class="cde"></span></sc-if>
           <sc-if value="{{ c.day }}" hint-placeholder-val="{{ true }}">
             <button type="button" class="cd {{ c.cls }}" aria-pressed="{{ c.on }}" aria-label="Дата: {{ c.aria }}" onClick="{{ c.pick }}" style="{{ c.bg }}">
+              <sc-if value="{{ c.hasNote }}" hint-placeholder-val="{{ false }}"><i class="nmark"></i></sc-if>
               <span>{{ c.n }}</span>
               <span class="dots"><sc-for list="{{ c.dots }}" as="x" hint-placeholder-count="2"><i></i></sc-for><sc-if value="{{ c.more }}" hint-placeholder-val="{{ false }}"><b>+</b></sc-if></span>
             </button>
@@ -657,6 +664,30 @@ button{-webkit-tap-highlight-color:transparent}
             Записать на этот день
           </button>
         </sc-if>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span class="h2">Заметки на этот день</span>
+        <sc-for list="{{ calNotes }}" as="n" hint-placeholder-count="1">
+          <div class="card" style="padding: 12px 8px 12px 16px; display: flex; align-items: flex-start; gap: 8px">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <sc-if value="{{ n.isClient }}" hint-placeholder-val="{{ false }}">
+                <button type="button" onClick="{{ n.open }}" style="align-self: flex-start; border: 0; background: none; padding: 0; text-align: left; font: inherit; font-size: 13px; font-weight: 700; color: var(--c); cursor: pointer">{{ n.name }} →</button>
+              </sc-if>
+              <span class="ntext">{{ n.t }}</span>
+            </div>
+            <sc-if value="{{ n.canDel }}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="ibtn" aria-label="Удалить заметку" onClick="{{ n.del }}" style="width: 40px; height: 40px; border-radius: 12px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </sc-if>
+          </div>
+        </sc-for>
+        <sc-if value="{{ calNoNotes }}" hint-placeholder-val="{{ false }}">
+          <div class="card muted" style="padding: 14px 16px; font-size: 14px">Заметок на этот день нет.</div>
+        </sc-if>
+        <textarea id="calnote" class="note" rows="2" aria-label="Заметка на этот день" placeholder="Заметка на этот день: планы, мысли, напоминания" value="{{ calNoteText }}" onChange="{{ onCalNote }}"></textarea>
+        <button type="button" class="btn sec" onClick="{{ addCalNote }}">Добавить заметку</button>
       </div>
     </div>
   </sc-if>
@@ -1245,7 +1276,7 @@ class Component extends DCLogic {
       try { this._saved = JSON.parse(window.localStorage.getItem('psy-data') || '{}') || {}; } catch (e) { this._saved = {}; }
     }
     const s = Object.assign({}, this._saved, this.state || {});
-    const KEYS = ['clients', 'sessions', 'nid', 'exp', 'rate', 'base', 'slots', 'services'];
+    const KEYS = ['clients', 'sessions', 'nid', 'exp', 'rate', 'base', 'slots', 'services', 'dnotes'];
     const set = (p) => {
       this.setState(p);
       try {
@@ -1331,8 +1362,29 @@ class Component extends DCLogic {
       return { key: keyOf(d), wd: WD[w], n: d.getDate(), mon: MG[d.getMonth()], dm: dm, full: WF[w], short: WD[w] + ', ' + dm, rel: rel };
     };
     const DAYS = [0, 1, 2, 3, 4, 5, 6].map(dinfo);
+    const dayLabel = (key) => {
+      const off = diffOf(key);
+      if (off === 0) return 'Сегодня';
+      if (off === -1) return 'Вчера';
+      const di = dinfo(off);
+      const y = +String(key).slice(0, 4);
+      return di.full + ', ' + di.dm + (y !== T0.getFullYear() ? ' ' + y : '');
+    };
     const todayStr = DAYS[0].n + ' ' + DAYS[0].mon;
-    const clients = s.clients || [];
+    let clients = s.clients || [];
+    // Старые заметки хранили только «25 ноября» — добавляем полную дату (год угадываем) и id.
+    const guessNoteDate = (d) => {
+      const m = /(\d{1,2})\s+([а-яё]+)/i.exec(String(d || ''));
+      const mi = m ? MG.indexOf(m[2].toLowerCase()) : -1;
+      if (mi < 0) return keyOf(T0);
+      const y = mi > T0.getMonth() ? T0.getFullYear() - 1 : T0.getFullYear();
+      return keyOf(new Date(y, mi, +m[1]));
+    };
+    let notesFixed = false;
+    if (clients.some((c) => (c.notes || []).some((n) => !n.date || !n.id))) {
+      clients = clients.map((c) => Object.assign({}, c, { notes: (c.notes || []).map((n, i) => (n.date && n.id ? n : Object.assign({}, n, { date: n.date || guessNoteDate(n.d), id: n.id || 'o' + c.id + '-' + i }))) }));
+      notesFixed = true;
+    }
     const cmap = {};
     clients.forEach((c) => { cmap[c.id] = c; });
 
@@ -1381,7 +1433,8 @@ class Component extends DCLogic {
       }
     });
     if (added.length) { sessions = sessions.concat(added); dirty = true; }
-    if (dirty) set({ sessions: sessions, exp: exps, nid: nidNow });
+    if (notesFixed) dirty = true;
+    if (dirty) set({ clients: clients, sessions: sessions, exp: exps, nid: nidNow });
 
     const nowD = new Date();
     const nowMin = nowD.getHours() * 60 + nowD.getMinutes();
@@ -1668,6 +1721,10 @@ class Component extends DCLogic {
     const calDays = new Date(calY, calMo + 1, 0).getDate();
     const calLead = (new Date(calY, calMo, 1).getDay() + 6) % 7;
     const calSelKey = s.calSel && s.calSel.slice(0, 7) === calM ? s.calSel : (calM === curMKey ? DAYS[0].key : calM + '-01');
+    const dnotes = s.dnotes || [];
+    const noteDates = {};
+    dnotes.forEach((n) => { noteDates[n.date] = true; });
+    clients.forEach((c) => (c.notes || []).forEach((n) => { if (n.date) noteDates[n.date] = true; }));
     const byDate = {};
     enriched.forEach((e) => { (byDate[e.date] = byDate[e.date] || []).push(e); });
     const calCells = [];
@@ -1689,6 +1746,7 @@ class Component extends DCLogic {
         cls: (off < 0 ? 'past' : '') + (off === 0 ? ' today' : ''),
         bg: n === 0 ? '' : 'background: color-mix(in srgb, var(--p) ' + (n === 1 ? 16 : n <= 3 ? 30 : 46) + '%, var(--card))',
         dots: list.slice(0, 4).map(() => ({})),
+        hasNote: !!noteDates[key],
         more: n > 4,
         aria: d + ' ' + MG[calMo] + (n ? ', записей: ' + n : ''),
         pick: () => set({ calSel: key })
@@ -1717,6 +1775,13 @@ class Component extends DCLogic {
         open: () => set({ act: e.id, actArm: false })
       };
     });
+    const calNotes = dnotes.filter((n) => n.date === calSelKey).map((n) => ({
+      isClient: false, canDel: true, name: '', t: n.t,
+      del: () => set({ dnotes: dnotes.filter((x) => x.id !== n.id) })
+    }));
+    clients.forEach((c) => (c.notes || []).forEach((n) => {
+      if (n.date === calSelKey) calNotes.push({ isClient: true, canDel: false, name: c.name, t: n.t, open: () => go('client', { sel: c.id, ctab: 'notes', noteText: '' }), del: () => {} });
+    }));
     const hoursOf = (n) => (Math.round(n * 50 / 60 * 10) / 10).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
 
     const order = ['today', 'clients', 'money', 'time'];    const swReset = () => {
@@ -1917,6 +1982,17 @@ class Component extends DCLogic {
       calNoRows: calRows.length === 0,
       calCanBook: calSelOff >= 0 && calSelOff <= HORIZON,
       calBook: () => openNew({ nd: calSelOff }),
+      calNotes: calNotes,
+      calNoNotes: calNotes.length === 0,
+      calNoteText: s.calNote || '',
+      onCalNote: (ev) => set({ calNote: ev.target.value }),
+      addCalNote: () => {
+        const el = document.getElementById('calnote');
+        const tx = ((el && el.value) || s.calNote || '').trim();
+        if (!tx) return;
+        if (el) el.value = '';
+        set({ dnotes: dnotes.concat([{ id: 'd' + Date.now(), date: calSelKey, t: tx }]), calNote: '' });
+      },
       showNav: screen !== 'new',
       navT: navOn('today'),
       navC: navOn('clients'),
@@ -1966,11 +2042,15 @@ class Component extends DCLogic {
       cOwes: isF(sel.name) ? 'должна' : 'должен',
       cHistory: cHistory,
       cNoHistory: cHistory.length === 0,
-      cNotes: sel.notes.map((n, i) => ({
-        d: n.d,
-        t: n.t,
-        del: () => set({ clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { notes: c.notes.filter((x, j) => j !== i) }) : c)) })
-      })),
+      cNoteGroups: (() => {
+        const groups = [];
+        (sel.notes || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).forEach((n) => {
+          let g = groups[groups.length - 1];
+          if (!g || g.date !== n.date) { g = { date: n.date, title: dayLabel(n.date), items: [] }; groups.push(g); }
+          g.items.push({ t: n.t, del: () => set({ clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { notes: c.notes.filter((x) => x.id !== n.id) }) : c)) }) });
+        });
+        return groups;
+      })(),
       cTabs: [{ key: 'hist', name: 'История' }, { key: 'notes', name: 'Заметки · ' + sel.notes.length }].map((x) => ({
         name: x.name,
         on: x.key === ctab,
@@ -1983,10 +2063,12 @@ class Component extends DCLogic {
       noNoteText: !noteText.trim(),
       onNote: (ev) => set({ noteText: ev.target.value }),
       saveNote: () => {
-        const tx = noteText.trim();
+        const el = document.getElementById('note');
+        const tx = ((el && el.value) || noteText).trim();
         if (!tx) return;
+        if (el) el.value = '';
         set({
-          clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { notes: [{ d: todayStr, t: tx }].concat(c.notes) }) : c)),
+          clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { notes: [{ id: 'n' + Date.now(), date: DAYS[0].key, d: todayStr, t: tx }].concat(c.notes || []) }) : c)),
           noteText: ''
         });
       },

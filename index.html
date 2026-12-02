@@ -287,7 +287,7 @@ button{-webkit-tap-highlight-color:transparent}
       </div>
       <div class="field">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
-        <input type="text" aria-label="Поиск клиента" placeholder="Найти по имени" value="{{ q }}" onChange="{{ onQ }}">
+        <input enterkeyhint="done" type="text" aria-label="Поиск клиента" placeholder="Найти по имени" value="{{ q }}" onChange="{{ onQ }}">
       </div>
       <div class="seg">
         <sc-for list="{{ filters }}" as="f" hint-placeholder-count="2">
@@ -381,6 +381,13 @@ button{-webkit-tap-highlight-color:transparent}
         <div style="display: flex; flex-direction: column; gap: 10px">
           <textarea id="note" class="note" rows="2" aria-label="Новая заметка" placeholder="Новая заметка: что важно запомнить" value="{{ noteText }}" onChange="{{ onNote }}"></textarea>
           <button type="button" class="btn pri" onClick="{{ saveNote }}">Сохранить заметку</button>
+          <sc-if value="{{ cHasNoteDates }}" hint-placeholder-val="{{ false }}">
+            <div class="hs" style="padding-top: 4px">
+              <sc-for list="{{ cNoteDates }}" as="ndt" hint-placeholder-count="3">
+                <button type="button" class="opt" aria-pressed="{{ ndt.on }}" onClick="{{ ndt.pick }}" style="min-height: 40px; padding: 0 14px; font-size: 14px">{{ ndt.name }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
           <sc-if value="{{ cNoNotes }}" hint-placeholder-val="{{ false }}">
             <div class="card muted" style="padding: 14px 16px; font-size: 14px">Заметок пока нет.</div>
           </sc-if>
@@ -487,7 +494,7 @@ button{-webkit-tap-highlight-color:transparent}
           <div style="display: flex; flex-direction: column; gap: 8px">
             <label for="rate" class="lbl">Ставка налога, впишите свою</label>
             <div class="field">
-              <input id="rate" type="text" value="{{ rateStr }}" onChange="{{ onRate }}">
+              <input enterkeyhint="done" id="rate" type="text" value="{{ rateStr }}" onChange="{{ onRate }}">
               <b>%</b>
             </div>
           </div>
@@ -530,7 +537,7 @@ button{-webkit-tap-highlight-color:transparent}
               <textarea class="tarea" rows="2" aria-label="Название траты" value="{{ x.name }}" onChange="{{ x.onName }}"></textarea>
               <div style="display: flex; gap: 8px; align-items: center">
                 <div class="field" style="flex: 1; min-width: 0; min-height: 46px; padding: 0 12px">
-                  <input type="text" aria-label="Сумма траты, BYN" value="{{ x.amount }}" placeholder="0" onChange="{{ x.onAmt }}" style="font-size: 16px">
+                  <input enterkeyhint="done" type="text" aria-label="Сумма траты, BYN" value="{{ x.amount }}" placeholder="0" onChange="{{ x.onAmt }}" style="font-size: 16px">
                   <b>BYN</b>
                 </div>
                 <button type="button" class="ibtn" aria-label="Удалить трату" onClick="{{ x.remove }}" style="width: 46px; height: 46px">
@@ -548,7 +555,7 @@ button{-webkit-tap-highlight-color:transparent}
           </div>
           <textarea class="tarea" rows="2" aria-label="Название новой траты" placeholder="На что потратили" value="{{ newName }}" onChange="{{ onNewName }}"></textarea>
           <div class="field">
-            <input type="text" aria-label="Сумма новой траты" value="{{ newAmt }}" placeholder="Сколько" onChange="{{ onNewAmt }}">
+            <input enterkeyhint="done" type="text" aria-label="Сумма новой траты" value="{{ newAmt }}" placeholder="Сколько" onChange="{{ onNewAmt }}">
             <b>BYN</b>
           </div>
           <button type="button" class="btn pri" disabled="{{ noNewName }}" onClick="{{ addExp }}">Добавить трату</button>
@@ -708,7 +715,7 @@ button{-webkit-tap-highlight-color:transparent}
           </sc-for>
         </div>
         <div class="field">
-          <input type="text" aria-label="Новый клиент, имя" value="{{ nCustom }}" placeholder="Или впишите нового клиента" onChange="{{ onCustom }}" style="font-size: 16px">
+          <input enterkeyhint="done" type="text" aria-label="Новый клиент, имя" value="{{ nCustom }}" placeholder="Или впишите нового клиента" onChange="{{ onCustom }}" style="font-size: 16px">
         </div>
         <button type="button" class="sws" role="switch" aria-checked="{{ nRepeat }}" onClick="{{ toggleRepeat }}" style="padding-top: 10px; padding-bottom: 10px">
           <span style="display: flex; flex-direction: column; gap: 2px"><span>Постоянный клиент</span><span class="muted" style="font-size: 13px; font-weight: 500">Запись будет повторяться каждую неделю в это же время</span></span>
@@ -728,7 +735,7 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
         <div style="display: flex; gap: 8px">
           <div class="field" style="flex: 1; min-width: 0; min-height: 48px">
-            <input type="text" aria-label="Новая услуга" value="{{ nSvcNew }}" placeholder="Новая услуга" onChange="{{ onSvcNew }}" style="font-size: 15px">
+            <input enterkeyhint="done" type="text" aria-label="Новая услуга" value="{{ nSvcNew }}" placeholder="Или впишите услугу — она запомнится" onChange="{{ onSvcNew }}" style="font-size: 15px">
           </div>
           <button type="button" class="btn sec" onClick="{{ addSvc }}" style="min-height: 48px; padding: 0 16px; font-size: 15px">Добавить</button>
         </div>
@@ -753,7 +760,7 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
         <div style="display: flex; gap: 8px">
           <div class="field" style="flex: 1; min-width: 0; min-height: 48px">
-            <input type="text" aria-label="Своё время" value="{{ nCT }}" placeholder="Своё время, например 16:15" onChange="{{ onCT }}" style="font-size: 15px">
+            <input enterkeyhint="done" type="text" aria-label="Своё время" value="{{ nCT }}" placeholder="Своё время, например 16:15" onChange="{{ onCT }}" style="font-size: 15px">
           </div>
           <button type="button" class="btn sec" onClick="{{ addCT }}" style="min-height: 48px; padding: 0 16px; font-size: 15px">Добавить</button>
         </div>
@@ -768,7 +775,7 @@ button{-webkit-tap-highlight-color:transparent}
       <div style="display: flex; flex-direction: column; gap: 10px">
         <div class="step"><i>4</i><span class="h2">Сумма и оплата</span></div>
         <div class="field">
-          <input type="text" aria-label="Сумма" value="{{ nPrice }}" onChange="{{ onPrice }}" style="font-size: 22px; font-weight: 700">
+          <input enterkeyhint="done" type="text" aria-label="Сумма" value="{{ nPrice }}" onChange="{{ onPrice }}" style="font-size: 22px; font-weight: 700">
           <b>BYN</b>
         </div>
         <div class="seg">
@@ -872,7 +879,7 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
         <span class="muted" style="font-size: 13px; line-height: 1.45; padding: 0 4px">Откроется Telegram с готовым сообщением. Отправьте его — автор пришлёт реквизиты, а после оплаты ключ.</span>
       </sc-if>      <span class="lbl" style="padding: 8px 4px 0">Уже есть ключ?</span>
-      <div class="field"><input id="lickey" type="text" aria-label="Ключ доступа" placeholder="Вставьте ключ BLK-…" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size: 15px"></div>
+      <div class="field"><input enterkeyhint="done" id="lickey" type="text" aria-label="Ключ доступа" placeholder="Вставьте ключ BLK-…" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size: 15px"></div>
       <button type="button" class="btn pri" disabled="{{ licBusy }}" onClick="{{ activate }}">Активировать</button>
       <sc-if value="{{ licHasMsg }}" hint-placeholder-val="{{ false }}">
         <span style="font-size: 13.5px; font-weight: 600; line-height: 1.45; color: {{ licMsgColor }}">{{ licMsg }}</span>
@@ -918,7 +925,7 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
         <span class="muted" style="font-size: 13px; line-height: 1.45; padding: 0 4px">Откроется Telegram с готовым сообщением. Отправьте его — автор пришлёт реквизиты, а после оплаты ключ.</span>
       </sc-if>      <span class="lbl" style="padding: 8px 4px 0">Ввести ключ</span>
-      <div class="field"><input id="lickey" type="text" aria-label="Ключ доступа" placeholder="Вставьте ключ BLK-…" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size: 15px"></div>
+      <div class="field"><input enterkeyhint="done" id="lickey" type="text" aria-label="Ключ доступа" placeholder="Вставьте ключ BLK-…" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size: 15px"></div>
       <button type="button" class="btn pri" disabled="{{ licBusy }}" onClick="{{ activate }}">Активировать</button>
       <sc-if value="{{ licHasMsg }}" hint-placeholder-val="{{ false }}">
         <span style="font-size: 13.5px; font-weight: 600; line-height: 1.45; padding: 0 4px; color: {{ licMsgColor }}">{{ licMsg }}</span>
@@ -938,8 +945,8 @@ button{-webkit-tap-highlight-color:transparent}
       <span class="muted" style="font-size: 13.5px; line-height: 1.45; padding: 0 4px">Раз в сутки данные сами сохраняются в ваш аккаунт Google, если в настройках телефона включено резервное копирование. Чтобы перенести данные на другой телефон или подстраховаться, сохраните копию в файл.</span>
 
       <span class="lbl" style="padding: 8px 4px 0">Сохранить копию в файл</span>
-      <div class="field"><input id="bkp1" type="password" aria-label="Пароль для копии" placeholder="Придумайте пароль" autocomplete="new-password"></div>
-      <div class="field"><input id="bkp2" type="password" aria-label="Повторите пароль" placeholder="Повторите пароль" autocomplete="new-password"></div>
+      <div class="field"><input enterkeyhint="done" id="bkp1" type="password" aria-label="Пароль для копии" placeholder="Придумайте пароль" autocomplete="new-password"></div>
+      <div class="field"><input enterkeyhint="done" id="bkp2" type="password" aria-label="Повторите пароль" placeholder="Повторите пароль" autocomplete="new-password"></div>
       <button type="button" class="btn pri" disabled="{{ bkBusy }}" onClick="{{ bkExport }}">Сохранить копию</button>
 
       <span class="lbl" style="padding: 12px 4px 0">Восстановить из файла</span>
@@ -949,7 +956,7 @@ button{-webkit-tap-highlight-color:transparent}
       </label>
       <sc-if value="{{ bkHasFile }}" hint-placeholder-val="{{ false }}">
         <span style="font-size: 14px; font-weight: 600; padding: 0 4px; word-break: break-all">Файл: {{ bkFile }}</span>
-        <div class="field"><input id="bkp3" type="password" aria-label="Пароль от копии" placeholder="Пароль от копии" autocomplete="off"></div>
+        <div class="field"><input enterkeyhint="done" id="bkp3" type="password" aria-label="Пароль от копии" placeholder="Пароль от копии" autocomplete="off"></div>
         <button type="button" class="btn sec" disabled="{{ bkBusy }}" onClick="{{ bkRestore }}">{{ bkRestoreLabel }}</button>
       </sc-if>
       <sc-if value="{{ bkHasMsg }}" hint-placeholder-val="{{ false }}">
@@ -1459,7 +1466,7 @@ class Component extends DCLogic {
       return { label: wkLabel(w), prevOff: w <= 0, nextOff: (w + 1) * 7 > HORIZON, prev: () => { if (w > 0) setDay((w - 1) * 7); }, next: () => { if ((w + 1) * 7 <= HORIZON) setDay((w + 1) * 7); } };
     };
     const go = (sc, extra) => set(Object.assign({ screen: sc, themeOpen: false, dir: rank[sc] >= rank[screen] ? 'sl' : 'sr' }, extra || {}));
-    const openClient = (id) => go('client', { sel: id, noteText: '', ctab: 'hist' });
+    const openClient = (id) => go('client', { sel: id, noteText: '', ctab: 'hist', nflt: null });
     const openNew = (patch) => go('new', Object.assign({ nc: null, ncu: '', nd: sd, nt: null, np: '80', npay: 'cash', nrep: false, nsv: null, svArm: null, svcNew: '', ed: null, nfrom: screen === 'new' ? (s.nfrom || 'today') : screen }, patch || {}));
     const nFrom = ['today', 'clients', 'client', 'cal'].indexOf(s.nfrom) >= 0 ? s.nfrom : 'today';
     const leaveNew = () => go(nFrom, { ed: null });
@@ -1633,7 +1640,7 @@ class Component extends DCLogic {
       try { clearTimeout(this._flashT); } catch (e) {}
       set({
         clients: nextClients,
-        services: nsv ? SERVICES.map((x) => (x.name === nsv ? { name: x.name, price: num(np) } : x)) : SERVICES,
+        services: !nsv ? SERVICES : (SERVICES.some((x) => x.name === nsv) ? SERVICES.map((x) => (x.name === nsv ? { name: x.name, price: num(np) } : x)) : SERVICES.concat([{ name: nsv, price: num(np) }])),
         sessions: nextSessions,
         nid: nid,
         screen: nFrom,
@@ -2042,9 +2049,17 @@ class Component extends DCLogic {
       cOwes: isF(sel.name) ? 'должна' : 'должен',
       cHistory: cHistory,
       cNoHistory: cHistory.length === 0,
+      cHasNoteDates: (sel.notes || []).length > 1,
+      cNoteDates: (() => {
+        const cnt = {};
+        (sel.notes || []).forEach((n) => { cnt[n.date] = (cnt[n.date] || 0) + 1; });
+        const short = (key) => { const off = diffOf(key); if (off === 0) return 'Сегодня'; if (off === -1) return 'Вчера'; const di = dinfo(off); return di.n + ' ' + MS[+key.slice(5, 7) - 1].toLowerCase() + (+key.slice(0, 4) !== T0.getFullYear() ? ' ' + key.slice(0, 4) : ''); };
+        const dates = Object.keys(cnt).sort().reverse();
+        return [{ name: 'Все · ' + (sel.notes || []).length, on: !s.nflt, pick: () => set({ nflt: null }) }].concat(dates.map((k) => ({ name: short(k) + ' · ' + cnt[k], on: s.nflt === k, pick: () => set({ nflt: s.nflt === k ? null : k }) })));
+      })(),
       cNoteGroups: (() => {
         const groups = [];
-        (sel.notes || []).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).forEach((n) => {
+        (sel.notes || []).filter((n) => !s.nflt || n.date === s.nflt).slice().sort((a, b) => String(b.date || '').localeCompare(String(a.date || ''))).forEach((n) => {
           let g = groups[groups.length - 1];
           if (!g || g.date !== n.date) { g = { date: n.date, title: dayLabel(n.date), items: [] }; groups.push(g); }
           g.items.push({ t: n.t, del: () => set({ clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { notes: c.notes.filter((x) => x.id !== n.id) }) : c)) }) });
@@ -2195,7 +2210,7 @@ class Component extends DCLogic {
       nServices: SERVICES.map((x) => ({
         name: x.name,
         on: x.name === nsv,
-        pick: () => set(nsv === x.name ? { nsv: null, svArm: null } : Object.assign({ nsv: x.name, svArm: null }, x.price ? { np: String(x.price) } : {})),
+        pick: () => set(nsv === x.name ? { nsv: null, svArm: null, svcNew: '' } : Object.assign({ nsv: x.name, svArm: null, svcNew: '' }, x.price ? { np: String(x.price) } : {})),
         xcls: s.svArm === x.name ? 'arm' : '',
         xl: s.svArm === x.name ? 'Удалить?' : '✕',
         del: () => {
@@ -2205,7 +2220,12 @@ class Component extends DCLogic {
       })),
       nNoServices: SERVICES.length === 0,
       nSvcNew: s.svcNew || '',
-      onSvcNew: (ev) => set({ svcNew: ev.target.value }),
+      onSvcNew: (ev) => {
+        const v = ev.target.value;
+        const n = v.trim();
+        const ex = n ? SERVICES.filter((y) => y.name.toLowerCase() === n.toLowerCase())[0] : null;
+        set(Object.assign({ svcNew: v, svArm: null }, n ? { nsv: ex ? ex.name : n } : {}, ex && ex.price ? { np: String(ex.price) } : {}));
+      },
       addSvc: () => {
         const n = (s.svcNew || '').trim();
         if (!n) return;
@@ -2309,6 +2329,8 @@ class Component extends DCLogic {
     }
   }
   ['click','change','pointerdown','pointermove','pointerup','pointercancel'].forEach((t)=>root.addEventListener(t,dispatch));
+  // Enter в однострочном поле — просто закрыть клавиатуру (значение сохранится через change)
+  root.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&e.target&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();}});
   psyRestoreFromPrefs().catch(()=>{}).then(()=>psyLicInit()).catch(()=>{}).then(()=>{
   comp._render();
   if(comp.componentDidMount)comp.componentDidMount();

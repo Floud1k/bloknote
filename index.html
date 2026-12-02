@@ -6,12 +6,12 @@
 <meta name="theme-color" content="#111316">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Блокнот">
+<meta name="apple-mobile-web-app-title" content="Записи">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Блокнот психолога</title>
+<title>Записи — блокнот психолога</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 sc-if,sc-for{display:contents}
@@ -1067,12 +1067,12 @@ async function psyDecrypt(fileText, pass) {
 async function psySaveFile(name, text) {
   if (psyIsNative) {
     const r = await psyPlugin('Filesystem').writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' });
-    await psyPlugin('Share').share({ title: 'Резервная копия Блокнота', files: [r.uri], dialogTitle: 'Куда сохранить копию' });
+    await psyPlugin('Share').share({ title: 'Резервная копия «Записей»', files: [r.uri], dialogTitle: 'Куда сохранить копию' });
     return;
   }
   try {
     const file = new File([text], name, { type: 'application/json' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Резервная копия Блокнота' }); return; }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Резервная копия «Записей»' }); return; }
   } catch (e) { if (e && e.name === 'AbortError') throw new Error('cancel'); }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -1113,7 +1113,7 @@ class Component extends DCLogic {
     this.flashFor('Ключ активирован. Доступ до ' + psyDayStr(v.until) + ' включительно.');
   }
   async shareDev() {
-    const text = 'Блокнот психолога. Код устройства: ' + psyLic.dev;
+    const text = 'Приложение «Записи». Код устройства: ' + psyLic.dev;
     try {
       if (psyIsNative) { await psyPlugin('Share').share({ text: text, dialogTitle: 'Отправить код устройства' }); return; }
       if (navigator.share) { await navigator.share({ text: text }); return; }
@@ -1155,7 +1155,7 @@ class Component extends DCLogic {
     try {
       const c = await U.canInstall();
       if (!c.allowed) {
-        this.setState({ updMsg: 'Разрешите «Блокноту» устанавливать приложения, вернитесь сюда и нажмите «Обновить» ещё раз.' });
+        this.setState({ updMsg: 'Разрешите приложению «Записи» устанавливать приложения, вернитесь сюда и нажмите «Обновить» ещё раз.' });
         await U.openInstallSettings();
         return;
       }
@@ -1180,7 +1180,7 @@ class Component extends DCLogic {
       const text = await psyEncrypt(payload, p1);
       const d = new Date();
       const p = (n) => (n < 10 ? '0' + n : '' + n);
-      const name = 'bloknot-kopiya-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.json';
+      const name = 'zapisi-kopiya-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.json';
       await psySaveFile(name, text);
       ['bkp1', 'bkp2'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ''; });
       this.setState({ bkBusy: false, bkMsg: 'Копия готова: ' + name + '. Запомните пароль — без него копию не открыть.', bkErr: false });
@@ -1210,7 +1210,7 @@ class Component extends DCLogic {
     let obj = null;
     try { obj = JSON.parse(await psyDecrypt(this._bkText, pass)); }
     catch (e) {
-      this.setState({ bkBusy: false, bkArm: false, bkErr: true, bkMsg: e && e.message === 'format' ? 'Это не файл копии Блокнота' : 'Неверный пароль или файл повреждён' });
+      this.setState({ bkBusy: false, bkArm: false, bkErr: true, bkMsg: e && e.message === 'format' ? 'Это не файл резервной копии «Записей»' : 'Неверный пароль или файл повреждён' });
       return;
     }
     if (!obj || !obj.data || typeof obj.data !== 'object') { this.setState({ bkBusy: false, bkArm: false, bkErr: true, bkMsg: 'В файле нет данных' }); return; }
@@ -1869,7 +1869,7 @@ class Component extends DCLogic {
         return list.map((p) => {
           const perMonth = Math.round(p.price / p.months * 10) / 10;
           const save = monthly && p.months > 1 ? Math.round((1 - p.price / (monthly * p.months)) * 100) : 0;
-          const msg = 'Здравствуйте! Хочу подписку на Блокнот психолога: ' + p.title + ' (' + fmt(p.price) + ' BYN). Код устройства: ' + psyLic.dev;
+          const msg = 'Здравствуйте! Хочу подписку на «Записи»: ' + p.title + ' (' + fmt(p.price) + ' BYN). Код устройства: ' + psyLic.dev;
           return {
             title: p.title,
             price: fmt(p.price) + ' BYN',

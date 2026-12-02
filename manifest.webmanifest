@@ -1,6 +1,6 @@
 {
-  "name": "Блокнот психолога",
-  "short_name": "Блокнот",
+  "name": "Записи — блокнот психолога",
+  "short_name": "Записи",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",

@@ -95,6 +95,19 @@ button,input,textarea{font-family:inherit;color:inherit}
 .sws[aria-checked="true"] .trk{background:var(--p);justify-content:flex-end}
 .sws[aria-checked="true"] .trk i{background:var(--pt)}
 .step{display:flex;align-items:center;gap:10px}
+.win-a{animation:winA .4s cubic-bezier(.2,.9,.3,1)}
+.win-b{animation:winB .4s cubic-bezier(.2,.9,.3,1)}
+@keyframes winA{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes winB{from{opacity:0;transform:translateY(28px) scale(.95)}to{opacity:1;transform:none}}
+.emo{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:21px;flex-shrink:0}
+.hrow{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 12px}
+.hcats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.hcat{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:11.5px;font-weight:700;cursor:pointer;min-width:0}
+.hcat .emo{width:38px;height:38px;font-size:20px;border-radius:12px}
+.hcat[aria-pressed="true"]{border:2px solid var(--p);background:var(--m)}
+.hbar{height:10px;border-radius:5px;background:rgba(255,255,255,.28);overflow:hidden}
+.hbar i{display:block;height:100%;border-radius:5px;background:currentColor}
+.field input.hamt{width:100%;border:0;outline:0;background:transparent;color:var(--ink);font-family:Comfortaa,"Golos Text",sans-serif;font-size:40px;font-weight:700;text-align:center}
 .plan{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:14px 14px 13px;text-align:left;cursor:pointer;color:var(--ink);box-sizing:border-box}
 .plan.best{border:2px solid var(--p)}
 .plan .pt{font-size:14px;font-weight:700;color:var(--muted)}
@@ -147,7 +160,7 @@ button{-webkit-tap-highlight-color:transparent}
 </head>
 <body>
 <div id="root"></div>
-<template id="tpl"><div class="app" data-theme="{{ theme }}" onPointerDown="{{ swDown }}" onPointerMove="{{ swMove }}" onPointerUp="{{ swUp }}" onPointerCancel="{{ swUp }}">
+<template id="tpl"><div class="app {{ modeAnim }}" data-theme="{{ theme }}" onPointerDown="{{ swDown }}" onPointerMove="{{ swMove }}" onPointerUp="{{ swUp }}" onPointerCancel="{{ swUp }}">
 
   <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
     <div data-k="today" class="scroll {{ slide }}">
@@ -327,7 +340,7 @@ button{-webkit-tap-highlight-color:transparent}
         <button type="button" class="ibtn" aria-label="Назад к клиентам" onClick="{{ goClients }}">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
         </button>
-        <span class="chip info">{{ cMode }}</span>
+        <button type="button" class="chip info" onClick="{{ toggleCMode }}" aria-label="Формат встреч: {{ cMode }}, нажмите чтобы сменить" style="border: 0; cursor: pointer; font-size: 14px; padding: 8px 12px">{{ cMode }} ⇄</button>
       </div>
 
       <div style="display: flex; flex-direction: column; gap: 6px">
@@ -699,6 +712,121 @@ button{-webkit-tap-highlight-color:transparent}
     </div>
   </sc-if>
 
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ false }}">
+    <div data-k="h" class="scroll {{ slide }}">
+      <div class="hdr">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="kick">Домашний режим</span>
+          <span class="ttl">Мои траты</span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button type="button" class="ibtn" aria-label="Настройки" aria-expanded="{{ themeOpen }}" onClick="{{ toggleTheme }}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></button>
+          <button type="button" class="ibtn acc" aria-label="Добавить трату" onClick="{{ openHAdd }}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button type="button" class="wkb" aria-label="Предыдущий месяц" onClick="{{ hPrevM }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span style="flex: 1; text-align: center; font-size: 15px; font-weight: 700">{{ hMonth }}</span>
+        <button type="button" class="wkb" aria-label="Следующий месяц" disabled="{{ hIsCur }}" onClick="{{ hNextM }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="tile" style="background: var(--p); color: var(--pt); padding: 18px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 14px; font-weight: 600; opacity: .85">{{ hSpentLabel }}</span>
+        <span class="disp" style="font-size: 38px; line-height: 1.05">{{ hTotal }} BYN</span>
+        <sc-if value="{{ hHasBudget }}" hint-placeholder-val="{{ false }}">
+          <div class="hbar"><i style="{{ hBarStyle }}"></i></div>
+          <span style="font-size: 13.5px; font-weight: 600; opacity: .9">{{ hBudgetText }}</span>
+        </sc-if>
+        <sc-if value="{{ hNoBudget }}" hint-placeholder-val="{{ true }}">
+          <span style="font-size: 13px; font-weight: 600; opacity: .8">Бюджет на месяц можно задать во вкладке «Обзор»</span>
+        </sc-if>
+      </div>
+      <sc-if value="{{ hEmpty }}" hint-placeholder-val="{{ false }}">
+        <div class="card muted" style="padding: 18px 16px; font-size: 15px; line-height: 1.5; text-align: center">Пока пусто 🙂<br>Нажмите «+», чтобы добавить первую трату</div>
+      </sc-if>
+      <sc-for list="{{ hGroups }}" as="g" hint-placeholder-count="2">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; padding: 4px 4px 0">
+            <span class="ngrp" style="padding: 0">{{ g.title }}</span>
+            <span class="muted" style="font-size: 13px; font-weight: 700">{{ g.sumText }}</span>
+          </div>
+          <div class="card" style="padding: 2px 0">
+            <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="2">
+              <div class="hrow">
+                <span class="emo" style="{{ it.bg }}">{{ it.emo }}</span>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                  <span style="font-size: 15.5px; font-weight: 700">{{ it.name }}</span>
+                  <sc-if value="{{ it.hasNote }}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 13px; overflow-wrap: anywhere">{{ it.note }}</span></sc-if>
+                </div>
+                <span style="font-size: 15.5px; font-weight: 700; white-space: nowrap">{{ it.amount }}</span>
+                <sc-if value="{{ it.armed }}" hint-placeholder-val="{{ false }}">
+                  <button type="button" class="btn" onClick="{{ it.del }}" style="min-height: 36px; padding: 0 10px; font-size: 13px; background: var(--c); color: var(--ct); border: 0; border-radius: 10px">Удалить?</button>
+                </sc-if>
+                <sc-if value="{{ it.notArmed }}" hint-placeholder-val="{{ true }}">
+                  <button type="button" class="ibtn" aria-label="Удалить трату" onClick="{{ it.del }}" style="width: 34px; height: 34px; border-radius: 10px; color: var(--muted)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                  </button>
+                </sc-if>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isHStat }}" hint-placeholder-val="{{ false }}">
+    <div data-k="hst" class="scroll {{ slide }}">
+      <span class="ttl">Обзор</span>
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button type="button" class="wkb" aria-label="Предыдущий месяц" onClick="{{ hPrevM }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span style="flex: 1; text-align: center; font-size: 15px; font-weight: 700">{{ hMonth }}</span>
+        <button type="button" class="wkb" aria-label="Следующий месяц" disabled="{{ hIsCur }}" onClick="{{ hNextM }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <sc-if value="{{ hHasData }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 18px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px">
+          <div style="position: relative; width: 190px; height: 190px">
+            <svg viewBox="0 0 140 140" width="190" height="190" style="transform: rotate(-90deg)" aria-hidden="true">
+              <circle cx="70" cy="70" r="54" fill="none" stroke="var(--line)" stroke-width="18"/>
+              <sc-for list="{{ hSegs }}" as="sg" hint-placeholder-count="3"><circle cx="70" cy="70" r="54" fill="none" stroke="{{ sg.color }}" stroke-width="18" stroke-dasharray="{{ sg.dash }}" stroke-dashoffset="{{ sg.off }}"/></sc-for>
+            </svg>
+            <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px">
+              <span class="muted" style="font-size: 12.5px; font-weight: 600">всего</span>
+              <span class="disp" style="font-size: 24px">{{ hTotal }}</span>
+              <span class="muted" style="font-size: 12.5px; font-weight: 600">BYN</span>
+            </div>
+          </div>
+          <div style="width: 100%; display: flex; flex-direction: column; gap: 10px">
+            <sc-for list="{{ hLegend }}" as="lg" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 10px">
+                <span class="emo" style="width: 34px; height: 34px; font-size: 17px; border-radius: 11px; {{ lg.bg }}">{{ lg.emo }}</span>
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                  <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 14.5px; font-weight: 700"><span>{{ lg.name }}</span><span>{{ lg.sum }}</span></div>
+                  <div style="height: 6px; border-radius: 3px; background: var(--line); overflow: hidden"><i style="display: block; height: 100%; border-radius: 3px; {{ lg.bar }}"></i></div>
+                </div>
+                <span class="muted" style="width: 38px; text-align: right; font-size: 13px; font-weight: 700">{{ lg.pct }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div class="card" style="padding: 6px 16px">
+          <sc-for list="{{ hFacts }}" as="fc" hint-placeholder-count="3">
+            <div class="trow" style="justify-content: flex-start; gap: 12px"><span style="font-size: 20px">{{ fc.emo }}</span><span style="font-size: 14.5px; font-weight: 600; line-height: 1.4">{{ fc.t }}</span></div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ hEmpty }}" hint-placeholder-val="{{ false }}">
+        <div class="card muted" style="padding: 18px 16px; font-size: 15px; text-align: center">В этом месяце трат пока нет</div>
+      </sc-if>
+      <div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">Бюджет на месяц</span>
+        <div class="field"><input enterkeyhint="done" type="text" inputmode="decimal" aria-label="Бюджет на месяц" placeholder="Например, 1000" value="{{ hBudgetVal }}" onChange="{{ onHBudget }}"><b>BYN</b></div>
+        <span class="muted" style="font-size: 13px; line-height: 1.45">На главной появится полоска: сколько потрачено и сколько осталось.</span>
+      </div>
+    </div>
+  </sc-if>
+
   <sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}">    <div data-k="new" class="scroll {{ slide }}" style="gap: 16px">
       <div class="hdr" style="justify-content: flex-start; gap: 14px">
         <button type="button" class="ibtn" aria-label="Назад" onClick="{{ leaveNew }}">
@@ -716,6 +844,11 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
         <div class="field">
           <input enterkeyhint="done" type="text" aria-label="Новый клиент, имя" value="{{ nCustom }}" placeholder="Или впишите нового клиента" onChange="{{ onCustom }}" style="font-size: 16px">
+        </div>
+        <div class="seg">
+          <sc-for list="{{ nModes }}" as="m" hint-placeholder-count="2">
+            <button type="button" class="opt" aria-pressed="{{ m.on }}" onClick="{{ m.pick }}">{{ m.name }}</button>
+          </sc-for>
         </div>
         <button type="button" class="sws" role="switch" aria-checked="{{ nRepeat }}" onClick="{{ toggleRepeat }}" style="padding-top: 10px; padding-bottom: 10px">
           <span style="display: flex; flex-direction: column; gap: 2px"><span>Постоянный клиент</span><span class="muted" style="font-size: 13px; font-weight: 500">Запись будет повторяться каждую неделю в это же время</span></span>
@@ -812,6 +945,22 @@ button{-webkit-tap-highlight-color:transparent}
     </nav>
   </sc-if>
 
+  <sc-if value="{{ showHNav }}" hint-placeholder-val="{{ false }}">
+    <nav class="nav" aria-label="Меню домашнего режима">
+      <button type="button" class="nb {{ hnavH }}" onClick="{{ goH }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M16.5 15h1"/></svg>
+        Траты
+      </button>
+      <button type="button" class="nb {{ hnavS }}" onClick="{{ goHSt }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 109 9h-9z"/><path d="M15 3.5A9 9 0 0120.5 9H15z"/></svg>
+        Обзор
+      </button>
+      <button type="button" class="nb" onClick="{{ toggleMode }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3.5 12.5h17"/></svg>
+        Работа
+      </button>
+    </nav>
+  </sc-if>
   <sc-if value="{{ showSheet }}" hint-placeholder-val="{{ false }}">
     <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ closeAct }}"></button>
     <div class="sheet" role="dialog" aria-label="Действия с записью">
@@ -839,6 +988,11 @@ button{-webkit-tap-highlight-color:transparent}
         </button>
       </sc-for>
       <div style="height: 1px; background: var(--line); margin: 6px"></div>
+      <button type="button" class="thm" onClick="{{ toggleMode }}">
+        <sc-if value="{{ modeIsHome }}" hint-placeholder-val="{{ false }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0110.5 4h3A1.5 1.5 0 0115 5.5V7M3.5 12.5h17"/></svg></sc-if>
+        <sc-if value="{{ isWorkMode }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></sc-if>
+        <span>{{ modeLabel }}</span>
+      </button>
       <button type="button" class="thm" onClick="{{ openBackup }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3"/></svg>
         <span>Резервная копия</span>
@@ -933,6 +1087,33 @@ button{-webkit-tap-highlight-color:transparent}
     </div>
   </sc-if>
 
+  <sc-if value="{{ hAdd }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ closeHAdd }}"></button>
+    <div class="sheet" role="dialog" aria-label="Новая трата" style="max-height: 92%; overflow-y: auto; box-sizing: border-box; gap: 12px">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 0">
+        <span class="h2" style="font-size: 21px">Новая трата</span>
+        <button type="button" class="ibtn" aria-label="Закрыть" onClick="{{ closeHAdd }}" style="width: 40px; height: 40px; border-radius: 12px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="field" style="min-height: 72px"><input id="hamt" class="hamt" enterkeyhint="done" type="text" inputmode="decimal" aria-label="Сумма" placeholder="0" autocomplete="off"><b>BYN</b></div>
+      <div class="hcats">
+        <sc-for list="{{ hCats }}" as="hc" hint-placeholder-count="10">
+          <button type="button" class="hcat" aria-pressed="{{ hc.on }}" onClick="{{ hc.pick }}"><span class="emo" style="{{ hc.bg }}">{{ hc.emo }}</span>{{ hc.name }}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{ hDays }}" as="d" hint-placeholder-count="7">
+          <button type="button" class="day" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}" style="height: 54px"><span>{{ d.wd }}</span>{{ d.n }}</button>
+        </sc-for>
+      </div>
+      <div class="field"><input id="hnote" enterkeyhint="done" type="text" aria-label="Комментарий" placeholder="Комментарий, например «кроссовки»" autocomplete="off" style="font-size: 15px"></div>
+      <sc-if value="{{ hHasErr }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 13.5px; font-weight: 600; color: #F26B6B; padding: 0 4px">{{ hErr }}</span>
+      </sc-if>
+      <button type="button" class="btn pri" onClick="{{ saveH }}">Добавить</button>
+    </div>
+  </sc-if>
   <sc-if value="{{ bkOpen }}" hint-placeholder-val="{{ false }}">
     <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ bkClose }}"></button>
     <div class="sheet" role="dialog" aria-label="Резервная копия" style="max-height: 90%; overflow-y: auto; box-sizing: border-box">
@@ -1267,9 +1448,13 @@ class Component extends DCLogic {
   }
   handleBack() {
     const s = Object.assign({}, this._saved || {}, this.state || {});
-    const screen = s.screen || 'today';
+    const HSCREENS = ['h', 'hst'];
+    const screen0 = s.screen || (homeMode ? 'h' : 'today');
+    const screen = homeMode ? (HSCREENS.indexOf(screen0) >= 0 ? screen0 : 'h') : (HSCREENS.indexOf(screen0) >= 0 ? 'today' : screen0);
     if (s.themeOpen) { this.setState({ themeOpen: false }); return true; }
     if (s.licOpen) { this.setState({ licOpen: false, licMsg: '' }); return true; }
+    if (s.hAdd) { this.setState({ hAdd: false }); return true; }
+    if (s.hmode === 'home') { if (screen === 'hst') { this.setState({ screen: 'h', dir: 'sr' }); return true; } return false; }
     if (s.bkOpen) { this._bkText = null; this.setState({ bkOpen: false, bkFile: null, bkMsg: '', bkArm: false }); return true; }
     if (s.act) { this.setState({ act: null, actArm: false }); return true; }
     if (screen === 'new') { const fr = ['today', 'clients', 'client', 'cal'].indexOf(s.nfrom) >= 0 ? s.nfrom : 'today'; this.setState({ screen: fr, dir: 'sr', ed: null }); return true; }
@@ -1283,7 +1468,7 @@ class Component extends DCLogic {
       try { this._saved = JSON.parse(window.localStorage.getItem('psy-data') || '{}') || {}; } catch (e) { this._saved = {}; }
     }
     const s = Object.assign({}, this._saved, this.state || {});
-    const KEYS = ['clients', 'sessions', 'nid', 'exp', 'rate', 'base', 'slots', 'services', 'dnotes'];
+    const KEYS = ['clients', 'sessions', 'nid', 'exp', 'rate', 'base', 'slots', 'services', 'dnotes', 'hmode', 'hexp', 'hbudget'];
     const set = (p) => {
       this.setState(p);
       try {
@@ -1326,7 +1511,9 @@ class Component extends DCLogic {
     };
     const toMin = (t) => parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10);
 
-    // ---------- тема ----------
+    // ---------- режим и тема ----------
+    // Домашний режим — личный учёт трат; темы те же две, что и в рабочем режиме.
+    const homeMode = s.hmode === 'home';
     const themeKeys = ['mint', 'graphite'];
     let theme = s.theme;
     if (!theme) { try { theme = window.localStorage.getItem('psy-theme'); } catch (e) { theme = null; } }
@@ -1342,7 +1529,6 @@ class Component extends DCLogic {
         set({ theme: k, themeOpen: false });
       }
     }));
-
     // ---------- данные ----------
     const SLOTS = (s.slots || ['10:00', '11:30', '14:00', '15:30', '17:00', '18:30']).slice().sort((a, b) => toMin(a) - toMin(b));
     const T0 = new Date();
@@ -1454,11 +1640,13 @@ class Component extends DCLogic {
     }).sort((a, b) => a.abs - b.abs);
     const nextS = enriched.filter((e) => e.status !== 'done' && !e.ns)[0];
     const nameOf = (e) => (e.client ? e.client.name : '—');
-    const modeOf = (e) => (e.client ? e.client.mode : 'Онлайн');
+    const modeOf = (e) => e.mode || (e.client ? e.client.mode : 'Онлайн') || 'Онлайн';
 
-    const screen = s.screen || 'today';
+    const HSCREENS = ['h', 'hst'];
+    const screen0 = s.screen || (homeMode ? 'h' : 'today');
+    const screen = homeMode ? (HSCREENS.indexOf(screen0) >= 0 ? screen0 : 'h') : (HSCREENS.indexOf(screen0) >= 0 ? 'today' : screen0);
     const sd = s.day >= 0 && s.day <= HORIZON ? s.day : 0;
-    const rank = { today: 0, cal: 0.5, clients: 1, client: 1.5, money: 2, time: 3, new: 10 };
+    const rank = { h: 0, hst: 1, today: 0, cal: 0.5, clients: 1, client: 1.5, money: 2, time: 3, new: 10 };
     // Полоса из 7 дней; неделя = блок по 7 дней начиная с сегодня.
     const wkLabel = (w) => { const a = dinfo(w * 7); const b = dinfo(w * 7 + 6); return (a.mon === b.mon ? a.n : a.dm) + ' – ' + b.dm + (w === 0 ? ' · эта неделя' : ''); };
     const wkNav = (cur, setDay) => {
@@ -1467,7 +1655,7 @@ class Component extends DCLogic {
     };
     const go = (sc, extra) => set(Object.assign({ screen: sc, themeOpen: false, dir: rank[sc] >= rank[screen] ? 'sl' : 'sr' }, extra || {}));
     const openClient = (id) => go('client', { sel: id, noteText: '', ctab: 'hist', nflt: null });
-    const openNew = (patch) => go('new', Object.assign({ nc: null, ncu: '', nd: sd, nt: null, np: '80', npay: 'cash', nrep: false, nsv: null, svArm: null, svcNew: '', ed: null, nfrom: screen === 'new' ? (s.nfrom || 'today') : screen }, patch || {}));
+    const openNew = (patch) => go('new', Object.assign({ nc: null, ncu: '', nd: sd, nt: null, np: '80', npay: 'cash', nrep: false, nsv: null, svArm: null, svcNew: '', nmode: null, ed: null, nfrom: screen === 'new' ? (s.nfrom || 'today') : screen }, patch || {}));
     const nFrom = ['today', 'clients', 'client', 'cal'].indexOf(s.nfrom) >= 0 ? s.nfrom : 'today';
     const leaveNew = () => go(nFrom, { ed: null });
 
@@ -1593,6 +1781,7 @@ class Component extends DCLogic {
     const np = s.np === undefined ? '80' : s.np;
     const npay = s.npay || 'cash';
     const nrep = !!s.nrep;
+    const nmode = s.nmode || (s.nc && cmap[s.nc] && cmap[s.nc].mode) || 'Онлайн';
     const SERVICES = s.services || [];
     const nsv = s.nsv || null;
     const takenN = enriched.filter((e) => e.day === nd && e.id !== s.ed).map((e) => e.t);
@@ -1621,14 +1810,14 @@ class Component extends DCLogic {
         } else {
           cid = 'n' + nid;
           nid += 1;
-          nextClients = clients.concat([{ id: cid, name: nm, contact: 'Новый клиент', mode: 'Онлайн', past: { count: 0, received: 0, debt: 0, last: [] }, notes: [] }]);
+          nextClients = clients.concat([{ id: cid, name: nm, contact: 'Новый клиент', mode: nmode, past: { count: 0, received: 0, debt: 0, last: [] }, notes: [] }]);
         }
       }
       const editing = s.ed ? sessions.filter((x) => x.id === s.ed)[0] : null;
       const dateN = keyOf(dAt(nd));
       const sess = editing
-        ? Object.assign({}, editing, { cid: cid, date: dateN, t: nt, price: num(np), pay: npay, svc: nsv, rep: nrep }, nrep && !editing.sid ? { sid: editing.id } : {})
-        : { id: nid, sid: nid, cid: cid, date: dateN, t: nt, price: num(np), pay: npay, svc: nsv, paid: false, rep: nrep };
+        ? Object.assign({}, editing, { cid: cid, date: dateN, t: nt, price: num(np), pay: npay, svc: nsv, mode: nmode, rep: nrep }, nrep && !editing.sid ? { sid: editing.id } : {})
+        : { id: nid, sid: nid, cid: cid, date: dateN, t: nt, price: num(np), pay: npay, svc: nsv, mode: nmode, paid: false, rep: nrep };
       if (!editing) nid += 1;
       let nextSessions = editing ? sessions.map((x) => (x.id === editing.id ? sess : x)) : sessions.concat([sess]);
       // Сняли «Постоянный клиент» с записи из серии — убираем будущие повторы этой серии.
@@ -1636,6 +1825,8 @@ class Component extends DCLogic {
         const sid = editing.sid || editing.id;
         nextSessions = nextSessions.map((x) => ((x.sid || x.id) === sid && x.id !== editing.id && x.date > editing.date && !x.paid ? Object.assign({}, x, { cx: true, rep: false }) : x));
       }
+      // формат запоминается у клиента как основной
+      nextClients = nextClients.map((c) => (c.id === cid && c.mode !== nmode ? Object.assign({}, c, { mode: nmode }) : c));
       const who = (nextClients.filter((c) => c.id === cid)[0] || {}).name || '';
       try { clearTimeout(this._flashT); } catch (e) {}
       set({
@@ -1791,6 +1982,82 @@ class Component extends DCLogic {
     }));
     const hoursOf = (n) => (Math.round(n * 50 / 60 * 10) / 10).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
 
+    // ---------- Домашний режим: личные траты ----------
+    const HCATS = [
+      { key: 'food', name: 'Еда', emo: '🍎', color: '#FF8A65' },
+      { key: 'cafe', name: 'Кафе', emo: '☕', color: '#FFB74D' },
+      { key: 'clothes', name: 'Одежда', emo: '👕', color: '#BA68C8' },
+      { key: 'transport', name: 'Транспорт', emo: '🚌', color: '#4FC3F7' },
+      { key: 'home', name: 'Дом', emo: '🏠', color: '#81C784' },
+      { key: 'health', name: 'Здоровье', emo: '💊', color: '#E57373' },
+      { key: 'fun', name: 'Отдых', emo: '🎮', color: '#9575CD' },
+      { key: 'beauty', name: 'Красота', emo: '💄', color: '#F06292' },
+      { key: 'gifts', name: 'Подарки', emo: '🎁', color: '#FFD54F' },
+      { key: 'other', name: 'Другое', emo: '✨', color: '#90A4AE' }
+    ];
+    const hcat = {};
+    HCATS.forEach((c) => { hcat[c.key] = c; });
+    const hexp = s.hexp || [];
+    const hM = /^\d{4}-\d{2}$/.test(s.hM || '') && s.hM <= curMKey ? s.hM : curMKey;
+    const hY = +hM.slice(0, 4);
+    const hMo = +hM.slice(5, 7) - 1;
+    const r2 = (n) => Math.round(n * 100) / 100;
+    const sumOf = (list) => r2(list.reduce((a, e) => a + (+e.amount || 0), 0));
+    const hList = hexp.filter((e) => String(e.date).slice(0, 7) === hM);
+    const hTotal = sumOf(hList);
+    const hPrevTotal = sumOf(hexp.filter((e) => String(e.date).slice(0, 7) === mShift(hM, -1)));
+    const hBudget = num(s.hbudget);
+    const hLeft = r2(hBudget - hTotal);
+    const hDaysPassed = hM === curMKey ? T0.getDate() : new Date(hY, hMo + 1, 0).getDate();
+    const byCatH = {};
+    hList.forEach((e) => { byCatH[e.cat] = (byCatH[e.cat] || 0) + (+e.amount || 0); });
+    const hCatsSorted = Object.keys(byCatH).sort((a, b) => byCatH[b] - byCatH[a]).map((k) => ({ c: hcat[k] || hcat.other, sum: r2(byCatH[k]) }));
+    const HC = 2 * Math.PI * 54;
+    let hAcc = 0;
+    const hSegs = hCatsSorted.map((x) => {
+      const len = hTotal ? x.sum / hTotal * HC : 0;
+      const seg = { color: x.c.color, dash: Math.max(0, len - (hCatsSorted.length > 1 ? 1.5 : 0)) + ' ' + HC, off: -hAcc };
+      hAcc += len;
+      return seg;
+    });
+    const hGroups = [];
+    hList.slice().sort((a, b) => String(b.date).localeCompare(String(a.date)) || String(b.id).localeCompare(String(a.id))).forEach((e) => {
+      let g = hGroups[hGroups.length - 1];
+      if (!g || g.date !== e.date) { g = { date: e.date, title: dayLabel(e.date), sum: 0, items: [] }; hGroups.push(g); }
+      g.sum += +e.amount || 0;
+      const c = hcat[e.cat] || hcat.other;
+      g.items.push({
+        emo: c.emo,
+        bg: 'background: ' + c.color + '33',
+        name: c.name,
+        note: e.note || '',
+        hasNote: !!e.note,
+        amount: fmt(+e.amount) + ' BYN',
+        armed: s.hArm === e.id,
+        notArmed: s.hArm !== e.id,
+        del: () => { if (s.hArm !== e.id) { set({ hArm: e.id }); return; } set({ hArm: null, hexp: hexp.filter((x) => x.id !== e.id) }); }
+      });
+    });
+    hGroups.forEach((g) => { g.sumText = fmt(r2(g.sum)) + ' BYN'; });
+    const hFacts = [];
+    if (hList.length) {
+      hFacts.push({ emo: '📅', t: 'В среднем ' + fmt(Math.round(hTotal / hDaysPassed)) + ' BYN в день' });
+      const top = hCatsSorted[0];
+      if (top) hFacts.push({ emo: top.c.emo, t: 'Больше всего уходит на категорию «' + top.c.name + '» — ' + Math.round(top.sum / hTotal * 100) + '% трат' });
+      const big = hList.slice().sort((a, b) => b.amount - a.amount)[0];
+      const bc = hcat[big.cat] || hcat.other;
+      hFacts.push({ emo: '🏆', t: 'Самая крупная трата: ' + bc.name.toLowerCase() + (big.note ? ' («' + big.note + '»)' : '') + ' — ' + fmt(+big.amount) + ' BYN' });
+      if (hPrevTotal > 0) {
+        const d = Math.round((hTotal - hPrevTotal) / hPrevTotal * 100);
+        hFacts.push({ emo: d > 0 ? '📈' : '📉', t: (d > 0 ? 'На ' + d + '% больше' : (d < 0 ? 'На ' + (-d) + '% меньше' : 'Столько же')) + ', чем в прошлом месяце' });
+      }
+      hFacts.push({ emo: '🧾', t: hList.length + ' ' + plural(hList.length, ['трата', 'траты', 'трат']) + ' за месяц' });
+    }
+    const hSelDay = s.hDay == null ? 0 : s.hDay;
+    const hCatSel = s.hCat || null;
+    const hPct = hBudget ? Math.min(100, Math.round(hTotal / hBudget * 100)) : 0;
+    const capM = (m) => MN[m].charAt(0).toUpperCase() + MN[m].slice(1);
+    const MP = ['январе', 'феврале', 'марте', 'апреле', 'мае', 'июне', 'июле', 'августе', 'сентябре', 'октябре', 'ноябре', 'декабре'];
     const order = ['today', 'clients', 'money', 'time'];    const swReset = () => {
       try {
         const el = this._root && this._root.querySelector('.scroll');
@@ -1822,7 +2089,8 @@ class Component extends DCLogic {
       const dy = ev.clientY - this._sy;
       this._sx = null;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      if (s.themeOpen || s.act || s.bkOpen || s.licOpen || psyLic.status === 'expired') return;
+      if (s.themeOpen || s.act || s.bkOpen || s.licOpen || s.hAdd || psyLic.status === 'expired') return;
+      if (homeMode) { const hi = HSCREENS.indexOf(screen); const hj = dx < 0 ? hi + 1 : hi - 1; if (hj >= 0 && hj < HSCREENS.length) go(HSCREENS[hj]); return; }
       if (screen === 'new') { if (dx > 0) leaveNew(); return; }
       if (screen === 'cal') { set({ calM: mShift(calM, dx < 0 ? 1 : -1) }); return; }
       if (screen === 'client') { if (dx > 0) go('clients'); return; }
@@ -1868,7 +2136,7 @@ class Component extends DCLogic {
       shWhen: actS ? dinfo(actS.day).short + ' · ' + actS.t + (actS.svc ? ' · ' + actS.svc : '') + ' · ' + fmt(actS.price) + ' BYN' : '',
       closeAct: () => set({ act: null, actArm: false }),
       shOpen: () => { if (actS) go('client', { sel: actS.cid, noteText: '', ctab: 'hist', act: null, actArm: false }); },
-      shMove: () => { if (actS) openNew({ ed: actS.id, nc: actS.cid, nd: actS.day, nt: actS.t, np: String(actS.price), npay: actS.pay || 'cash', nsv: actS.svc || null, nrep: !!actS.rep, act: null, actArm: false }); },
+      shMove: () => { if (actS) openNew({ ed: actS.id, nc: actS.cid, nd: actS.day, nt: actS.t, np: String(actS.price), npay: actS.pay || 'cash', nsv: actS.svc || null, nrep: !!actS.rep, nmode: modeOf(actS), act: null, actArm: false }); },
       canNs: !!actS && actS.status !== 'later',
       shNsLabel: actS ? (actS.ns ? 'Снять отметку «не пришёл»' : (isF(nameOf(actS)) ? 'Не пришла' : 'Не пришёл')) : '',
       shNs: () => {
@@ -2000,7 +2268,54 @@ class Component extends DCLogic {
         if (el) el.value = '';
         set({ dnotes: dnotes.concat([{ id: 'd' + Date.now(), date: calSelKey, t: tx }]), calNote: '' });
       },
-      showNav: screen !== 'new',
+      showNav: !homeMode && screen !== 'new',
+      // --- домашний режим ---
+      isHome: homeMode && screen === 'h',
+      isHStat: homeMode && screen === 'hst',
+      showHNav: homeMode,
+      hnavH: screen === 'h' ? 'on' : '',
+      hnavS: screen === 'hst' ? 'on' : '',
+      goH: () => go('h'),
+      goHSt: () => go('hst'),
+      modeIsHome: homeMode,
+      isWorkMode: !homeMode,
+      modeLabel: homeMode ? 'Рабочий режим' : 'Домашний режим',
+      toggleMode: () => set(homeMode ? { hmode: 'work', screen: 'today', themeOpen: false, hAdd: false, modeAnim: s.modeAnim === 'win-a' ? 'win-b' : 'win-a' } : { hmode: 'home', screen: 'h', themeOpen: false, modeAnim: s.modeAnim === 'win-a' ? 'win-b' : 'win-a' }),
+      modeAnim: s.modeAnim || '',
+      hMonth: capM(hMo) + (hY !== T0.getFullYear() ? ' ' + hY : ''),
+      hIsCur: hM === curMKey,
+      hNextStyle: hM === curMKey ? 'opacity: .35; cursor: default' : '',
+      hPrevM: () => set({ hM: mShift(hM, -1), hArm: null }),
+      hNextM: () => { if (hM < curMKey) set({ hM: mShift(hM, 1), hArm: null }); },
+      hTotal: fmt(hTotal),
+      hSpentLabel: 'Потрачено в ' + MP[hMo] + (hY !== T0.getFullYear() ? ' ' + hY : ''),
+      hHasBudget: hBudget > 0,
+      hNoBudget: !(hBudget > 0),
+      hBudgetText: hBudget > 0 ? 'из ' + fmt(hBudget) + ' BYN · ' + (hLeft >= 0 ? 'осталось ' + fmt(hLeft) + ' BYN' : 'перерасход ' + fmt(-hLeft) + ' BYN') : '',
+      hBarStyle: 'width: ' + hPct + '%',
+      hGroups: hGroups,
+      hEmpty: hList.length === 0,
+      openHAdd: () => set({ hAdd: true, hCat: null, hDay: 0, hErr: '' }),
+      hAdd: !!s.hAdd,
+      closeHAdd: () => set({ hAdd: false, hErr: '' }),
+      hCats: HCATS.map((c) => ({ emo: c.emo, name: c.name, bg: 'background: ' + c.color + '33', on: hCatSel === c.key, pick: () => set({ hCat: c.key, hErr: '' }) })),
+      hDays: [-6, -5, -4, -3, -2, -1, 0].map((o) => { const d = dinfo(o); return { wd: o === 0 ? 'Сег' : (o === -1 ? 'Вчр' : d.wd), n: d.n, on: o === hSelDay, pick: () => set({ hDay: o }) }; }),
+      hHasErr: !!s.hErr,
+      hErr: s.hErr || '',
+      saveH: () => {
+        const a = num((document.getElementById('hamt') || {}).value);
+        const note = String((document.getElementById('hnote') || {}).value || '').trim();
+        if (!a) { set({ hErr: 'Введите сумму' }); return; }
+        if (!hCatSel) { set({ hErr: 'Выберите категорию' }); return; }
+        const date = keyOf(dAt(hSelDay));
+        set({ hexp: hexp.concat([{ id: 'h' + Date.now(), date: date, amount: r2(a), cat: hCatSel, note: note }]), hAdd: false, hErr: '', hM: date.slice(0, 7) });
+      },
+      hHasData: hList.length > 0,
+      hSegs: hSegs,
+      hLegend: hCatsSorted.map((x) => { const p = hTotal ? Math.round(x.sum / hTotal * 100) : 0; return { emo: x.c.emo, name: x.c.name, sum: fmt(x.sum) + ' BYN', pct: p + '%', bg: 'background: ' + x.c.color + '33', bar: 'width: ' + p + '%; background: ' + x.c.color }; }),
+      hFacts: hFacts,
+      hBudgetVal: s.hbudget || '',
+      onHBudget: (ev) => set({ hbudget: ev.target.value }),
       navT: navOn('today'),
       navC: navOn('clients'),
       navM: navOn('money'),
@@ -2040,7 +2355,8 @@ class Component extends DCLogic {
       noClients: clientRows.length === 0,
 
       cName: sel.name,
-      cMode: sel.mode,
+      cMode: sel.mode || 'Онлайн',
+      toggleCMode: () => { if (sel.id) set({ clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { mode: (c.mode || 'Онлайн') === 'Онлайн' ? 'Очно' : 'Онлайн' }) : c)) }); },
       cNext: cst.up ? dinfo(cst.up.day).short + ', ' + cst.up.t : 'Пока не записан(а)',
       cNextSub: cst.up ? sel.mode + ' · 50 минут · ' + fmt(cst.up.price) + ' BYN' : 'Запишите на удобное время',
       cMeet: cst.meetings,
@@ -2177,7 +2493,7 @@ class Component extends DCLogic {
       nClients: clients.map((c) => ({
         name: c.name,
         on: !ncu.trim() && c.id === nc,
-        pick: () => set({ nc: c.id, ncu: '', arm: null }),
+        pick: () => set({ nc: c.id, ncu: '', arm: null, nmode: c.mode || 'Онлайн' }),
         xcls: s.arm === c.id ? 'arm' : '',
         xl: s.arm === c.id ? 'Удалить?' : '✕',
         del: () => {
@@ -2233,7 +2549,8 @@ class Component extends DCLogic {
         set({ services: ex ? SERVICES : SERVICES.concat([{ name: n }]), nsv: ex ? ex.name : n, svcNew: '', svArm: null });
       },
       toggleRepeat: () => set({ nrep: !nrep }),
-      nSummary: whoName + (nsv ? ' · ' + nsv : '') + ' · ' + dinfo(nd).short.split(',')[0] + (hasTime ? ' в ' + nt : '') + ' · ' + (np || '0') + ' BYN, ' + payName + (nrep ? ', постоянный клиент' : ''),
+      nModes: ['Онлайн', 'Очно'].map((m) => ({ name: m, on: m === nmode, pick: () => set({ nmode: m }) })),
+      nSummary: whoName + (nsv ? ' · ' + nsv : '') + ' · ' + dinfo(nd).short.split(',')[0] + (hasTime ? ' в ' + nt : '') + ' · ' + (np || '0') + ' BYN, ' + payName + ', ' + nmode.toLowerCase() + (nrep ? ', постоянный клиент' : ''),
       nCannot: !canSave,
       nTitle: s.ed ? 'Перенос записи' : 'Новая запись',
       nSaveText: canSave ? (s.ed ? 'Сохранить перенос' : 'Записать') : needText,

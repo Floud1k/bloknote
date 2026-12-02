@@ -1,0 +1,2205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111316">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Блокнот">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Блокнот психолога</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+sc-if,sc-for{display:contents}
+body{margin:0}
+a{text-decoration:none;color:inherit}
+button,input,textarea{font-family:inherit;color:inherit}
+.app,[data-theme="cream"]{--bg:#F6F1E9;--card:#FFFFFF;--ink:#1E2226;--muted:#5C666E;--line:#E7DFD2;--p:#1F4D45;--pt:#FFFFFF;--c:#B5472A;--ct:#FFFFFF;--m:#DCEBE2;--mt:#1B4A3E;--y:#F1E6CB;--yt:#5A4310;--l:#E6E1F3;--lt:#3C3468;--inp:#FBF8F3;--sh:rgba(40,30,10,.12)}
+[data-theme="graphite"]{--bg:#111316;--card:#1B1E23;--ink:#ECEEF1;--muted:#9BA2AC;--line:#2A2F36;--p:#E4C07A;--pt:#1B1405;--c:#7CC4B2;--ct:#0C2923;--m:#1F3A33;--mt:#AEE3D3;--y:#3B3220;--yt:#EDCF93;--l:#2B2A47;--lt:#CBC6F3;--inp:#15181C;--sh:rgba(0,0,0,.5)}
+[data-theme="mint"]{--bg:#E9F1EC;--card:#FFFFFF;--ink:#16302A;--muted:#4F6860;--line:#D4E2D9;--p:#2E6B5A;--pt:#FFFFFF;--c:#B0502E;--ct:#FFFFFF;--m:#D3EADB;--mt:#17493A;--y:#F0E6C4;--yt:#574110;--l:#DCE5F3;--lt:#27406B;--inp:#F4F9F6;--sh:rgba(20,50,40,.12)}
+[data-theme="sea"]{--bg:#E8EEF6;--card:#FFFFFF;--ink:#14233A;--muted:#52627A;--line:#D5DEEA;--p:#23456E;--pt:#FFFFFF;--c:#B64C24;--ct:#FFFFFF;--m:#D2EAE2;--mt:#14473A;--y:#F2E5C2;--yt:#59420F;--l:#E0DCF3;--lt:#352E69;--inp:#F4F7FB;--sh:rgba(20,35,58,.12)}
+.app{touch-action:pan-y;position:relative;width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:'Golos Text',system-ui,sans-serif;overflow:hidden}
+.scroll{touch-action:pan-y;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding:22px 20px 24px;display:flex;flex-direction:column;gap:16px}
+.hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.disp{font-family:'Comfortaa','Golos Text',sans-serif;font-weight:700}
+.ttl{font-family:'Comfortaa','Golos Text',sans-serif;font-weight:700;font-size:30px;line-height:1.05}
+.h2{font-family:'Comfortaa','Golos Text',sans-serif;font-weight:700;font-size:19px;line-height:1.2}
+.muted{color:var(--muted)}
+.kick{font-size:13px;font-weight:600;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 8px 20px -14px var(--sh)}
+.tile{border-radius:20px}
+.tile[style*="flex: 1"]{align-items:center;justify-content:center;text-align:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:0 22px;border:0;border-radius:16px;font-size:16px;font-weight:700;cursor:pointer;box-sizing:border-box}
+.btn:active{transform:scale(.98)}
+.btn.acc{background:var(--c);color:var(--ct)}
+.btn.pri{background:var(--p);color:var(--pt)}
+.btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{background:var(--line);color:var(--muted);cursor:default;transform:none}
+.ibtn{width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;cursor:pointer;box-sizing:border-box;flex-shrink:0}
+.ibtn.acc{background:var(--c);color:var(--ct);border-color:var(--c)}
+.chip{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:5px 10px;border-radius:10px;white-space:nowrap}
+.chip.ok{background:var(--m);color:var(--mt)}
+.chip.wait{background:var(--y);color:var(--yt)}
+.chip.info{background:var(--l);color:var(--lt)}
+.chip.hot{background:var(--c);color:var(--ct)}
+.opt{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;box-sizing:border-box;line-height:1.2}
+.opt[aria-pressed="true"]{background:var(--p);color:var(--pt);border-color:var(--p);font-weight:700}
+.opt:disabled{background:transparent;color:var(--muted);text-decoration:line-through;cursor:default;opacity:.7}
+.opt.sm{min-height:40px;padding:0 12px;font-size:14px}
+.seg{display:flex;gap:8px}
+.seg .opt{flex:1}
+.day{flex:1;min-width:0;height:62px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);cursor:pointer;font-size:17px;font-weight:700}
+.day span{font-size:12px;font-weight:500;color:var(--muted)}
+.day[aria-pressed="true"]{background:var(--p);color:var(--pt);border-color:var(--p)}
+.day[aria-pressed="true"] span{color:var(--pt);opacity:.85}
+.field{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 14px;background:var(--inp);border:1px solid var(--line);border-radius:14px;box-sizing:border-box}
+.field input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:17px;font-weight:600;color:var(--ink)}
+.field input::placeholder,.note::placeholder{color:var(--muted);opacity:.8}
+.field:focus-within,.note:focus{outline:2px solid var(--p);outline-offset:1px}
+.field b{font-size:15px;font-weight:700;color:var(--muted)}
+.note{width:100%;box-sizing:border-box;padding:12px 14px;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:16px;line-height:1.5;resize:none}
+.lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.nav{display:flex;flex-shrink:0;gap:4px;background:var(--card);border-top:1px solid var(--line);padding:8px 10px 14px}
+.nb{flex:1;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:0;border-radius:14px;background:transparent;font-size:12px;font-weight:600;color:var(--muted);cursor:pointer}
+.nb.on{background:var(--m);color:var(--mt);font-weight:700}
+.srow{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;width:100%;box-sizing:border-box;text-align:left;cursor:pointer;font-size:16px}
+.srow .t{width:70px;padding:9px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;gap:1px;flex-shrink:0}
+.srow .t b{font-family:'Comfortaa','Golos Text',sans-serif;font-weight:700;font-size:17px}
+.srow .t i{font-style:normal;font-size:11.5px;font-weight:600;opacity:.85}
+.srow.paid .t{background:var(--m);color:var(--mt)}
+.srow.unpaid .t{background:var(--y);color:var(--yt)}
+.srow.hot .t{background:var(--p);color:var(--pt)}
+.srow.later .t{background:var(--l);color:var(--lt)}
+.trow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.bar{width:100%;border-radius:8px 8px 3px 3px;background:var(--l);box-sizing:border-box}
+.bar.hi{background:var(--p)}
+.scrim{position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.22);border:0;padding:0;cursor:default}
+.pop{position:absolute;z-index:21;top:74px;right:20px;width:190px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 40px -14px rgba(0,0,0,.4)}
+.thm{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:transparent;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;text-align:left}
+.thm[aria-pressed="true"]{background:var(--m);color:var(--mt)}
+.thm .chk{margin-left:auto;opacity:0;display:flex}
+.thm[aria-pressed="true"] .chk{opacity:1}
+.sdot{width:20px;height:20px;border-radius:10px;background:linear-gradient(135deg,var(--p) 50%,var(--c) 50%);border:1px solid var(--line);flex-shrink:0}
+.sws{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:56px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;text-align:left;cursor:pointer;box-sizing:border-box}
+.sws .trk{width:48px;height:28px;border-radius:14px;background:var(--line);display:flex;align-items:center;justify-content:flex-start;padding:3px;box-sizing:border-box;flex-shrink:0}
+.sws .trk i{width:22px;height:22px;border-radius:11px;background:var(--card);display:block}
+.sws[aria-checked="true"] .trk{background:var(--p);justify-content:flex-end}
+.sws[aria-checked="true"] .trk i{background:var(--pt)}
+.step{display:flex;align-items:center;gap:10px}
+.wkb{width:38px;height:34px;padding:0;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:11px;background:var(--card);color:var(--ink);cursor:pointer}
+.wkb:disabled{opacity:.3;cursor:default}
+.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.calh{text-align:center;font-size:12px;font-weight:700;color:var(--muted);padding-bottom:2px}
+.cd{position:relative;min-height:50px;padding:6px 0 7px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px;font-size:15px;font-weight:700;cursor:pointer;box-sizing:border-box}
+.cd.past{opacity:.55}
+.cd.today{border:2px solid var(--p)}
+.cd[aria-pressed="true"]{background:var(--p)!important;color:var(--pt);border-color:var(--p);opacity:1}
+.cd .dots{display:flex;gap:3px;height:6px;align-items:center}
+.cd .dots i{width:5px;height:5px;border-radius:3px;background:currentColor;opacity:.75}
+.cd .dots b{font-size:10px;line-height:6px;font-weight:800}
+.cde{min-height:50px}
+.step i{width:26px;height:26px;border-radius:13px;background:var(--m);color:var(--mt);font-style:normal;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.scroll::-webkit-scrollbar{display:none;width:0;height:0}
+.tarea{width:100%;box-sizing:border-box;padding:10px 12px;background:var(--inp);color:var(--ink);border:1px solid var(--line);border-radius:14px;font-size:15px;font-weight:600;line-height:1.35;resize:none;outline:0}
+.tarea:focus{outline:2px solid var(--p);outline-offset:1px}
+.pill{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
+.pill .opt{border:0;border-radius:0}
+.pill .x{min-width:36px;padding:0 8px;border:0;border-left:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.pill .x.arm{color:var(--c);font-weight:700}
+.scroll>*{flex-shrink:0}
+.hs{touch-action:pan-x pan-y;display:flex;flex-shrink:0;gap:8px;overflow-x:auto;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none;height:0}
+.hs .opt{flex-shrink:0}
+@keyframes inL{from{opacity:0;transform:translateX(56px)}to{opacity:1;transform:none}}
+@keyframes inR{from{opacity:0;transform:translateX(-56px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.22)}100%{transform:scale(1)}}
+.slide-l{animation:inL .34s cubic-bezier(.2,.9,.3,1)}
+.slide-r{animation:inR .34s cubic-bezier(.2,.9,.3,1)}
+.nb.on svg{animation:pop .38s}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+.sheet{position:absolute;z-index:31;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:10px;padding:18px 16px 24px;background:var(--card);border-radius:26px 26px 0 0;box-shadow:0 -20px 40px -20px rgba(0,0,0,.45);animation:up .28s cubic-bezier(.2,.9,.3,1)}
+.footer{flex-shrink:0;display:flex;flex-direction:column;gap:10px;background:var(--card);border-top:1px solid var(--line);padding:12px 20px 20px}
+
+html,body{margin:0;height:100%;background:#111316}
+#root{height:100vh;height:100dvh;display:flex;justify-content:center;background:#111316}
+.app{width:100%!important;max-width:480px;height:100%!important}
+.scroll{padding-top:calc(22px + env(safe-area-inset-top))}
+.nav{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+.footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+.sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+button{-webkit-tap-highlight-color:transparent}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="tpl"><div class="app" data-theme="{{ theme }}" onPointerDown="{{ swDown }}" onPointerMove="{{ swMove }}" onPointerUp="{{ swUp }}" onPointerCancel="{{ swUp }}">
+
+  <sc-if value="{{ isToday }}" hint-placeholder-val="{{ true }}">
+    <div data-k="today" class="scroll {{ slide }}">
+
+      <div class="hdr">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="kick">{{ dayKicker }}</span>
+          <span class="ttl">{{ dayTitle }}</span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button type="button" class="ibtn" aria-label="Настройки" aria-expanded="{{ themeOpen }}" onClick="{{ toggleTheme }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          </button>
+          <button type="button" class="ibtn" aria-label="Календарь" onClick="{{ goCal }}">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><circle cx="8.5" cy="14" r="1" fill="currentColor"/><circle cx="12" cy="14" r="1" fill="currentColor"/><circle cx="15.5" cy="14" r="1" fill="currentColor"/></svg>
+          </button>
+          <button type="button" class="ibtn acc" aria-label="Новая запись" onClick="{{ openNew }}">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <sc-if value="{{ licWarn }}" hint-placeholder-val="{{ false }}">
+        <div class="card" role="status" style="padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+          <span style="flex: 1; min-width: 0; font-size: 14.5px; font-weight: 600; line-height: 1.4">{{ licWarnText }}</span>
+          <button type="button" class="btn pri" onClick="{{ openLic }}" style="min-height: 40px; font-size: 14px; padding: 0 14px">Ввести ключ</button>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ hasUpd }}" hint-placeholder-val="{{ false }}">
+        <div class="card" role="status" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; border-color: var(--p)">
+          <div style="display: flex; align-items: center; gap: 10px">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--p); flex-shrink: 0"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+            <span style="font-size: 16px; font-weight: 700">{{ updTitle }}</span>
+          </div>
+          <sc-if value="{{ updHasNotes }}" hint-placeholder-val="{{ false }}">
+            <span class="muted" style="font-size: 14px; line-height: 1.45; white-space: pre-line">{{ updNotes }}</span>
+          </sc-if>
+          <sc-if value="{{ updHasMsg }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 13.5px; font-weight: 600; line-height: 1.45">{{ updMsg }}</span>
+          </sc-if>
+          <div style="display: flex; gap: 8px">
+            <button type="button" class="btn pri" disabled="{{ updBusy }}" onClick="{{ doUpdate }}" style="flex: 1; min-height: 46px; font-size: 15px">{{ updBtn }}</button>
+            <button type="button" class="btn sec" onClick="{{ updLater }}" style="min-height: 46px; font-size: 15px; padding: 0 16px">Позже</button>
+          </div>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ hasFlash }}" hint-placeholder-val="{{ false }}">
+        <div role="status" class="tile" style="background: var(--m); color: var(--mt); padding: 12px 16px; font-size: 14px; font-weight: 700">{{ flash }}</div>
+      </sc-if>
+
+      <div class="tile" style="background: var(--p); color: var(--pt); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px">
+        <span style="font-size: 14px; font-weight: 600; opacity: .85">{{ heroLabel }}</span>
+        <span class="disp" style="font-size: 34px; line-height: 1.1">{{ heroBig }}</span>
+        <div style="display: flex; flex-direction: column; gap: 2px; margin-top: 6px">
+          <span style="font-size: 18px; font-weight: 700">{{ heroName }}</span>
+          <span style="font-size: 14px; font-weight: 500; opacity: .85">{{ heroSub }}</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 8px">
+        <div class="tile" style="flex: 1; min-width: 0; background: var(--m); color: var(--mt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 22px; line-height: 1.1">{{ dayCount }}</span>
+          <span style="font-size: 12px; font-weight: 600">{{ dayCountLabel }}</span>
+        </div>
+        <div class="tile" style="flex: 1; min-width: 0; background: var(--l); color: var(--lt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 22px; line-height: 1.1">{{ dayHours }} ч</span>
+          <span style="font-size: 12px; font-weight: 600">работы</span>
+        </div>
+        <div class="tile" style="flex: 1; min-width: 0; background: var(--y); color: var(--yt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 22px; line-height: 1.1">{{ received }}</span>
+          <span style="font-size: 12px; font-weight: 600">BYN получено</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button type="button" class="wkb" aria-label="Предыдущая неделя" disabled="{{ wk.prevOff }}" onClick="{{ wk.prev }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span style="flex: 1; min-width: 0; text-align: center; font-size: 14px; font-weight: 700">{{ wk.label }}</span>
+        <button type="button" class="wkb" aria-label="Следующая неделя" disabled="{{ wk.nextOff }}" onClick="{{ wk.next }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div style="display: flex; gap: 6px">
+        <sc-for list="{{ dayItems }}" as="d" hint-placeholder-count="7">
+          <button type="button" class="day" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}"><span>{{ d.wd }}</span>{{ d.n }}</button>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span class="h2">Расписание</span>
+        <sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+          <div class="card muted" style="padding: 16px; font-size: 15px; line-height: 1.5">На этот день записей нет. Добавьте её кнопкой «+» или выберите свободное время ниже.</div>
+        </sc-if>
+        <sc-for list="{{ rows }}" as="it" hint-placeholder-count="3">
+          <button type="button" class="card srow {{ it.cls }}" onClick="{{ it.open }}">
+            <div class="t"><b>{{ it.time }}</b><i>50 мин</i></div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 17px; font-weight: 700">{{ it.name }}</span>
+              <span class="muted" style="font-size: 13px">{{ it.mode }}</span>
+            </div>
+            <span class="chip {{ it.ccls }}">{{ it.chip }}</span>
+          </button>
+        </sc-for>
+      </div>
+
+      <sc-for list="{{ unpaid }}" as="u" hint-placeholder-count="1">
+        <div class="tile" style="background: var(--y); color: var(--yt); padding: 12px 12px 12px 16px; display: flex; align-items: center; gap: 10px">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+            <span style="font-size: 12.5px; font-weight: 600">Ждём оплаты · {{ u.price }} BYN</span>
+            <span style="font-size: 16px; font-weight: 700">{{ u.name }}</span>
+          </div>
+          <button type="button" class="btn sec" onClick="{{ u.pay }}" style="min-height: 46px; padding: 0 14px; font-size: 14px">Получено</button>
+        </div>
+      </sc-for>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span class="h2">Свободное время</span>
+        <sc-if value="{{ noFree }}" hint-placeholder-val="{{ false }}">
+          <span class="muted" style="font-size: 14px">Свободных окон на этот день нет.</span>
+        </sc-if>
+        <div class="hs">
+          <sc-for list="{{ freeSlots }}" as="sl" hint-placeholder-count="3">
+            <button type="button" class="opt" onClick="{{ sl.pick }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{ sl.t }}</button>
+          </sc-for>
+        </div>
+      </div>
+
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isClients }}" hint-placeholder-val="{{ false }}">
+    <div data-k="clients" class="scroll {{ slide }}">
+      <div class="hdr">
+        <span class="ttl">Клиенты</span>
+        <button type="button" class="ibtn acc" aria-label="Новая запись или новый клиент" onClick="{{ openNew }}">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      </div>
+      <div class="field">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--muted); flex-shrink: 0"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>
+        <input type="text" aria-label="Поиск клиента" placeholder="Найти по имени" value="{{ q }}" onChange="{{ onQ }}">
+      </div>
+      <div class="seg">
+        <sc-for list="{{ filters }}" as="f" hint-placeholder-count="2">
+          <button type="button" class="opt" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.name }}</button>
+        </sc-for>
+      </div>
+      <sc-if value="{{ noClients }}" hint-placeholder-val="{{ false }}">
+        <div class="card muted" style="padding: 16px; font-size: 15px">Никого не нашли.</div>
+      </sc-if>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <sc-for list="{{ clientRows }}" as="c" hint-placeholder-count="5">
+          <div class="card" style="display: flex; align-items: center; gap: 4px; padding: 0 8px 0 0">
+            <button type="button" onClick="{{ c.open }}" style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; padding: 14px 8px 14px 16px; border: 0; background: none; text-align: left; cursor: pointer; font-size: 16px">
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                <span style="font-size: 18px; font-weight: 700">{{ c.name }}</span>
+                <span class="muted" style="font-size: 13px">{{ c.sub }}</span>
+              </div>
+              <span class="chip {{ c.ccls }}">{{ c.chip }}</span>
+            </button>
+            <sc-if value="{{ c.armed }}" hint-placeholder-val="{{ false }}">
+              <button type="button" class="btn" onClick="{{ c.del }}" aria-label="Точно удалить {{ c.name }}" style="min-height: 40px; padding: 0 12px; font-size: 14px; background: var(--c); color: var(--ct); border: 0; border-radius: 12px">Удалить?</button>
+            </sc-if>
+            <sc-if value="{{ c.notArmed }}" hint-placeholder-val="{{ true }}">
+              <button type="button" class="ibtn" aria-label="Удалить клиента {{ c.name }}" onClick="{{ c.del }}" style="width: 40px; height: 40px; border-radius: 12px; color: var(--muted)">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></svg>
+              </button>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isClient }}" hint-placeholder-val="{{ false }}">
+    <div data-k="client" class="scroll {{ slide }}">
+      <div class="hdr">
+        <button type="button" class="ibtn" aria-label="Назад к клиентам" onClick="{{ goClients }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="chip info">{{ cMode }}</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span class="ttl" style="font-size: 34px">{{ cName }}</span>
+      </div>
+
+      <div class="tile" style="background: var(--p); color: var(--pt); padding: 14px 18px; display: flex; flex-direction: column; gap: 3px">
+        <span style="font-size: 13px; font-weight: 600; opacity: .85">Следующая встреча</span>
+        <span class="disp" style="font-size: 24px; line-height: 1.2">{{ cNext }}</span>
+        <span style="font-size: 14px; font-weight: 500; opacity: .85">{{ cNextSub }}</span>
+      </div>
+
+      <button type="button" class="btn acc" onClick="{{ bookClient }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        Записать на встречу
+      </button>
+
+      <div style="display: flex; gap: 10px">
+        <div class="tile" style="flex: 1; background: var(--m); color: var(--mt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 26px; line-height: 1.1">{{ cMeet }}</span>
+          <span style="font-size: 12.5px; font-weight: 600">встреч</span>
+        </div>
+        <div class="tile" style="flex: 1; background: var(--l); color: var(--lt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 26px; line-height: 1.1">{{ cReceived }}</span>
+          <span style="font-size: 12.5px; font-weight: 600">BYN получено</span>
+        </div>
+        <div class="tile" style="flex: 1; background: var(--y); color: var(--yt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 26px; line-height: 1.1">{{ cDebt }}</span>
+          <span style="font-size: 12.5px; font-weight: 600">BYN {{ cOwes }}</span>
+        </div>
+      </div>
+
+      <div class="seg">
+        <sc-for list="{{ cTabs }}" as="tb" hint-placeholder-count="2">
+          <button type="button" class="opt" aria-pressed="{{ tb.on }}" onClick="{{ tb.pick }}">{{ tb.name }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ tabHist }}" hint-placeholder-val="{{ true }}">
+        <div class="card" style="padding: 2px 16px">
+          <sc-for list="{{ cHistory }}" as="r" hint-placeholder-count="3">
+            <div class="trow"><span style="font-size: 15px; font-weight: 600">{{ r.date }}</span><span class="chip {{ r.cls }}">{{ r.text }}</span></div>
+          </sc-for>
+          <sc-if value="{{ cNoHistory }}" hint-placeholder-val="{{ false }}">
+            <div class="trow muted" style="font-size: 14px">Встреч ещё не было.</div>
+          </sc-if>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <textarea id="note" class="note" rows="2" aria-label="Новая заметка" placeholder="Новая заметка: что важно запомнить" value="{{ noteText }}" onChange="{{ onNote }}"></textarea>
+          <button type="button" class="btn pri" disabled="{{ noNoteText }}" onClick="{{ saveNote }}">Сохранить заметку</button>
+          <sc-if value="{{ cNoNotes }}" hint-placeholder-val="{{ false }}">
+            <div class="card muted" style="padding: 14px 16px; font-size: 14px">Заметок пока нет.</div>
+          </sc-if>
+          <sc-for list="{{ cNotes }}" as="n" hint-placeholder-count="1">
+            <div class="card" style="padding: 12px 8px 12px 16px; display: flex; align-items: flex-start; gap: 8px">
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                <span style="font-size: 12.5px; font-weight: 700; color: var(--c)">{{ n.d }}</span>
+                <span style="font-size: 15px; line-height: 1.5">{{ n.t }}</span>
+              </div>
+              <button type="button" class="ibtn" aria-label="Удалить заметку" onClick="{{ n.del }}" style="width: 40px; height: 40px; border-radius: 12px">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isMoney }}" hint-placeholder-val="{{ false }}">
+    <div data-k="money" class="scroll {{ slide }}">
+      <span class="ttl">Финансы</span>
+
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button type="button" class="ibtn" aria-label="Предыдущий месяц" onClick="{{ mPrev }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div style="flex: 1; min-width: 0; text-align: center; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 18px; font-weight: 700">{{ mTitle }}</span>
+          <sc-if value="{{ mNotCur }}" hint-placeholder-val="{{ false }}">
+            <button type="button" onClick="{{ mToday }}" style="border: 0; background: none; padding: 0; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">к текущему месяцу</button>
+          </sc-if>
+        </div>
+        <button type="button" class="ibtn" aria-label="Следующий месяц" disabled="{{ mIsCur }}" onClick="{{ mNext }}" style="{{ mNextStyle }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="seg">
+        <sc-for list="{{ mTabs }}" as="tb" hint-placeholder-count="3">
+          <button type="button" class="opt" aria-pressed="{{ tb.on }}" onClick="{{ tb.pick }}" style="padding: 0 6px">{{ tb.name }}</button>
+        </sc-for>
+      </div>
+
+      <sc-if value="{{ tabOv }}" hint-placeholder-val="{{ true }}">
+      <div class="tile" style="background: var(--p); color: var(--pt); padding: 20px; display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 14px; font-weight: 600; opacity: .85">На руки: {{ mLabel }}</span>
+        <span class="disp" style="font-size: 32px; line-height: 1.1">{{ mNet }} BYN</span>
+        <span style="font-size: 13px; font-weight: 500; opacity: .85">Доход минус траты и налог</span>
+      </div>
+
+      <div style="display: flex; gap: 10px">
+        <div class="tile" style="flex: 1; min-width: 0; background: var(--m); color: var(--mt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 12.5px; font-weight: 600">Доход</span>
+          <span class="disp" style="font-size: 20px">{{ mIncome }}</span>
+        </div>
+        <div class="tile" style="flex: 1; min-width: 0; background: var(--y); color: var(--yt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 12.5px; font-weight: 600">Траты</span>
+          <span class="disp" style="font-size: 20px">{{ mExp }}</span>
+        </div>
+        <div class="tile" style="flex: 1; min-width: 0; background: var(--l); color: var(--lt); padding: 12px; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 12.5px; font-weight: 600">Налог</span>
+          <span class="disp" style="font-size: 20px">{{ mTax }}</span>
+        </div>
+      </div>
+
+      <div class="tile" style="background: var(--m); color: var(--mt); padding: 16px 18px; display: flex; align-items: center; gap: 14px">
+        <span class="disp" style="font-size: 34px; line-height: 1">{{ hArrow }}</span>
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 26px; line-height: 1.1">{{ hPct }}</span>
+          <span style="font-size: 13.5px; font-weight: 600; line-height: 1.35">{{ hText }}</span>
+        </div>
+      </div>
+
+      <div class="card" style="padding: 4px 16px 8px">
+        <sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="4">
+          <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+              <span class="h2" style="font-size: 16px">{{ r.name }}</span>
+              <span class="chip {{ r.cls }}">{{ r.pct }}</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <div style="flex: 1; min-width: 0; height: 12px; border-radius: 6px; background: var(--line)"><div style="height: 12px; border-radius: 6px; background: var(--p); width: {{ r.wc }}%"></div></div>
+              <b style="width: 96px; text-align: right; font-size: 14px">{{ r.cur }}</b>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px">
+              <div style="flex: 1; min-width: 0; height: 12px; border-radius: 6px; background: var(--line)"><div style="height: 12px; border-radius: 6px; background: var(--yt); opacity: .55; width: {{ r.wp }}%"></div></div>
+              <span class="muted" style="width: 96px; text-align: right; font-size: 13px; font-weight: 600">{{ r.prev }}</span>
+            </div>
+          </div>
+        </sc-for>
+        <div style="display: flex; align-items: center; gap: 16px; padding: 12px 0 6px; font-size: 12.5px; font-weight: 600">
+          <span style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 5px; background: var(--p); display: block"></i>{{ mLabel }}</span>
+          <span class="muted" style="display: flex; align-items: center; gap: 6px"><i style="width: 10px; height: 10px; border-radius: 5px; background: var(--yt); opacity: .55; display: block"></i>{{ prevLabel }}</span>
+        </div>
+      </div>
+      </sc-if>
+      <sc-if value="{{ tabTax }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span class="h2">Мой налог</span>
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <label for="rate" class="lbl">Ставка налога, впишите свою</label>
+            <div class="field">
+              <input id="rate" type="text" value="{{ rateStr }}" onChange="{{ onRate }}">
+              <b>%</b>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span class="lbl">С чего считать налог</span>
+            <div class="seg">
+              <sc-for list="{{ bases }}" as="b" hint-placeholder-count="2">
+                <button type="button" class="opt" aria-pressed="{{ b.on }}" onClick="{{ b.pick }}" style="min-height: 54px; padding: 0 8px; font-size: 14px">{{ b.name }}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="tile" style="background: var(--l); color: var(--lt); padding: 14px 16px; font-size: 13px; line-height: 1.5; font-weight: 500">Расчёт ориентировочный: ставку и порядок уплаты налога уточните в налоговой или у бухгалтера.</div>
+      </sc-if>
+      <sc-if value="{{ tabExp }}" hint-placeholder-val="{{ false }}">
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span class="h2">Мои траты</span>
+        <sc-if value="{{ hasCopy }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+          <span class="lbl">Скопировать траты из другого месяца сюда</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ mCopy }}" as="c" hint-placeholder-count="3">
+              <button type="button" class="opt sm" onClick="{{ c.pick }}">{{ c.name }}</button>
+            </sc-for>
+          </div>
+          <sc-if value="{{ hasCopyMsg }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 13px; font-weight: 700; color: var(--mt)">{{ copyMsg }}</span>
+          </sc-if>
+        </div>
+        </sc-if>
+        <div class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+          <sc-if value="{{ noExp }}" hint-placeholder-val="{{ false }}">
+            <span class="muted" style="font-size: 14px; line-height: 1.45">Трат пока нет. Добавьте первую ниже: назовите её и впишите сумму.</span>
+          </sc-if>
+          <sc-for list="{{ expItems }}" as="x" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid var(--line)">
+              <textarea class="tarea" rows="2" aria-label="Название траты" value="{{ x.name }}" onChange="{{ x.onName }}"></textarea>
+              <div style="display: flex; gap: 8px; align-items: center">
+                <div class="field" style="flex: 1; min-width: 0; min-height: 46px; padding: 0 12px">
+                  <input type="text" aria-label="Сумма траты, BYN" value="{{ x.amount }}" placeholder="0" onChange="{{ x.onAmt }}" style="font-size: 16px">
+                  <b>BYN</b>
+                </div>
+                <button type="button" class="ibtn" aria-label="Удалить трату" onClick="{{ x.remove }}" style="width: 46px; height: 46px">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+                </button>
+              </div>
+            </div>
+          </sc-for>
+          <div style="height: 1px; background: var(--line)"></div>
+          <span class="lbl">Добавить трату</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px">
+            <sc-for list="{{ quick }}" as="q" hint-placeholder-count="5">
+              <button type="button" class="opt sm" aria-pressed="false" onClick="{{ q.pick }}">{{ q.name }}</button>
+            </sc-for>
+          </div>
+          <textarea class="tarea" rows="2" aria-label="Название новой траты" placeholder="На что потратили" value="{{ newName }}" onChange="{{ onNewName }}"></textarea>
+          <div class="field">
+            <input type="text" aria-label="Сумма новой траты" value="{{ newAmt }}" placeholder="Сколько" onChange="{{ onNewAmt }}">
+            <b>BYN</b>
+          </div>
+          <button type="button" class="btn pri" disabled="{{ noNewName }}" onClick="{{ addExp }}">Добавить трату</button>
+        </div>
+      </div>
+      </sc-if>
+
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isTime }}" hint-placeholder-val="{{ false }}">
+    <div data-k="time" class="scroll {{ slide }}">
+      <span class="ttl">Время</span>
+      <div class="seg">
+        <sc-for list="{{ tPeriods }}" as="p" hint-placeholder-count="2">
+          <button type="button" class="opt" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.name }}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 12px">
+        <div class="tile" style="flex: 1; background: var(--m); color: var(--mt); padding: 16px; display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 36px; line-height: 1.1">{{ tHours }}</span>
+          <span style="font-size: 13px; font-weight: 600">часов работы</span>
+        </div>
+        <div class="tile" style="flex: 1; background: var(--l); color: var(--lt); padding: 16px; display: flex; flex-direction: column; gap: 2px">
+          <span class="disp" style="font-size: 36px; line-height: 1.1">{{ tTotal }}</span>
+          <span style="font-size: 13px; font-weight: 600">сессий</span>
+        </div>
+      </div>
+      <div class="card" style="padding: 18px 16px 14px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-direction: column; gap: 2px">
+          <span class="h2">{{ tTitle }}</span>
+          <span class="muted" style="font-size: 13px">{{ tLabel }}</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; gap: 8px; height: 230px">
+          <sc-for list="{{ tBars }}" as="b" hint-placeholder-count="7">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; height: 100%">
+              <span style="font-size: 14px; font-weight: 700">{{ b.s }}</span>
+              <div class="bar {{ b.cls }}" style="height: {{ b.h }}px"></div>
+            </div>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <sc-for list="{{ tBars }}" as="b" hint-placeholder-count="7">
+            <span class="muted" style="flex: 1; min-width: 0; text-align: center; font-size: 12px; font-weight: 600">{{ b.d }}</span>
+          </sc-for>
+        </div>
+        <span class="muted" style="font-size: 13px">{{ tLegend }}</span>
+      </div>
+      <div class="tile" style="background: var(--y); color: var(--yt); padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px">
+        <span style="font-size: 14px; font-weight: 600">Одна сессия</span>
+        <span class="disp" style="font-size: 22px">50 мин</span>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isCal }}" hint-placeholder-val="{{ false }}">
+    <div data-k="cal" class="scroll {{ slide }}">
+      <div class="hdr" style="justify-content: flex-start; gap: 14px">
+        <button type="button" class="ibtn" aria-label="Назад" onClick="{{ goToday }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="ttl" style="font-size: 26px">Календарь</span>
+      </div>
+
+      <div style="display: flex; align-items: center; gap: 8px">
+        <button type="button" class="ibtn" aria-label="Предыдущий месяц" onClick="{{ calPrev }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <div style="flex: 1; min-width: 0; text-align: center; display: flex; flex-direction: column; gap: 2px">
+          <span style="font-size: 18px; font-weight: 700">{{ calTitle }}</span>
+          <span class="muted" style="font-size: 12.5px; font-weight: 600">{{ calSum }}</span>
+        </div>
+        <button type="button" class="ibtn" aria-label="Следующий месяц" onClick="{{ calNext }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+
+      <div class="calg">
+        <span class="calh">Пн</span><span class="calh">Вт</span><span class="calh">Ср</span><span class="calh">Чт</span><span class="calh">Пт</span><span class="calh">Сб</span><span class="calh">Вс</span>
+        <sc-for list="{{ calCells }}" as="c" hint-placeholder-count="35">
+          <sc-if value="{{ c.empty }}" hint-placeholder-val="{{ false }}"><span class="cde"></span></sc-if>
+          <sc-if value="{{ c.day }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="cd {{ c.cls }}" aria-pressed="{{ c.on }}" aria-label="Дата: {{ c.aria }}" onClick="{{ c.pick }}" style="{{ c.bg }}">
+              <span>{{ c.n }}</span>
+              <span class="dots"><sc-for list="{{ c.dots }}" as="x" hint-placeholder-count="2"><i></i></sc-for><sc-if value="{{ c.more }}" hint-placeholder-val="{{ false }}"><b>+</b></sc-if></span>
+            </button>
+          </sc-if>
+        </sc-for>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+          <span class="h2">{{ calDayTitle }}</span>
+          <span class="muted" style="font-size: 13px; font-weight: 600">{{ calDaySum }}</span>
+        </div>
+        <sc-if value="{{ calNoRows }}" hint-placeholder-val="{{ false }}">
+          <div class="card muted" style="padding: 16px; font-size: 15px">В этот день записей нет.</div>
+        </sc-if>
+        <sc-for list="{{ calRows }}" as="it" hint-placeholder-count="2">
+          <button type="button" class="card srow {{ it.cls }}" onClick="{{ it.open }}">
+            <div class="t"><b>{{ it.time }}</b><i>{{ it.wd }}</i></div>
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 17px; font-weight: 700">{{ it.name }}</span>
+              <span class="muted" style="font-size: 13px">{{ it.sub }}</span>
+            </div>
+            <span class="chip {{ it.ccls }}">{{ it.chip }}</span>
+          </button>
+        </sc-for>
+        <sc-if value="{{ calCanBook }}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="btn sec" onClick="{{ calBook }}">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            Записать на этот день
+          </button>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ isNew }}" hint-placeholder-val="{{ false }}">    <div data-k="new" class="scroll {{ slide }}" style="gap: 16px">
+      <div class="hdr" style="justify-content: flex-start; gap: 14px">
+        <button type="button" class="ibtn" aria-label="Назад" onClick="{{ leaveNew }}">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+        </button>
+        <span class="ttl" style="font-size: 26px">{{ nTitle }}</span>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div class="step"><i>1</i><span class="h2">Кто</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ nClients }}" as="c" hint-placeholder-count="5">
+            <span class="pill"><button type="button" class="opt" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}">{{ c.name }}</button><button type="button" class="x {{ c.xcls }}" aria-label="Удалить клиента {{ c.name }}" onClick="{{ c.del }}">{{ c.xl }}</button></span>
+          </sc-for>
+        </div>
+        <div class="field">
+          <input type="text" aria-label="Новый клиент, имя" value="{{ nCustom }}" placeholder="Или впишите нового клиента" onChange="{{ onCustom }}" style="font-size: 16px">
+        </div>
+        <button type="button" class="sws" role="switch" aria-checked="{{ nRepeat }}" onClick="{{ toggleRepeat }}" style="padding-top: 10px; padding-bottom: 10px">
+          <span style="display: flex; flex-direction: column; gap: 2px"><span>Постоянный клиент</span><span class="muted" style="font-size: 13px; font-weight: 500">Запись будет повторяться каждую неделю в это же время</span></span>
+          <span class="trk"><i></i></span>
+        </button>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div class="step"><i>2</i><span class="h2">Услуга</span></div>
+        <sc-if value="{{ nNoServices }}" hint-placeholder-val="{{ false }}">
+          <span class="muted" style="font-size: 14px">Добавьте свои услуги, например «Консультация» или «Парная сессия». Они сохранятся для следующих записей.</span>
+        </sc-if>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ nServices }}" as="sv" hint-placeholder-count="3">
+            <span class="pill"><button type="button" class="opt" aria-pressed="{{ sv.on }}" onClick="{{ sv.pick }}">{{ sv.name }}</button><button type="button" class="x {{ sv.xcls }}" aria-label="Удалить услугу {{ sv.name }}" onClick="{{ sv.del }}">{{ sv.xl }}</button></span>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <div class="field" style="flex: 1; min-width: 0; min-height: 48px">
+            <input type="text" aria-label="Новая услуга" value="{{ nSvcNew }}" placeholder="Новая услуга" onChange="{{ onSvcNew }}" style="font-size: 15px">
+          </div>
+          <button type="button" class="btn sec" onClick="{{ addSvc }}" style="min-height: 48px; padding: 0 16px; font-size: 15px">Добавить</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div class="step"><i>3</i><span class="h2">Время</span></div>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <button type="button" class="wkb" aria-label="Предыдущая неделя" disabled="{{ nwk.prevOff }}" onClick="{{ nwk.prev }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <span style="flex: 1; min-width: 0; text-align: center; font-size: 14px; font-weight: 700">{{ nwk.label }}</span>
+          <button type="button" class="wkb" aria-label="Следующая неделя" disabled="{{ nwk.nextOff }}" onClick="{{ nwk.next }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div style="display: flex; gap: 6px">
+          <sc-for list="{{ nDays }}" as="d" hint-placeholder-count="7">
+            <button type="button" class="day" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}"><span>{{ d.wd }}</span>{{ d.n }}</button>
+          </sc-for>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{ nTimes }}" as="item" hint-placeholder-count="6">
+            <span class="pill"><button type="button" class="opt" aria-pressed="{{ item.on }}" disabled="{{ item.taken }}" onClick="{{ item.pick }}">{{ item.t }}</button><button type="button" class="x" aria-label="Убрать время {{ item.t }}" onClick="{{ item.del }}">✕</button></span>
+          </sc-for>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <div class="field" style="flex: 1; min-width: 0; min-height: 48px">
+            <input type="text" aria-label="Своё время" value="{{ nCT }}" placeholder="Своё время, например 16:15" onChange="{{ onCT }}" style="font-size: 15px">
+          </div>
+          <button type="button" class="btn sec" onClick="{{ addCT }}" style="min-height: 48px; padding: 0 16px; font-size: 15px">Добавить</button>
+        </div>
+        <sc-if value="{{ nCTErr }}" hint-placeholder-val="{{ false }}">
+          <span style="font-size: 13px; font-weight: 600; color: var(--c)">Впишите время как 16:15</span>
+        </sc-if>
+        <sc-if value="{{ nNoSlots }}" hint-placeholder-val="{{ false }}">
+          <span class="muted" style="font-size: 14px">На этот день всё занято. Выберите другую дату.</span>
+        </sc-if>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <div class="step"><i>4</i><span class="h2">Сумма и оплата</span></div>
+        <div class="field">
+          <input type="text" aria-label="Сумма" value="{{ nPrice }}" onChange="{{ onPrice }}" style="font-size: 22px; font-weight: 700">
+          <b>BYN</b>
+        </div>
+        <div class="seg">
+          <sc-for list="{{ nPay }}" as="p" hint-placeholder-count="2">
+            <button type="button" class="opt" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}">{{ p.name }}</button>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <span style="font-size: 14px; font-weight: 600; line-height: 1.4">{{ nSummary }}</span>
+      <button type="button" class="btn acc" disabled="{{ nCannot }}" onClick="{{ saveNew }}">{{ nSaveText }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ showNav }}" hint-placeholder-val="{{ true }}">
+    <nav class="nav" aria-label="Основное меню">
+      <button type="button" class="nb {{ navT }}" onClick="{{ goToday }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+        Сегодня
+      </button>
+      <button type="button" class="nb {{ navC }}" onClick="{{ goClients }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.8c2 .6 3.2 2.3 3.5 5.2"/></svg>
+        Клиенты
+      </button>
+      <button type="button" class="nb {{ navM }}" onClick="{{ goMoney }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M16.5 15h1"/></svg>
+        Финансы
+      </button>
+      <button type="button" class="nb {{ navI }}" onClick="{{ goTime }}">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+        Время
+      </button>
+    </nav>
+  </sc-if>
+
+  <sc-if value="{{ showSheet }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ closeAct }}"></button>
+    <div class="sheet" role="dialog" aria-label="Действия с записью">
+      <div style="display: flex; flex-direction: column; gap: 2px; padding: 2px 4px 8px">
+        <span class="h2" style="font-size: 21px">{{ shName }}</span>
+        <span class="muted" style="font-size: 14px; font-weight: 500">{{ shWhen }}</span>
+      </div>
+      <button type="button" class="btn sec" onClick="{{ shOpen }}">Открыть карточку клиента</button>
+      <button type="button" class="btn sec" onClick="{{ shMove }}">Перенести запись</button>
+      <sc-if value="{{ canNs }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="btn sec" onClick="{{ shNs }}">{{ shNsLabel }}</button>
+      </sc-if>
+      <button type="button" class="btn sec" onClick="{{ shCancel }}" style="color: var(--c)">{{ shCancelLabel }}</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ themeOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="scrim" aria-label="Закрыть настройки" onClick="{{ toggleTheme }}"></button>
+    <div class="pop" role="group" aria-label="Настройки" style="width: 220px">
+      <sc-for list="{{ themes }}" as="t" hint-placeholder-count="4">
+        <button type="button" class="thm" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">
+          <span class="sdot" data-theme="{{ t.key }}"></span>
+          <span>{{ t.name }}</span>
+          <span class="chk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        </button>
+      </sc-for>
+      <div style="height: 1px; background: var(--line); margin: 6px"></div>
+      <button type="button" class="thm" onClick="{{ openBackup }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3"/></svg>
+        <span>Резервная копия</span>
+      </button>
+      <sc-if value="{{ canUpd }}" hint-placeholder-val="{{ false }}">
+      <button type="button" class="thm" onClick="{{ checkUpd }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v4h-4"/></svg>
+        <span>Проверить обновления</span>
+      </button>
+      </sc-if>
+      <sc-if value="{{ licEnabled }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="thm" onClick="{{ openLic }}">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3M14 9l2 2"/></svg>
+          <span>Ключ доступа</span>
+        </button>
+      </sc-if>
+      <sc-if value="{{ hasAppVer }}" hint-placeholder-val="{{ false }}">
+        <span class="muted" style="display: block; padding: 4px 12px 6px; font-size: 12.5px; font-weight: 600">Версия {{ appVer }}</span>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ locked }}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Доступ закончился" style="position: absolute; inset: 0; z-index: 25; background: var(--bg); display: flex; flex-direction: column; gap: 14px; padding: calc(36px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; box-sizing: border-box">
+      <img src="icon-192.png" width="72" height="72" alt="" style="border-radius: 18px">
+      <span class="ttl" style="font-size: 28px; line-height: 1.15">{{ lockTitle }}</span>
+      <span class="muted" style="font-size: 15px; line-height: 1.5">Чтобы продолжить, введите ключ доступа. Все ваши записи сохранены и никуда не делись.</span>
+      <div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">Код этого устройства</span>
+        <span class="disp" style="font-size: 28px; letter-spacing: 2px">{{ licDev }}</span>
+        <span class="muted" style="font-size: 13px; line-height: 1.45">Отправьте этот код автору — в ответ придёт ключ.</span>
+        <button type="button" class="btn sec" onClick="{{ shareDev }}" style="min-height: 46px; font-size: 15px">Отправить код</button>
+        <sc-if value="{{ hasBuy }}" hint-placeholder-val="{{ false }}">
+          <button type="button" class="btn sec" onClick="{{ openBuy }}" style="min-height: 46px; font-size: 15px">Написать автору</button>
+        </sc-if>
+      </div>
+      <div class="field"><input id="lickey" type="text" aria-label="Ключ доступа" placeholder="Вставьте ключ BLK-…" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size: 15px"></div>
+      <button type="button" class="btn pri" disabled="{{ licBusy }}" onClick="{{ activate }}">Активировать</button>
+      <sc-if value="{{ licHasMsg }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 13.5px; font-weight: 600; line-height: 1.45; color: {{ licMsgColor }}">{{ licMsg }}</span>
+      </sc-if>
+      <button type="button" class="btn sec" onClick="{{ openBackup }}" style="margin-top: 8px; min-height: 46px; font-size: 15px">Сохранить резервную копию данных</button>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ licOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ licClose }}"></button>
+    <div class="sheet" role="dialog" aria-label="Ключ доступа" style="max-height: 90%; overflow-y: auto; box-sizing: border-box">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 0">
+        <span class="h2" style="font-size: 21px">Ключ доступа</span>
+        <button type="button" class="ibtn" aria-label="Закрыть" onClick="{{ licClose }}" style="width: 40px; height: 40px; border-radius: 12px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <span style="font-size: 15px; font-weight: 600; padding: 0 4px">{{ licStatus }}</span>
+      <div class="card" style="padding: 12px 14px; display: flex; align-items: center; gap: 10px">
+        <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+          <span class="lbl">Код этого устройства</span>
+          <span class="disp" style="font-size: 22px; letter-spacing: 2px">{{ licDev }}</span>
+        </div>
+        <button type="button" class="btn sec" onClick="{{ shareDev }}" style="min-height: 42px; font-size: 14px; padding: 0 14px">Отправить</button>
+      </div>
+      <sc-if value="{{ hasBuy }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="btn sec" onClick="{{ openBuy }}" style="min-height: 46px; font-size: 15px">Написать автору</button>
+      </sc-if>
+      <div class="field"><input id="lickey" type="text" aria-label="Ключ доступа" placeholder="Вставьте ключ BLK-…" autocomplete="off" autocapitalize="off" spellcheck="false" style="font-size: 15px"></div>
+      <button type="button" class="btn pri" disabled="{{ licBusy }}" onClick="{{ activate }}">Активировать</button>
+      <sc-if value="{{ licHasMsg }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 13.5px; font-weight: 600; line-height: 1.45; padding: 0 4px; color: {{ licMsgColor }}">{{ licMsg }}</span>
+      </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ bkOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ bkClose }}"></button>
+    <div class="sheet" role="dialog" aria-label="Резервная копия" style="max-height: 90%; overflow-y: auto; box-sizing: border-box">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 0">
+        <span class="h2" style="font-size: 21px">Резервная копия</span>
+        <button type="button" class="ibtn" aria-label="Закрыть" onClick="{{ bkClose }}" style="width: 40px; height: 40px; border-radius: 12px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <span class="muted" style="font-size: 13.5px; line-height: 1.45; padding: 0 4px">Раз в сутки данные сами сохраняются в ваш аккаунт Google, если в настройках телефона включено резервное копирование. Чтобы перенести данные на другой телефон или подстраховаться, сохраните копию в файл.</span>
+
+      <span class="lbl" style="padding: 8px 4px 0">Сохранить копию в файл</span>
+      <div class="field"><input id="bkp1" type="password" aria-label="Пароль для копии" placeholder="Придумайте пароль" autocomplete="new-password"></div>
+      <div class="field"><input id="bkp2" type="password" aria-label="Повторите пароль" placeholder="Повторите пароль" autocomplete="new-password"></div>
+      <button type="button" class="btn pri" disabled="{{ bkBusy }}" onClick="{{ bkExport }}">Сохранить копию</button>
+
+      <span class="lbl" style="padding: 12px 4px 0">Восстановить из файла</span>
+      <label class="btn sec" style="cursor: pointer">
+        Выбрать файл копии
+        <input type="file" onChange="{{ bkPick }}" style="display: none">
+      </label>
+      <sc-if value="{{ bkHasFile }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 14px; font-weight: 600; padding: 0 4px; word-break: break-all">Файл: {{ bkFile }}</span>
+        <div class="field"><input id="bkp3" type="password" aria-label="Пароль от копии" placeholder="Пароль от копии" autocomplete="off"></div>
+        <button type="button" class="btn sec" disabled="{{ bkBusy }}" onClick="{{ bkRestore }}">{{ bkRestoreLabel }}</button>
+      </sc-if>
+      <sc-if value="{{ bkHasMsg }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 13.5px; font-weight: 600; line-height: 1.45; padding: 0 4px; color: {{ bkMsgColor }}">{{ bkMsg }}</span>
+      </sc-if>
+    </div>
+  </sc-if>
+
+</div></template>
+<script>
+// ---------- Обновления ----------
+// Адрес файла version.json последнего релиза на GitHub. Пока пусто — проверка выключена.
+const PSY_UPDATE_URL = 'https://github.com/eshtucko-del/bloknote/releases/latest/download/version.json';
+
+// ---------- Хранилище и резервные копии ----------
+// В приложении данные дублируются в Preferences (SharedPreferences Android): их забирает
+// автоматическая резервная копия Android в аккаунт Google.
+const psyIsNative = (() => { try { const C = window.Capacitor; return !!(C && C.isNativePlatform && C.isNativePlatform()); } catch (e) { return false; } })();
+const psyPlugin = (name) => { const C = window.Capacitor; return (C.Plugins && C.Plugins[name]) || C.registerPlugin(name); };
+const psyPrefs = psyIsNative ? psyPlugin('Preferences') : null;
+function psyMirror(k, v) {
+  if (!psyPrefs) return Promise.resolve();
+  try { return psyPrefs.set({ key: k, value: v }).catch(() => {}); } catch (e) { return Promise.resolve(); }
+}
+async function psyRestoreFromPrefs() {
+  if (!psyPrefs) return;
+  for (const k of ['psy-data', 'psy-theme', 'psy-license', 'psy-trial', 'psy-lastseen', 'psy-devid']) {
+    try {
+      const r = await psyPrefs.get({ key: k });
+      const ls = localStorage.getItem(k);
+      if (r && r.value != null && ls == null) localStorage.setItem(k, r.value);
+      else if (ls != null && (!r || r.value == null)) await psyPrefs.set({ key: k, value: ls });
+    } catch (e) {}
+  }
+}
+// ---------- Доступ: пробный период и ключи ----------
+// Открытый ключ проверки подписи (P-256). Секретный — только у автора (keys\license-private.pem).
+const PSY_LICENSE_PUB = 'BAxQxDl7YO+Uv2BTTYaKl6oWritro54fVoHXatAmHwI8An9NGmeA3WIJaG4lrDIXoW7I7g0oD2KtKv4ScPSOHk8=';
+const PSY_TRIAL_DAYS = 7;
+// Куда писать за ключом (например, https://t.me/имя). Пусто — кнопка скрыта.
+const PSY_CONTACT_URL = 'https://t.me/HASTIJlE';
+const PSY_CROCK = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+let psyLic = { status: 'active', disabled: true, dev: '', devBytes: null, today: 0, daysLeft: 0, until: null };
+
+function psyLsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} psyMirror(k, v); }
+// Сегодняшняя дата в днях; перевод часов назад больше чем на 2 дня не помогает продлить доступ.
+function psyDayNow() {
+  const now = Date.now();
+  const last = +(localStorage.getItem('psy-lastseen') || 0);
+  let eff = now;
+  if (last && now < last - 2 * 864e5) eff = last;
+  if (eff > last) psyLsSet('psy-lastseen', String(eff));
+  const d = new Date(eff);
+  return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+}
+function psyDayStr(day) {
+  const d = new Date(day * 864e5);
+  const p = (n) => (n < 10 ? '0' + n : '' + n);
+  return p(d.getUTCDate()) + '.' + p(d.getUTCMonth() + 1) + '.' + d.getUTCFullYear();
+}
+async function psyDeviceBytes() {
+  let raw = '';
+  if (psyIsNative) { try { raw = (await psyPlugin('License').getDeviceId()).id || ''; } catch (e) {} }
+  if (!raw) {
+    raw = localStorage.getItem('psy-devid') || '';
+    if (!raw) {
+      raw = Array.from(crypto.getRandomValues(new Uint8Array(16))).map((b) => b.toString(16).padStart(2, '0')).join('');
+      psyLsSet('psy-devid', raw);
+    }
+  }
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode('bloknot:' + raw)));
+  return h.slice(0, 5);
+}
+function psyDevCode(b) {
+  let bits = 0n;
+  for (const x of b) bits = (bits << 8n) | BigInt(x);
+  let s = '';
+  for (let i = 0; i < 8; i++) { s = PSY_CROCK[Number(bits & 31n)] + s; bits >>= 5n; }
+  return s.slice(0, 4) + '-' + s.slice(4);
+}
+// Ключ: "BLK-" + base64url(версия[1] + устройство[5] + срок в днях[2] + подпись ECDSA[64]).
+async function psyCheckKey(key, devBytes) {
+  const m = /^BLK-([A-Za-z0-9_-]+)$/.exec(String(key || '').replace(/\s+/g, ''));
+  if (!m || !PSY_LICENSE_PUB) return null;
+  let b;
+  try { b = psyB64.dec(m[1].replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((m[1].length + 3) % 4)); } catch (e) { return null; }
+  if (b.length !== 72 || b[0] !== 1) return null;
+  const payload = b.slice(0, 8);
+  const pub = await crypto.subtle.importKey('raw', psyB64.dec(PSY_LICENSE_PUB), { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+  const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, pub, b.slice(8), payload);
+  if (!ok) return null;
+  const until = (payload[6] << 8) | payload[7];
+  for (let i = 0; i < 5; i++) if (payload[1 + i] !== devBytes[i]) return { wrongDevice: true, until: until };
+  return { until: until };
+}
+async function psyLicInit() {
+  const devBytes = await psyDeviceBytes();
+  const today = psyDayNow();
+  let trial = +(localStorage.getItem('psy-trial') || 0);
+  if (!trial) { trial = today; psyLsSet('psy-trial', String(trial)); }
+  const res = { dev: psyDevCode(devBytes), devBytes: devBytes, today: today, status: 'trial', until: null, daysLeft: 0, disabled: !PSY_LICENSE_PUB };
+  const trialLeft = Math.max(0, trial + PSY_TRIAL_DAYS - today);
+  const k = localStorage.getItem('psy-license');
+  if (k && PSY_LICENSE_PUB) {
+    try {
+      const v = await psyCheckKey(k, devBytes);
+      if (v && !v.wrongDevice) { res.until = v.until; if (v.until >= today) { res.status = 'active'; res.daysLeft = v.until - today; } }
+    } catch (e) {}
+  }
+  if (res.status !== 'active') { res.status = trialLeft > 0 ? 'trial' : 'expired'; res.daysLeft = trialLeft; }
+  if (res.disabled) res.status = 'active';
+  psyLic = res;
+  return res;
+}
+
+const psyB64 = {
+  enc(u8) { let s = ''; for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000)); return btoa(s); },
+  dec(b) { const s = atob(b); const u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
+};
+async function psyKey(pass, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+// Файл копии: JSON с солью, IV и шифротекстом AES-GCM; ключ из пароля через PBKDF2-SHA256.
+async function psyEncrypt(text, pass) {
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const iter = 250000;
+  const key = await psyKey(pass, salt, iter);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(text)));
+  return JSON.stringify({ app: 'psy-notebook-backup', v: 1, kdf: 'PBKDF2-SHA256', iter: iter, salt: psyB64.enc(salt), iv: psyB64.enc(iv), ct: psyB64.enc(ct) });
+}
+async function psyDecrypt(fileText, pass) {
+  let o;
+  try { o = JSON.parse(fileText); } catch (e) { throw new Error('format'); }
+  if (!o || o.app !== 'psy-notebook-backup' || !o.ct) throw new Error('format');
+  const key = await psyKey(pass, psyB64.dec(o.salt), o.iter || 250000);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: psyB64.dec(o.iv) }, key, psyB64.dec(o.ct));
+  return new TextDecoder().decode(pt);
+}
+async function psySaveFile(name, text) {
+  if (psyIsNative) {
+    const r = await psyPlugin('Filesystem').writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' });
+    await psyPlugin('Share').share({ title: 'Резервная копия Блокнота', files: [r.uri], dialogTitle: 'Куда сохранить копию' });
+    return;
+  }
+  try {
+    const file = new File([text], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Резервная копия Блокнота' }); return; }
+  } catch (e) { if (e && e.name === 'AbortError') throw new Error('cancel'); }
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+
+class DCLogic{
+  constructor(props){this.props=props||{};this.state={};this._q=false;}
+  setState(p){Object.assign(this.state,typeof p==='function'?p(this.state):p);this._sched();}
+  forceUpdate(){this._sched();}
+  _sched(){if(this._q)return;this._q=true;Promise.resolve().then(()=>{this._q=false;if(this._render)this._render();});}
+}
+
+class Component extends DCLogic {
+  componentDidMount() {
+    try { this._tick = setInterval(() => this.forceUpdate(), 30000); } catch (e) {}
+  }
+  componentWillUnmount() {
+    try { clearInterval(this._tick); clearTimeout(this._flashT); } catch (e) {}
+  }
+  async activate() {
+    const key = this.bkVal('lickey').replace(/\s+/g, '');
+    if (!key) { this.setState({ licMsg: 'Вставьте ключ, который вам прислали', licErr: true }); return; }
+    this.setState({ licBusy: true, licMsg: '', licErr: false });
+    let v = null;
+    try { v = await psyCheckKey(key, psyLic.devBytes); } catch (e) {}
+    if (!v) { this.setState({ licBusy: false, licErr: true, licMsg: 'Ключ не подходит. Проверьте, что скопировали его целиком.' }); return; }
+    if (v.wrongDevice) { this.setState({ licBusy: false, licErr: true, licMsg: 'Этот ключ выдан для другого устройства. Код этого устройства: ' + psyLic.dev }); return; }
+    if (v.until < psyLic.today) { this.setState({ licBusy: false, licErr: true, licMsg: 'Срок этого ключа уже закончился (' + psyDayStr(v.until) + ').' }); return; }
+    psyLsSet('psy-license', key);
+    await psyLicInit();
+    const el = document.getElementById('lickey');
+    if (el) el.value = '';
+    this.setState({ licBusy: false, licErr: false, licMsg: '', licOpen: false });
+    this.flashFor('Ключ активирован. Доступ до ' + psyDayStr(v.until) + ' включительно.');
+  }
+  async shareDev() {
+    const text = 'Блокнот психолога. Код устройства: ' + psyLic.dev;
+    try {
+      if (psyIsNative) { await psyPlugin('Share').share({ text: text, dialogTitle: 'Отправить код устройства' }); return; }
+      if (navigator.share) { await navigator.share({ text: text }); return; }
+      await navigator.clipboard.writeText(psyLic.dev);
+      this.setState({ licMsg: 'Код скопирован: ' + psyLic.dev, licErr: false });
+    } catch (e) {
+      const m = String((e && e.message) || e || '');
+      if (!/cancel/i.test(m)) this.setState({ licMsg: 'Перепишите код вручную: ' + psyLic.dev, licErr: false });
+    }
+  }
+  flashFor(msg) {
+    try { clearTimeout(this._flashT); } catch (e) {}
+    this.setState({ flash: msg, screen: 'today', themeOpen: false });
+    this._flashT = setTimeout(() => this.setState({ flash: '' }), 4000);
+  }
+  async checkUpdate(manual) {
+    if (!psyIsNative || !PSY_UPDATE_URL) { if (manual) this.flashFor('Проверка обновлений пока не настроена'); return; }
+    try {
+      const info = await psyPlugin('App').getInfo();
+      const cur = parseInt(info.build, 10) || 0;
+      const r = await psyPlugin('CapacitorHttp').get({ url: PSY_UPDATE_URL, headers: { 'Cache-Control': 'no-cache' }, responseType: 'json' });
+      let v = r && r.data;
+      if (typeof v === 'string') v = JSON.parse(v);
+      if (!r || r.status !== 200 || !v || !v.versionCode || !v.apk) throw new Error('bad');
+      if (+v.versionCode > cur) {
+        this.setState({ upd: { code: +v.versionCode, name: String(v.versionName || ''), apk: String(v.apk), sha: String(v.sha256 || ''), notes: String(v.notes || '') }, updHidden: false, updMsg: '', updBusy: false });
+        if (manual) this.setState({ screen: 'today', themeOpen: false });
+      } else if (manual) {
+        this.flashFor('У вас последняя версия ' + info.version);
+      }
+    } catch (e) {
+      if (manual) this.flashFor('Не удалось проверить обновления. Проверьте интернет.');
+    }
+  }
+  async doUpdate() {
+    const u = this.state.upd;
+    if (!u || this.state.updBusy) return;
+    const U = psyPlugin('Updater');
+    try {
+      const c = await U.canInstall();
+      if (!c.allowed) {
+        this.setState({ updMsg: 'Разрешите «Блокноту» устанавливать приложения, вернитесь сюда и нажмите «Обновить» ещё раз.' });
+        await U.openInstallSettings();
+        return;
+      }
+      this.setState({ updBusy: true, updPct: 0, updMsg: '' });
+      if (!this._updL) this._updL = await U.addListener('progress', (e) => this.setState({ updPct: e.percent }));
+      await U.downloadAndInstall({ url: u.apk, sha256: u.sha });
+      this.setState({ updBusy: false, updMsg: 'Подтвердите установку в окне Android. Данные сохранятся.' });
+    } catch (e) {
+      const m = String((e && e.message) || e || '');
+      this.setState({ updBusy: false, updMsg: /checksum/.test(m) ? 'Файл обновления повреждён. Попробуйте ещё раз.' : 'Не получилось скачать обновление. Проверьте интернет и попробуйте ещё раз.' });
+    }
+  }
+  bkVal(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+  async bkExport() {
+    const p1 = this.bkVal('bkp1');
+    const p2 = this.bkVal('bkp2');
+    if (p1.length < 4) { this.setState({ bkMsg: 'Пароль — минимум 4 символа', bkErr: true }); return; }
+    if (p1 !== p2) { this.setState({ bkMsg: 'Пароли не совпадают', bkErr: true }); return; }
+    this.setState({ bkBusy: true, bkMsg: 'Шифрую копию…', bkErr: false });
+    try {
+      const payload = JSON.stringify({ data: JSON.parse(localStorage.getItem('psy-data') || '{}'), theme: localStorage.getItem('psy-theme'), savedAt: new Date().toISOString() });
+      const text = await psyEncrypt(payload, p1);
+      const d = new Date();
+      const p = (n) => (n < 10 ? '0' + n : '' + n);
+      const name = 'bloknot-kopiya-' + d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + '.json';
+      await psySaveFile(name, text);
+      ['bkp1', 'bkp2'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ''; });
+      this.setState({ bkBusy: false, bkMsg: 'Копия готова: ' + name + '. Запомните пароль — без него копию не открыть.', bkErr: false });
+    } catch (e) {
+      const m = String((e && e.message) || e || '');
+      if (/cancel/i.test(m)) { this.setState({ bkBusy: false, bkMsg: '', bkErr: false }); return; }
+      this.setState({ bkBusy: false, bkMsg: 'Не получилось сохранить копию', bkErr: true });
+    }
+  }
+  async bkPick(ev) {
+    const input = ev.target;
+    const f = input.files && input.files[0];
+    if (!f) return;
+    try {
+      this._bkText = await f.text();
+      this.setState({ bkFile: f.name, bkMsg: '', bkErr: false, bkArm: false });
+    } catch (e) {
+      this.setState({ bkMsg: 'Не удалось прочитать файл', bkErr: true });
+    }
+    input.value = '';
+  }
+  async bkRestore() {
+    if (!this._bkText) return;
+    const pass = this.bkVal('bkp3');
+    if (!pass) { this.setState({ bkMsg: 'Введите пароль от копии', bkErr: true }); return; }
+    this.setState({ bkBusy: true, bkMsg: 'Проверяю копию…', bkErr: false });
+    let obj = null;
+    try { obj = JSON.parse(await psyDecrypt(this._bkText, pass)); }
+    catch (e) {
+      this.setState({ bkBusy: false, bkArm: false, bkErr: true, bkMsg: e && e.message === 'format' ? 'Это не файл копии Блокнота' : 'Неверный пароль или файл повреждён' });
+      return;
+    }
+    if (!obj || !obj.data || typeof obj.data !== 'object') { this.setState({ bkBusy: false, bkArm: false, bkErr: true, bkMsg: 'В файле нет данных' }); return; }
+    if (!this.state.bkArm) {
+      const n = (obj.data.clients || []).length;
+      let when = '';
+      try { const d = new Date(obj.savedAt); if (!isNaN(d)) when = ' от ' + d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) {}
+      this.setState({ bkBusy: false, bkArm: true, bkErr: false, bkMsg: 'Копия' + when + ', клиентов: ' + n + '. Нажмите «Заменить данные» — всё, что сейчас в приложении, заменится этой копией.' });
+      return;
+    }
+    const json = JSON.stringify(obj.data);
+    localStorage.setItem('psy-data', json);
+    await psyMirror('psy-data', json);
+    if (obj.theme) { localStorage.setItem('psy-theme', obj.theme); await psyMirror('psy-theme', obj.theme); }
+    location.reload();
+  }
+  handleBack() {
+    const s = Object.assign({}, this._saved || {}, this.state || {});
+    const screen = s.screen || 'today';
+    if (s.themeOpen) { this.setState({ themeOpen: false }); return true; }
+    if (s.licOpen) { this.setState({ licOpen: false, licMsg: '' }); return true; }
+    if (s.bkOpen) { this._bkText = null; this.setState({ bkOpen: false, bkFile: null, bkMsg: '', bkArm: false }); return true; }
+    if (s.act) { this.setState({ act: null, actArm: false }); return true; }
+    if (screen === 'new') { const fr = ['today', 'clients', 'client', 'cal'].indexOf(s.nfrom) >= 0 ? s.nfrom : 'today'; this.setState({ screen: fr, dir: 'sr', ed: null }); return true; }
+    if (screen === 'client') { this.setState({ screen: 'clients', dir: 'sr' }); return true; }
+    if (screen !== 'today') { this.setState({ screen: 'today', dir: 'sr', ed: null }); return true; }
+    return false;
+  }
+  renderVals() {
+    if (this._saved === undefined) {
+      this._saved = {};
+      try { this._saved = JSON.parse(window.localStorage.getItem('psy-data') || '{}') || {}; } catch (e) { this._saved = {}; }
+    }
+    const s = Object.assign({}, this._saved, this.state || {});
+    const KEYS = ['clients', 'sessions', 'nid', 'exp', 'rate', 'base', 'slots', 'services'];
+    const set = (p) => {
+      this.setState(p);
+      try {
+        const all = Object.assign({}, s, p);
+        const out = {};
+        KEYS.forEach((k) => { if (all[k] !== undefined) out[k] = all[k]; });
+        const json = JSON.stringify(out);
+        window.localStorage.setItem('psy-data', json);
+        psyMirror('psy-data', json);
+      } catch (e) {}
+    };
+    const num = (v) => {
+      const n = parseFloat(String(v == null ? '' : v).replace(',', '.'));
+      return isFinite(n) && n > 0 ? n : 0;
+    };
+    const pad = (n) => (n < 10 ? '0' + n : '' + n);
+    const fmt = (n) => n.toLocaleString('ru-RU', { maximumFractionDigits: 2 });
+    const plural = (n, f) => {
+      const a = n % 10;
+      const b = n % 100;
+      if (b >= 11 && b <= 14) return f[2];
+      if (a === 1) return f[0];
+      if (a >= 2 && a <= 4) return f[1];
+      return f[2];
+    };
+    const fmtDur = (min) => {
+      if (min < 1) return 'меньше минуты';
+      if (min < 60) return min + ' мин';
+      const h = Math.floor(min / 60);
+      const r = min % 60;
+      if (h < 24) return r ? h + ' ч ' + r + ' мин' : h + ' ч';
+      const d = Math.floor(h / 24);
+      const hh = h % 24;
+      return hh ? d + ' д ' + hh + ' ч' : d + ' д';
+    };
+    const MALE_A = ['никита', 'илья', 'лёва', 'сава', 'фока', 'кузьма', 'данила', 'гаврила'];
+    const isF = (name) => {
+      const f = String(name).trim().split(' ')[0].toLowerCase();
+      return /[ая]$/.test(f) && MALE_A.indexOf(f) < 0;
+    };
+    const toMin = (t) => parseInt(t.slice(0, 2), 10) * 60 + parseInt(t.slice(3), 10);
+
+    // ---------- тема ----------
+    const themeKeys = ['mint', 'graphite'];
+    let theme = s.theme;
+    if (!theme) { try { theme = window.localStorage.getItem('psy-theme'); } catch (e) { theme = null; } }
+    if (themeKeys.indexOf(theme) < 0) theme = this.props.theme || 'graphite';
+    if (themeKeys.indexOf(theme) < 0) theme = 'graphite';
+    const themeNames = { mint: 'Светлая', graphite: 'Тёмная' };
+    const themes = themeKeys.map((k) => ({
+      key: k,
+      name: themeNames[k],
+      on: k === theme,
+      pick: () => {
+        try { window.localStorage.setItem('psy-theme', k); psyMirror('psy-theme', k); } catch (e) {}
+        set({ theme: k, themeOpen: false });
+      }
+    }));
+
+    // ---------- данные ----------
+    const SLOTS = (s.slots || ['10:00', '11:30', '14:00', '15:30', '17:00', '18:30']).slice().sort((a, b) => toMin(a) - toMin(b));
+    const T0 = new Date();
+    const WD = ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+    const WF = ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'];
+    const WA = ['В воскресенье', 'В понедельник', 'Во вторник', 'В среду', 'В четверг', 'В пятницу', 'В субботу'];
+    const MG = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
+    const MN = ['январь', 'февраль', 'март', 'апрель', 'май', 'июнь', 'июль', 'август', 'сентябрь', 'октябрь', 'ноябрь', 'декабрь'];
+    const MS = ['Янв', 'Фев', 'Мар', 'Апр', 'Май', 'Июн', 'Июл', 'Авг', 'Сен', 'Окт', 'Ноя', 'Дек'];
+    // Даты: записи хранятся с настоящей датой 'ГГГГ-ММ-ДД', смещение от сегодня считается при каждом показе.
+    const dAt = (i) => new Date(T0.getFullYear(), T0.getMonth(), T0.getDate() + i);
+    const keyOf = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const parseKey = (k) => { const p = String(k).split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); };
+    const diffOf = (k) => Math.round((parseKey(k) - dAt(0)) / 864e5);
+    const dinfo = (i) => {
+      const d = dAt(i);
+      const w = d.getDay();
+      const dm = d.getDate() + ' ' + MG[d.getMonth()];
+      let rel = dm;
+      if (i === 0) rel = 'Сегодня';
+      else if (i === 1) rel = 'Завтра';
+      else if (i === -1) rel = 'Вчера';
+      else if (i > 1 && i < 7) rel = WA[w];
+      return { key: keyOf(d), wd: WD[w], n: d.getDate(), mon: MG[d.getMonth()], dm: dm, full: WF[w], short: WD[w] + ', ' + dm, rel: rel };
+    };
+    const DAYS = [0, 1, 2, 3, 4, 5, 6].map(dinfo);
+    const todayStr = DAYS[0].n + ' ' + DAYS[0].mon;
+    const clients = s.clients || [];
+    const cmap = {};
+    clients.forEach((c) => { cmap[c.id] = c; });
+
+    // Перенос старых данных (записи со смещением «day» и траты по ключам sep/oct/nov/dec).
+    let sessions = s.sessions || [];
+    let nidNow = s.nid || 100;
+    let dirty = false;
+    if (sessions.some((x) => !x.date)) {
+      sessions = sessions.map((x) => {
+        if (x.date) return x;
+        const y = Object.assign({}, x, { date: keyOf(dAt(x.day || 0)) });
+        delete y.day;
+        return y;
+      });
+      dirty = true;
+    }
+    let exps = s.exp || {};
+    const OLDM = { sep: 8, oct: 9, nov: 10, dec: 11 };
+    if (Object.keys(exps).some((k) => OLDM[k] !== undefined)) {
+      const nx = {};
+      Object.keys(exps).forEach((k) => {
+        if (OLDM[k] === undefined) { nx[k] = exps[k]; return; }
+        const m = OLDM[k];
+        const y = m <= T0.getMonth() ? T0.getFullYear() : T0.getFullYear() - 1;
+        if ((exps[k] || []).length) nx[y + '-' + pad(m + 1)] = exps[k];
+      });
+      exps = nx;
+      dirty = true;
+    }
+    // Еженедельные записи: продлеваем каждую серию на HORIZON дней вперёд (столько же можно листать при записи).
+    const HORIZON = 62;
+    const lastOf = {};
+    sessions.forEach((x) => {
+      const sid = x.sid || x.id;
+      if (!lastOf[sid] || x.date > lastOf[sid].date) lastOf[sid] = x;
+    });
+    const added = [];
+    Object.keys(lastOf).forEach((k) => {
+      const x = lastOf[k];
+      if (!x.rep || !cmap[x.cid]) return;
+      let i = diffOf(x.date) + 7;
+      while (i < 0) i += 7;
+      for (; i <= HORIZON; i += 7) {
+        added.push({ id: nidNow, sid: x.sid || x.id, cid: x.cid, date: keyOf(dAt(i)), t: x.t, price: x.price, pay: x.pay || 'cash', svc: x.svc || null, paid: false, rep: true });
+        nidNow += 1;
+      }
+    });
+    if (added.length) { sessions = sessions.concat(added); dirty = true; }
+    if (dirty) set({ sessions: sessions, exp: exps, nid: nidNow });
+
+    const nowD = new Date();
+    const nowMin = nowD.getHours() * 60 + nowD.getMinutes();
+    const enriched = sessions.filter((x) => !x.cx).map((x) => {
+      const st = toMin(x.t);
+      const day = diffOf(x.date);
+      const abs = day * 1440 + st;
+      const status = nowMin >= abs + 50 ? 'done' : (nowMin >= abs ? 'now' : 'later');
+      return Object.assign({}, x, { day: day, st: st, abs: abs, status: status, client: cmap[x.cid] });
+    }).sort((a, b) => a.abs - b.abs);
+    const nextS = enriched.filter((e) => e.status !== 'done' && !e.ns)[0];
+    const nameOf = (e) => (e.client ? e.client.name : '—');
+    const modeOf = (e) => (e.client ? e.client.mode : 'Онлайн');
+
+    const screen = s.screen || 'today';
+    const sd = s.day >= 0 && s.day <= HORIZON ? s.day : 0;
+    const rank = { today: 0, cal: 0.5, clients: 1, client: 1.5, money: 2, time: 3, new: 10 };
+    // Полоса из 7 дней; неделя = блок по 7 дней начиная с сегодня.
+    const wkLabel = (w) => { const a = dinfo(w * 7); const b = dinfo(w * 7 + 6); return (a.mon === b.mon ? a.n : a.dm) + ' – ' + b.dm + (w === 0 ? ' · эта неделя' : ''); };
+    const wkNav = (cur, setDay) => {
+      const w = Math.floor(cur / 7);
+      return { label: wkLabel(w), prevOff: w <= 0, nextOff: (w + 1) * 7 > HORIZON, prev: () => { if (w > 0) setDay((w - 1) * 7); }, next: () => { if ((w + 1) * 7 <= HORIZON) setDay((w + 1) * 7); } };
+    };
+    const go = (sc, extra) => set(Object.assign({ screen: sc, themeOpen: false, dir: rank[sc] >= rank[screen] ? 'sl' : 'sr' }, extra || {}));
+    const openClient = (id) => go('client', { sel: id, noteText: '', ctab: 'hist' });
+    const openNew = (patch) => go('new', Object.assign({ nc: null, ncu: '', nd: sd, nt: null, np: '80', npay: 'cash', nrep: false, nsv: null, svArm: null, svcNew: '', ed: null, nfrom: screen === 'new' ? (s.nfrom || 'today') : screen }, patch || {}));
+    const nFrom = ['today', 'clients', 'client', 'cal'].indexOf(s.nfrom) >= 0 ? s.nfrom : 'today';
+    const leaveNew = () => go(nFrom, { ed: null });
+
+    // ---------- Сегодня ----------
+    let heroLabel = 'Следующий клиент через';
+    let heroBig = '—';
+    let heroName = '';
+    let heroSub = 'Добавьте запись кнопкой «+»';
+    if (nextS && nextS.status === 'now') {
+      heroLabel = 'Сейчас идёт сессия';
+      heroBig = 'ещё ' + fmtDur(nextS.st + 50 - nowMin);
+      heroName = nameOf(nextS);
+      heroSub = 'До ' + pad(Math.floor((nextS.st + 50) / 60)) + ':' + pad((nextS.st + 50) % 60) + ' · ' + modeOf(nextS);
+    } else if (nextS) {
+      heroBig = fmtDur(nextS.abs - nowMin);
+      heroName = nameOf(nextS);
+      heroSub = dinfo(nextS.day).rel + ' в ' + nextS.t + ' · ' + modeOf(nextS);
+    } else {
+      heroLabel = 'Ближайших записей нет';
+    }
+
+    const actS = s.act ? enriched.filter((e) => e.id === s.act)[0] : null;
+    const flashMsg = (m, extra) => {
+      try { clearTimeout(this._flashT); } catch (e) {}
+      set(Object.assign({ flash: m, act: null, actArm: false }, extra || {}));
+      this._flashT = setTimeout(() => this.setState({ flash: '' }), 5000);
+    };
+    const daySess = enriched.filter((e) => e.day === sd);
+    const daySessA = daySess.filter((e) => !e.ns);
+    const rows = daySess.map((e) => {
+      let cls = 'later';
+      let ccls = 'info';
+      let chip = 'через ' + fmtDur(e.abs - nowMin);
+      if (e.ns) { cls = 'later'; ccls = 'info'; chip = isF(nameOf(e)) ? 'Не пришла' : 'Не пришёл'; }
+      else if (e.paid) { cls = 'paid'; ccls = 'ok'; chip = 'Оплачено'; }
+      else if (e.status === 'done') { cls = 'unpaid'; ccls = 'wait'; chip = 'Ждём оплаты'; }
+      else if (nextS && nextS.id === e.id) {
+        cls = 'hot';
+        ccls = 'hot';
+        chip = e.status === 'now' ? 'идёт сейчас' : 'через ' + fmtDur(e.abs - nowMin);
+      }
+      return {
+        time: e.t,
+        name: nameOf(e),
+        mode: modeOf(e) + (e.svc ? ' · ' + e.svc : '') + (e.rep ? ' · постоянный' : ''),
+        cls: cls,
+        ccls: ccls,
+        chip: chip,
+        open: () => set({ act: e.id, actArm: false })
+      };
+    });
+    const unpaid = enriched.filter((e) => e.status === 'done' && !e.paid && !e.ns).reverse().map((e) => ({
+      name: nameOf(e) + (e.day < 0 ? ', ' + dinfo(e.day).dm : ''),
+      price: fmt(e.price),
+      pay: () => set({ sessions: sessions.map((x) => (x.id === e.id ? Object.assign({}, x, { paid: true }) : x)) })
+    }));
+    const receivedN = daySess.filter((e) => e.paid).reduce((a, e) => a + e.price, 0);
+    const taken = daySess.map((e) => e.t);
+    const freeSlots = SLOTS.filter((t) => taken.indexOf(t) < 0 && (sd > 0 || toMin(t) > nowMin)).map((t) => ({
+      t: t,
+      pick: () => openNew({ nd: sd, nt: t })
+    }));
+    const sdW = Math.floor(sd / 7) * 7;
+    const dayItems = [0, 1, 2, 3, 4, 5, 6].map((i) => { const d = dinfo(sdW + i); return { wd: d.wd, n: d.n, on: sdW + i === sd, pick: () => set({ day: sdW + i }) }; });
+    const dayHoursN = Math.round(daySessA.length * 50 / 60 * 10) / 10;
+
+    // ---------- Клиенты ----------
+    const cstats = (c) => {
+      const cs = enriched.filter((e) => e.cid === c.id);
+      const doneAll = cs.filter((e) => e.status === 'done');
+      const done = doneAll.filter((e) => !e.ns);
+      const P = c.past || {};
+      const meetings = (P.count || 0) + done.length;
+      const received = (P.received || 0) + done.filter((e) => e.paid).reduce((a, e) => a + e.price, 0);
+      const debt = (P.debt || 0) + done.filter((e) => !e.paid).reduce((a, e) => a + e.price, 0);
+      const up = cs.filter((e) => e.status !== 'done')[0];
+      return { cs: cs, doneAll: doneAll, done: done, meetings: meetings, received: received, debt: debt, up: up };
+    };
+    const cf = s.cf || 'all';
+    const q = s.q || '';
+    const allRows = clients.map((c) => {
+      const st = cstats(c);
+      return {
+        id: c.id,
+        name: c.name,
+        debt: st.debt,
+        sub: st.up ? dinfo(st.up.day).short.split(',')[0] + ', ' + st.up.t : 'Пока не записан(а)',
+        ccls: st.debt > 0 ? 'wait' : 'info',
+        chip: st.debt > 0 ? (isF(c.name) ? 'Должна ' : 'Должен ') + fmt(st.debt) + ' BYN' : st.meetings + ' ' + plural(st.meetings, ['встреча', 'встречи', 'встреч']),
+        open: () => openClient(c.id),
+        armed: s.carm === c.id,
+        notArmed: s.carm !== c.id,
+        del: () => {
+          if (s.carm !== c.id) { set({ carm: c.id }); return; }
+          set({ carm: null, clients: clients.filter((x) => x.id !== c.id), sessions: sessions.filter((x) => x.cid !== c.id), sel: s.sel === c.id ? undefined : s.sel });
+        }
+      };
+    });
+    const debtCount = allRows.filter((r) => r.debt > 0).length;
+    const clientRows = allRows.filter((r) => (cf === 'all' || r.debt > 0) && (!q.trim() || r.name.toLowerCase().indexOf(q.trim().toLowerCase()) >= 0));
+    const filters = [{ key: 'all', name: 'Все · ' + allRows.length }, { key: 'debt', name: 'Должны · ' + debtCount }].map((f) => ({
+      name: f.name,
+      on: f.key === cf,
+      pick: () => set({ cf: f.key })
+    }));
+
+    // ---------- Карточка клиента ----------
+    const sel = cmap[s.sel] || clients[0] || { id: '', name: '', contact: '', mode: 'Онлайн', past: { count: 0, received: 0, debt: 0, last: [] }, notes: [] };
+    const cst = cstats(sel);
+    const cHistory = cst.doneAll.slice().reverse().map((e) => ({
+      date: dinfo(e.day).dm,
+      text: e.ns ? (isF(sel.name) ? 'Не пришла' : 'Не пришёл') : (e.svc ? e.svc + ' · ' : '') + (e.paid ? (e.pay === 'card' ? 'Перевод' : 'Наличные') + ' · ' + fmt(e.price) + ' BYN' : 'Ждём оплаты'),
+      cls: e.ns ? 'info' : (e.paid ? 'ok' : 'wait')
+    })).concat(((sel.past || {}).last || []).map((d) => ({ date: d, text: 'Оплачено', cls: 'ok' })));
+    const noteText = s.noteText || '';
+    const ctab = s.ctab || 'hist';
+
+    // ---------- Новая запись ----------
+    const nc = s.nc === undefined ? null : s.nc;
+    const ncu = s.ncu || '';
+    const nd = s.nd == null ? sd : s.nd;
+    const nt = s.nt === undefined ? null : s.nt;
+    const np = s.np === undefined ? '80' : s.np;
+    const npay = s.npay || 'cash';
+    const nrep = !!s.nrep;
+    const SERVICES = s.services || [];
+    const nsv = s.nsv || null;
+    const takenN = enriched.filter((e) => e.day === nd && e.id !== s.ed).map((e) => e.t);
+    const nTimes = SLOTS.map((t) => {
+      const isTaken = takenN.indexOf(t) >= 0 || (nd === 0 && toMin(t) <= nowMin);
+      return { t: t, taken: isTaken, on: !isTaken && t === nt, pick: () => set({ nt: t }), del: () => set({ slots: SLOTS.filter((x) => x !== t), nt: nt === t ? null : nt }) };
+    });
+    const nNoSlots = nTimes.every((x) => x.taken);
+    const hasWho = !!nc || !!ncu.trim();
+    const hasTime = !!nt && nTimes.some((x) => x.t === nt && !x.taken);
+    const canSave = hasWho && hasTime;
+    const whoName = ncu.trim() ? ncu.trim() : (nc && cmap[nc] ? cmap[nc].name : 'Выберите клиента');
+    const payName = npay === 'cash' ? 'наличные' : 'перевод';
+    let needText = 'Выберите клиента';
+    if (hasWho && !hasTime) needText = 'Выберите время';
+    const saveNew = () => {
+      if (!canSave) return;
+      let cid = nc;
+      let nextClients = clients;
+      let nid = nidNow;
+      const nm = ncu.trim();
+      if (nm) {
+        const ex = clients.filter((c) => c.name.toLowerCase() === nm.toLowerCase())[0];
+        if (ex) {
+          cid = ex.id;
+        } else {
+          cid = 'n' + nid;
+          nid += 1;
+          nextClients = clients.concat([{ id: cid, name: nm, contact: 'Новый клиент', mode: 'Онлайн', past: { count: 0, received: 0, debt: 0, last: [] }, notes: [] }]);
+        }
+      }
+      const editing = s.ed ? sessions.filter((x) => x.id === s.ed)[0] : null;
+      const dateN = keyOf(dAt(nd));
+      const sess = editing
+        ? Object.assign({}, editing, { cid: cid, date: dateN, t: nt, price: num(np), pay: npay, svc: nsv, rep: nrep }, nrep && !editing.sid ? { sid: editing.id } : {})
+        : { id: nid, sid: nid, cid: cid, date: dateN, t: nt, price: num(np), pay: npay, svc: nsv, paid: false, rep: nrep };
+      if (!editing) nid += 1;
+      let nextSessions = editing ? sessions.map((x) => (x.id === editing.id ? sess : x)) : sessions.concat([sess]);
+      // Сняли «Постоянный клиент» с записи из серии — убираем будущие повторы этой серии.
+      if (editing && editing.rep && !nrep) {
+        const sid = editing.sid || editing.id;
+        nextSessions = nextSessions.map((x) => ((x.sid || x.id) === sid && x.id !== editing.id && x.date > editing.date && !x.paid ? Object.assign({}, x, { cx: true, rep: false }) : x));
+      }
+      const who = (nextClients.filter((c) => c.id === cid)[0] || {}).name || '';
+      try { clearTimeout(this._flashT); } catch (e) {}
+      set({
+        clients: nextClients,
+        services: nsv ? SERVICES.map((x) => (x.name === nsv ? { name: x.name, price: num(np) } : x)) : SERVICES,
+        sessions: nextSessions,
+        nid: nid,
+        screen: nFrom,
+        dir: 'sr',
+        ed: null,
+        day: nd >= 0 && nd <= HORIZON ? nd : 0,
+        flash: (editing ? 'Перенесено: ' : 'Записано: ') + who + ', ' + (nd >= 0 && nd <= 6 ? dinfo(nd).short.split(',')[0] : dinfo(nd).short) + ' в ' + nt
+      });
+      this._flashT = setTimeout(() => this.setState({ flash: '' }), 5000);
+    };
+
+    // ---------- Финансы ----------
+    // Месяц выбирается стрелками; ключ месяца 'ГГГГ-ММ', дальше текущего листать нельзя.
+    const mInfo = (key) => {
+      const y = +key.slice(0, 4);
+      const m = +key.slice(5, 7) - 1;
+      return { key: key, y: y, m: m, short: MS[m], name: MN[m] + (y !== T0.getFullYear() ? ' ' + y : ''), cur: key === curMKey };
+    };
+    const mShift = (key, o) => { const d = new Date(+key.slice(0, 4), +key.slice(5, 7) - 1 + o, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+    const mIdx = (key) => +key.slice(0, 4) * 12 + +key.slice(5, 7);
+    const curMKey = T0.getFullYear() + '-' + pad(T0.getMonth() + 1);
+    const per = /^\d{4}-\d{2}$/.test(s.per || '') && s.per <= curMKey ? s.per : curMKey;
+    const copyKeys = Object.keys(exps).filter((k) => k !== per && (exps[k] || []).length)
+      .sort((a, b) => Math.abs(mIdx(a) - mIdx(per)) - Math.abs(mIdx(b) - mIdx(per)) || (a < b ? 1 : -1)).slice(0, 4);
+    const perM = mInfo(per);
+    const pvD = new Date(perM.y, perM.m - 1, 1);
+    const pvKey = pvD.getFullYear() + '-' + pad(pvD.getMonth() + 1);
+    const monthStats = (key) => {
+      const done = enriched.filter((e) => e.status === 'done' && !e.ns && e.date.slice(0, 7) === key);
+      return {
+        sessions: done.length,
+        income: done.filter((e) => e.paid).reduce((a, e) => a + e.price, 0),
+        wait: done.filter((e) => !e.paid).reduce((a, e) => a + e.price, 0)
+      };
+    };
+    const rateStr = s.rate === undefined ? '5' : s.rate;
+    const base = s.base || 'income';
+    const list = exps[per] || [];
+    const setList = (next, extra) => {
+      const all = Object.assign({}, exps);
+      all[per] = next;
+      set(Object.assign({ exp: all }, extra || {}));
+    };
+    const pd = Object.assign({ label: perM.name + (perM.cur ? ', на ' + DAYS[0].n + ' число' : '') }, monthStats(per));
+    const expN = list.reduce((a, x) => a + num(x.amount), 0);
+    const rate = num(rateStr);
+    const baseN = base === 'income' ? pd.income : Math.max(0, pd.income - expN);
+    const taxN = Math.round(baseN * rate) / 100;
+    const netN = pd.income - expN - taxN;
+    const mHoursN = Math.round(pd.sessions * 50 / 60 * 10) / 10;
+    const perHourN = mHoursN ? Math.round(netN / mHoursN) : 0;
+    const mtab = s.mtab || 'ov';
+    const newName = s.newName || '';
+    const newAmt = s.newAmt || '';
+
+    // ---------- Время ----------
+    const tper = s.tper || 'week';
+    const weekBars = DAYS.map((d, i) => ({
+      d: d.wd,
+      s: enriched.filter((e) => e.day === i).length
+    }));
+    const mDays = new Date(T0.getFullYear(), T0.getMonth() + 1, 0).getDate();
+    const mRanges = [[1, 7], [8, 14], [15, 21], [22, 28]];
+    if (mDays > 28) mRanges.push([29, mDays]);
+    const monthBars = mRanges.map((r) => ({
+      d: r[0] === r[1] ? String(r[0]) : r[0] + '–' + r[1],
+      s: enriched.filter((e) => !e.ns && e.date.slice(0, 7) === curMKey && +e.date.slice(8) >= r[0] && +e.date.slice(8) <= r[1]).length
+    }));
+    let mHi = 0;
+    monthBars.forEach((b, i) => { if (b.s > monthBars[mHi].s) mHi = i; });
+    const curMName = MN[T0.getMonth()].charAt(0).toUpperCase() + MN[T0.getMonth()].slice(1);
+    const tData = {
+      week: { label: DAYS[0].n + ' ' + DAYS[0].mon + ' – ' + DAYS[6].n + ' ' + DAYS[6].mon, title: 'Сессий по дням', legend: 'Выделен сегодняшний день', hi: 0, bars: weekBars },
+      month: { label: curMName, title: 'Сессий по неделям', legend: 'Выделена самая загруженная неделя', hi: mHi, bars: monthBars }
+    };
+    const td = tData[tper] || tData.week;
+    const tTotal = td.bars.reduce((a, b) => a + b.s, 0);
+    const tMax = Math.max(1, Math.max.apply(null, td.bars.map((b) => b.s)));
+    const tHoursN = Math.round(tTotal * 50 / 60 * 10) / 10;
+
+    // ---------- Календарь ----------
+    const calM = /^\d{4}-\d{2}$/.test(s.calM || '') ? s.calM : curMKey;
+    const calY = +calM.slice(0, 4);
+    const calMo = +calM.slice(5, 7) - 1;
+    const calDays = new Date(calY, calMo + 1, 0).getDate();
+    const calLead = (new Date(calY, calMo, 1).getDay() + 6) % 7;
+    const calSelKey = s.calSel && s.calSel.slice(0, 7) === calM ? s.calSel : (calM === curMKey ? DAYS[0].key : calM + '-01');
+    const byDate = {};
+    enriched.forEach((e) => { (byDate[e.date] = byDate[e.date] || []).push(e); });
+    const calCells = [];
+    for (let i = 0; i < calLead; i++) calCells.push({ empty: true, day: false });
+    let calCount = 0;
+    let calIncome = 0;
+    for (let d = 1; d <= calDays; d++) {
+      const key = calM + '-' + pad(d);
+      const list = (byDate[key] || []).filter((e) => !e.ns);
+      const n = list.length;
+      calCount += n;
+      calIncome += list.filter((e) => e.paid).reduce((a, e) => a + e.price, 0);
+      const off = diffOf(key);
+      calCells.push({
+        empty: false,
+        day: true,
+        n: d,
+        on: key === calSelKey,
+        cls: (off < 0 ? 'past' : '') + (off === 0 ? ' today' : ''),
+        bg: n === 0 ? '' : 'background: color-mix(in srgb, var(--p) ' + (n === 1 ? 16 : n <= 3 ? 30 : 46) + '%, var(--card))',
+        dots: list.slice(0, 4).map(() => ({})),
+        more: n > 4,
+        aria: d + ' ' + MG[calMo] + (n ? ', записей: ' + n : ''),
+        pick: () => set({ calSel: key })
+      });
+    }
+    while (calCells.length % 7) calCells.push({ empty: true, day: false });
+    const calSelOff = diffOf(calSelKey);
+    const calSelInfo = dinfo(calSelOff);
+    const calList = byDate[calSelKey] || [];
+    const calActive = calList.filter((e) => !e.ns);
+    const calRows = calList.map((e) => {
+      let cls = 'later';
+      let ccls = 'info';
+      let chip = e.status === 'now' ? 'идёт сейчас' : (e.status === 'later' ? 'через ' + fmtDur(e.abs - nowMin) : '');
+      if (e.ns) chip = isF(nameOf(e)) ? 'Не пришла' : 'Не пришёл';
+      else if (e.paid) { cls = 'paid'; ccls = 'ok'; chip = 'Оплачено'; }
+      else if (e.status === 'done') { cls = 'unpaid'; ccls = 'wait'; chip = 'Ждём оплаты'; }
+      return {
+        time: e.t,
+        wd: '50 мин',
+        name: nameOf(e),
+        sub: [modeOf(e), e.svc, fmt(e.price) + ' BYN', e.rep ? 'постоянный' : ''].filter(Boolean).join(' · '),
+        cls: cls,
+        ccls: ccls,
+        chip: chip,
+        open: () => set({ act: e.id, actArm: false })
+      };
+    });
+    const hoursOf = (n) => (Math.round(n * 50 / 60 * 10) / 10).toLocaleString('ru-RU', { maximumFractionDigits: 1 });
+
+    const order = ['today', 'clients', 'money', 'time'];    const swReset = () => {
+      try {
+        const el = this._root && this._root.querySelector('.scroll');
+        if (el) { el.style.transition = 'transform .22s ease, opacity .22s ease'; el.style.transform = ''; el.style.opacity = ''; }
+      } catch (e) {}
+    };
+    const swMove = (ev) => {
+      if (this._skip || this._sx == null) return;
+      const dx = ev.clientX - this._sx;
+      const dy = ev.clientY - this._sy;
+      if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy)) return;
+      try {
+        const el = this._root && this._root.querySelector('.scroll');
+        if (el) { el.style.transition = 'none'; el.style.transform = 'translateX(' + Math.round(dx * 0.4) + 'px)'; el.style.opacity = String(1 - Math.min(Math.abs(dx) / 500, 0.35)); }
+      } catch (e) {}
+    };
+    const swDown = (ev) => {
+      this._root = ev.currentTarget;
+      this._sx = ev.clientX;
+      this._sy = ev.clientY;
+      let skip = false;
+      try { skip = !!(ev.target && ev.target.closest && ev.target.closest('.hs,input,textarea')); } catch (e) {}
+      this._skip = skip;
+    };
+    const swUp = (ev) => {
+      swReset();
+      if (this._skip || this._sx == null) return;
+      const dx = ev.clientX - this._sx;
+      const dy = ev.clientY - this._sy;
+      this._sx = null;
+      if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+      if (s.themeOpen || s.act || s.bkOpen || s.licOpen || psyLic.status === 'expired') return;
+      if (screen === 'new') { if (dx > 0) leaveNew(); return; }
+      if (screen === 'cal') { set({ calM: mShift(calM, dx < 0 ? 1 : -1) }); return; }
+      if (screen === 'client') { if (dx > 0) go('clients'); return; }
+      const i = order.indexOf(screen);
+      const j = dx < 0 ? i + 1 : i - 1;
+      if (j >= 0 && j < order.length) go(order[j]);
+    };
+    const C = 2 * Math.PI * 76;
+    const pv = Object.assign({
+      label: MN[pvD.getMonth()] + (pvD.getFullYear() !== T0.getFullYear() ? ' ' + pvD.getFullYear() : ''),
+      exp: (exps[pvKey] || []).reduce((a, x) => a + num(x.amount), 0)
+    }, monthStats(pvKey));
+    const pvBase = base === 'income' ? pv.income : Math.max(0, pv.income - pv.exp);
+    const pvTax = Math.round(pvBase * rate) / 100;
+    const pvNet = pv.income - pv.exp - pvTax;
+    const pvHours = Math.round(pv.sessions * 50 / 60 * 10) / 10;
+    const dlt = (a, b) => (b > 0 ? Math.round((a - b) / b * 100) : null);
+    const dtxt = (d) => (d === null ? '—' : (d > 0 ? '+' : '') + d + '%');
+    const mkRow = (name, a, b, unit) => {
+      const d = dlt(a, b);
+      const mx = Math.max(a, b, 1);
+      return {
+        name: name,
+        cur: fmt(a) + unit,
+        prev: fmt(b) + unit,
+        pct: dtxt(d),
+        cls: d === null || d >= 0 ? 'ok' : 'wait',
+        wc: Math.round(a / mx * 100),
+        wp: Math.round(b / mx * 100)
+      };
+    };
+    const incD = dlt(pd.income, pv.income);
+    const pc = (v) => (pd.income > 0 ? Math.max(0, Math.min(100, Math.round(v / pd.income * 100))) : 0);
+    const navOn = (sc) => (screen === sc || (sc === 'clients' && screen === 'client') || (sc === 'today' && screen === 'cal') ? 'on' : '');
+
+    return {
+      theme: theme,
+      swDown: swDown,
+      swUp: swUp,
+      swMove: swMove,
+      showSheet: !!actS,
+      shName: actS ? nameOf(actS) : '',
+      shWhen: actS ? dinfo(actS.day).short + ' · ' + actS.t + (actS.svc ? ' · ' + actS.svc : '') + ' · ' + fmt(actS.price) + ' BYN' : '',
+      closeAct: () => set({ act: null, actArm: false }),
+      shOpen: () => { if (actS) go('client', { sel: actS.cid, noteText: '', ctab: 'hist', act: null, actArm: false }); },
+      shMove: () => { if (actS) openNew({ ed: actS.id, nc: actS.cid, nd: actS.day, nt: actS.t, np: String(actS.price), npay: actS.pay || 'cash', nsv: actS.svc || null, nrep: !!actS.rep, act: null, actArm: false }); },
+      canNs: !!actS && actS.status !== 'later',
+      shNsLabel: actS ? (actS.ns ? 'Снять отметку «не пришёл»' : (isF(nameOf(actS)) ? 'Не пришла' : 'Не пришёл')) : '',
+      shNs: () => {
+        if (!actS) return;
+        flashMsg(actS.ns ? 'Отметка снята' : 'Отмечено: ' + nameOf(actS) + ' — не пришёл(ла)', { sessions: sessions.map((x) => (x.id === actS.id ? Object.assign({}, x, { ns: !x.ns, paid: false }) : x)) });
+      },
+      shCancelLabel: s.actArm ? 'Точно отменить запись?' : 'Отменить запись',
+      shCancel: () => {
+        if (!actS) return;
+        if (!s.actArm) { set({ actArm: true }); return; }
+        flashMsg('Запись отменена: ' + nameOf(actS), { sessions: sessions.map((x) => (x.id === actS.id ? Object.assign({}, x, { cx: true }) : x)) });
+      },
+      slide: s.dir === 'sl' ? 'slide-l' : (s.dir === 'sr' ? 'slide-r' : ''),
+      pNet: pc(netN),
+      pExp: pc(expN),
+      pTax: pc(taxN),
+      prevLabel: pv.label,
+      hArrow: incD === null || incD >= 0 ? '↑' : '↓',
+      hPct: dtxt(incD),
+      hText: incD === null ? 'Не с чем сравнить' : (incD >= 0 ? 'Доход вырос' : 'Доход снизился') + ' по сравнению с периодом «' + pv.label + '»',
+      cmpRows: [
+        mkRow('Доход', pd.income, pv.income, ' BYN'),
+        mkRow('На руки', Math.round(netN), Math.round(pvNet), ' BYN')
+      ],
+      dNet: (C * pc(netN) / 100) + ' ' + C,
+      dExp: (C * pc(expN) / 100) + ' ' + C,
+      dTax: (C * pc(taxN) / 100) + ' ' + C,
+      oExp: -(C * pc(netN) / 100),
+      oTax: -(C * (pc(netN) + pc(expN)) / 100),
+      funOne: pd.sessions ? 'Одна сессия приносит вам около ' + fmt(Math.round(netN / pd.sessions)) + ' BYN чистыми.' : 'Пока нет сессий за этот период.',
+      funTwo: (pd.sessions && pd.income) ? (taxN > 0 ? 'Налог за период — это примерно ' + fmt(Math.round(taxN / (pd.income / pd.sessions) * 10) / 10) + ' ' + 'сессии работы.' : 'Налог не начислен: ставка равна нулю.') : 'Начните вести записи, и здесь появятся факты.',
+      themes: themes,
+      themeOpen: !!s.themeOpen,
+      toggleTheme: () => set({ themeOpen: !s.themeOpen }),
+      hasUpd: !!s.upd && !s.updHidden,
+      updTitle: s.upd ? 'Доступна новая версия ' + s.upd.name : '',
+      updNotes: s.upd ? s.upd.notes : '',
+      updHasNotes: !!(s.upd && s.upd.notes),
+      updHasMsg: !!s.updMsg,
+      updMsg: s.updMsg || '',
+      updBusy: !!s.updBusy,
+      updBtn: s.updBusy ? 'Скачиваю… ' + (s.updPct || 0) + '%' : 'Обновить',
+      doUpdate: () => this.doUpdate(),
+      updLater: () => set({ updHidden: true }),
+      checkUpd: () => this.checkUpdate(true),
+      canUpd: psyIsNative,
+      locked: psyLic.status === 'expired',
+      lockTitle: psyLic.until ? 'Доступ закончился ' + psyDayStr(psyLic.until) : 'Пробный период закончился',
+      licEnabled: !psyLic.disabled,
+      licDev: psyLic.dev,
+      licOpen: !!s.licOpen,
+      openLic: () => set({ themeOpen: false, licOpen: true, licMsg: '', licErr: false }),
+      licClose: () => set({ licOpen: false, licMsg: '' }),
+      licStatus: psyLic.status === 'active' ? 'Доступ до ' + psyDayStr(psyLic.until) + ' включительно' + (psyLic.daysLeft <= 30 ? ' (осталось ' + psyLic.daysLeft + ' ' + plural(psyLic.daysLeft, ['день', 'дня', 'дней']) + ')' : '') : (psyLic.status === 'trial' ? 'Пробный период: осталось ' + psyLic.daysLeft + ' ' + plural(psyLic.daysLeft, ['день', 'дня', 'дней']) : 'Доступ закончился'),
+      licWarn: !psyLic.disabled && ((psyLic.status === 'trial' && psyLic.daysLeft <= 3) || (psyLic.status === 'active' && psyLic.daysLeft <= 5)),
+      licWarnText: psyLic.status === 'trial'
+        ? (psyLic.daysLeft <= 1 ? 'Сегодня последний день пробного периода' : 'Пробный период закончится через ' + psyLic.daysLeft + ' ' + plural(psyLic.daysLeft, ['день', 'дня', 'дней']))
+        : (psyLic.daysLeft === 0 ? 'Сегодня последний день доступа' : 'Доступ закончится через ' + psyLic.daysLeft + ' ' + plural(psyLic.daysLeft, ['день', 'дня', 'дней'])),
+      activate: () => this.activate(),
+      shareDev: () => this.shareDev(),
+      licBusy: !!s.licBusy,
+      licHasMsg: !!s.licMsg,
+      licMsg: s.licMsg || '',
+      licMsgColor: s.licErr ? '#F26B6B' : 'var(--muted)',
+      hasBuy: !!PSY_CONTACT_URL,
+      openBuy: () => { try { if (psyIsNative) window.location.href = PSY_CONTACT_URL; else window.open(PSY_CONTACT_URL, '_blank'); } catch (e) {} },
+      hasAppVer: !!s.appVer,
+      appVer: s.appVer || '',
+      bkOpen: !!s.bkOpen,
+      openBackup: () => { this._bkText = null; set({ themeOpen: false, bkOpen: true, bkFile: null, bkMsg: '', bkErr: false, bkArm: false, bkBusy: false }); },
+      bkClose: () => { this._bkText = null; set({ bkOpen: false, bkFile: null, bkMsg: '', bkArm: false }); },
+      bkExport: () => this.bkExport(),
+      bkPick: (ev) => this.bkPick(ev),
+      bkRestore: () => this.bkRestore(),
+      bkBusy: !!s.bkBusy,
+      bkHasFile: !!s.bkFile,
+      bkFile: s.bkFile || '',
+      bkHasMsg: !!s.bkMsg,
+      bkMsg: s.bkMsg || '',
+      bkMsgColor: s.bkErr ? '#F26B6B' : 'var(--muted)',
+      bkRestoreLabel: s.bkArm ? 'Заменить данные' : 'Восстановить',
+
+      isToday: screen === 'today',
+      isClients: screen === 'clients',
+      isClient: screen === 'client',
+      isMoney: screen === 'money',
+      isTime: screen === 'time',
+      isNew: screen === 'new',
+      isCal: screen === 'cal',
+      goCal: () => go('cal', { calM: curMKey, calSel: DAYS[0].key }),
+      calPrev: () => set({ calM: mShift(calM, -1) }),
+      calNext: () => set({ calM: mShift(calM, 1) }),
+      calTitle: MN[calMo].charAt(0).toUpperCase() + MN[calMo].slice(1) + ' ' + calY,
+      calSum: calCount ? calCount + ' ' + plural(calCount, ['сессия', 'сессии', 'сессий']) + ' · ' + hoursOf(calCount) + ' ч' + (calIncome ? ' · ' + fmt(calIncome) + ' BYN получено' : '') : 'В этом месяце записей нет',
+      calCells: calCells,
+      calDayTitle: calSelInfo.full + ', ' + calSelInfo.dm,
+      calDaySum: calActive.length ? calActive.length + ' ' + plural(calActive.length, ['сессия', 'сессии', 'сессий']) + ' · ' + hoursOf(calActive.length) + ' ч' : '',
+      calRows: calRows,
+      calNoRows: calRows.length === 0,
+      calCanBook: calSelOff >= 0 && calSelOff <= HORIZON,
+      calBook: () => openNew({ nd: calSelOff }),
+      showNav: screen !== 'new',
+      navT: navOn('today'),
+      navC: navOn('clients'),
+      navM: navOn('money'),
+      navI: navOn('time'),
+      goToday: () => go('today'),
+      leaveNew: leaveNew,
+      goClients: () => go('clients', { carm: null }),
+      goMoney: () => go('money'),
+      goTime: () => go('time'),
+      openNew: () => openNew(),
+
+      dayKicker: dinfo(sd).full + (sd === 0 ? ' · сегодня' : (sd === 1 ? ' · завтра' : '')),
+      dayTitle: dinfo(sd).dm,
+      wk: wkNav(sd, (d) => set({ day: d })),
+      nwk: wkNav(nd, (d) => set({ nd: d, nt: null })),
+      hasFlash: !!s.flash,
+      flash: s.flash || '',
+      heroLabel: heroLabel,
+      heroBig: heroBig,
+      heroName: heroName,
+      heroSub: heroSub,
+      dayCount: daySessA.length,
+      dayCountLabel: plural(daySessA.length, ['сессия', 'сессии', 'сессий']),
+      dayHours: dayHoursN.toLocaleString('ru-RU', { maximumFractionDigits: 1 }),
+      received: fmt(receivedN),
+      dayItems: dayItems,
+      rows: rows,
+      noRows: rows.length === 0,
+      unpaid: unpaid,
+      freeSlots: freeSlots,
+      noFree: freeSlots.length === 0,
+
+      q: q,
+      onQ: (ev) => set({ q: ev.target.value }),
+      filters: filters,
+      clientRows: clientRows,
+      noClients: clientRows.length === 0,
+
+      cName: sel.name,
+      cMode: sel.mode,
+      cNext: cst.up ? dinfo(cst.up.day).short + ', ' + cst.up.t : 'Пока не записан(а)',
+      cNextSub: cst.up ? sel.mode + ' · 50 минут · ' + fmt(cst.up.price) + ' BYN' : 'Запишите на удобное время',
+      cMeet: cst.meetings,
+      cReceived: fmt(cst.received),
+      cDebt: fmt(cst.debt),
+      cOwes: isF(sel.name) ? 'должна' : 'должен',
+      cHistory: cHistory,
+      cNoHistory: cHistory.length === 0,
+      cNotes: sel.notes.map((n, i) => ({
+        d: n.d,
+        t: n.t,
+        del: () => set({ clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { notes: c.notes.filter((x, j) => j !== i) }) : c)) })
+      })),
+      cTabs: [{ key: 'hist', name: 'История' }, { key: 'notes', name: 'Заметки · ' + sel.notes.length }].map((x) => ({
+        name: x.name,
+        on: x.key === ctab,
+        pick: () => set({ ctab: x.key })
+      })),
+      tabHist: ctab === 'hist',
+      tabNotes: ctab === 'notes',
+      cNoNotes: sel.notes.length === 0,
+      noteText: noteText,
+      noNoteText: !noteText.trim(),
+      onNote: (ev) => set({ noteText: ev.target.value }),
+      saveNote: () => {
+        const tx = noteText.trim();
+        if (!tx) return;
+        set({
+          clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { notes: [{ d: todayStr, t: tx }].concat(c.notes) }) : c)),
+          noteText: ''
+        });
+      },
+      bookClient: () => openNew({ nc: sel.id }),
+
+      mTitle: MN[perM.m].charAt(0).toUpperCase() + MN[perM.m].slice(1) + ' ' + perM.y,
+      mIsCur: perM.cur,
+      mNotCur: !perM.cur,
+      mNextStyle: perM.cur ? 'opacity: .35; cursor: default' : '',
+      mPrev: () => set({ per: mShift(per, -1), copyMsg: '' }),
+      mNext: () => { if (!perM.cur) set({ per: mShift(per, 1), copyMsg: '' }); },
+      mToday: () => set({ per: curMKey, copyMsg: '' }),
+      bases: [{ key: 'income', name: 'С дохода' }, { key: 'profit', name: 'С дохода минус траты' }].map((b) => ({
+        name: b.name,
+        on: b.key === base,
+        pick: () => set({ base: b.key })
+      })),
+      expItems: list.map((x, i) => ({
+        name: x.name,
+        amount: x.amount,
+        onName: (ev) => setList(list.map((y, j) => (j === i ? { name: ev.target.value, amount: y.amount } : y))),
+        onAmt: (ev) => setList(list.map((y, j) => (j === i ? { name: y.name, amount: ev.target.value } : y))),
+        remove: () => setList(list.filter((y, j) => j !== i))
+      })),
+      noExp: list.length === 0,
+      quick: ['Аренда', 'Супервизия', 'Обучение', 'Связь', 'Реклама'].map((n) => ({ name: n, pick: () => set({ newName: n }) })),
+      newName: newName,
+      newAmt: newAmt,
+      noNewName: !newName.trim(),
+      onNewName: (ev) => set({ newName: ev.target.value }),
+      onNewAmt: (ev) => set({ newAmt: ev.target.value }),
+      addExp: () => {
+        const nm = newName.trim();
+        if (!nm) return;
+        setList(list.concat([{ name: nm, amount: newAmt }]), { newName: '', newAmt: '' });
+      },
+      rateStr: rateStr,
+      onRate: (ev) => set({ rate: ev.target.value }),
+      mTabs: [{ key: 'ov', name: 'Обзор' }, { key: 'tax', name: 'Налог' }, { key: 'exp', name: 'Траты · ' + list.length }].map((x) => ({
+        name: x.name,
+        on: x.key === mtab,
+        pick: () => set({ mtab: x.key })
+      })),
+      tabOv: mtab === 'ov',
+      tabTax: mtab === 'tax',
+      tabExp: mtab === 'exp',
+      // Источник копирования: до 4 ближайших месяцев, где есть траты. Если таких нет, блок скрыт.
+      hasCopy: copyKeys.length > 0,
+      mCopy: copyKeys.map((k) => { const mi = mInfo(k); return [k, mi.short + (mi.y !== T0.getFullYear() ? ' ' + mi.y : '')]; }).map((m) => {
+        const src = exps[m[0]] || [];
+        const sum = src.reduce((a, x) => a + num(x.amount), 0);
+        return {
+          name: src.length ? m[1] + ' · ' + fmt(sum) + ' BYN' : m[1] + ' · нет трат',
+          off: src.length === 0,
+          pick: () => {
+            const have = list.map((x) => x.name.trim().toLowerCase());
+            const add = src.filter((x) => have.indexOf(x.name.trim().toLowerCase()) < 0).map((x) => ({ name: x.name, amount: x.amount }));
+            setList(list.concat(add), { copyMsg: add.length ? 'Скопировано трат: ' + add.length : 'Такие траты здесь уже есть' });
+          }
+        };
+      }),
+      hasCopyMsg: !!s.copyMsg,
+      copyMsg: s.copyMsg || '',
+      mLabel: pd.label,
+      mIncome: fmt(pd.income),
+      mExp: fmt(expN),
+      mBase: fmt(baseN),
+      mTax: fmt(taxN),
+      mNet: fmt(netN),
+      mWait: fmt(pd.wait),
+      mHours: fmt(mHoursN),
+      mPerHour: fmt(perHourN),
+
+      tPeriods: [{ key: 'week', name: 'Неделя' }, { key: 'month', name: curMName }].map((p) => ({
+        name: p.name,
+        on: p.key === tper,
+        pick: () => set({ tper: p.key })
+      })),
+      tBars: td.bars.map((b, i) => ({
+        d: b.d,
+        s: b.s,
+        h: b.s === 0 ? 4 : Math.round(b.s / tMax * 170),
+        cls: i === td.hi ? 'hi' : ''
+      })),
+      tTotal: tTotal,
+      tHours: tHoursN.toLocaleString('ru-RU', { maximumFractionDigits: 1 }),
+      tLabel: td.label,
+      tTitle: td.title,
+      tLegend: td.legend,
+
+      nClients: clients.map((c) => ({
+        name: c.name,
+        on: !ncu.trim() && c.id === nc,
+        pick: () => set({ nc: c.id, ncu: '', arm: null }),
+        xcls: s.arm === c.id ? 'arm' : '',
+        xl: s.arm === c.id ? 'Удалить?' : '✕',
+        del: () => {
+          if (s.arm !== c.id) { set({ arm: c.id }); return; }
+          set({ arm: null, clients: clients.filter((x) => x.id !== c.id), sessions: sessions.filter((x) => x.cid !== c.id), nc: nc === c.id ? null : nc, sel: s.sel === c.id ? undefined : s.sel });
+        }
+      })),
+      nCustom: ncu,
+      onCustom: (ev) => set({ ncu: ev.target.value, nc: ev.target.value.trim() ? null : nc }),
+      nDays: [0, 1, 2, 3, 4, 5, 6].map((i) => { const w = Math.max(0, Math.floor(nd / 7) * 7); const d = dinfo(w + i); return { wd: d.wd, n: d.n, on: w + i === nd, pick: () => set({ nd: w + i, nt: null }) }; }),
+      nTimes: nTimes,
+      nNoSlots: nNoSlots,
+      nCT: s.ctime || '',
+      nCTErr: !!s.ctimeErr,
+      onCT: (ev) => set({ ctime: ev.target.value, ctimeErr: false }),
+      addCT: () => {
+        const m = /^(\d{1,2})[:.\- ](\d{2})$/.exec((s.ctime || '').trim());
+        if (!m || +m[1] > 23 || +m[2] > 59) { set({ ctimeErr: true }); return; }
+        const tt = pad(+m[1]) + ':' + m[2];
+        set({ slots: SLOTS.indexOf(tt) < 0 ? SLOTS.concat([tt]) : SLOTS, nt: tt, ctime: '', ctimeErr: false });
+      },
+      nPrice: np,
+      onPrice: (ev) => set({ np: ev.target.value }),
+      nPay: [{ key: 'cash', name: 'Наличные' }, { key: 'card', name: 'Перевод' }].map((p) => ({
+        name: p.name,
+        on: p.key === npay,
+        pick: () => set({ npay: p.key })
+      })),
+      nRepeat: nrep,
+      nServices: SERVICES.map((x) => ({
+        name: x.name,
+        on: x.name === nsv,
+        pick: () => set(nsv === x.name ? { nsv: null, svArm: null } : Object.assign({ nsv: x.name, svArm: null }, x.price ? { np: String(x.price) } : {})),
+        xcls: s.svArm === x.name ? 'arm' : '',
+        xl: s.svArm === x.name ? 'Удалить?' : '✕',
+        del: () => {
+          if (s.svArm !== x.name) { set({ svArm: x.name }); return; }
+          set({ svArm: null, services: SERVICES.filter((y) => y.name !== x.name), nsv: nsv === x.name ? null : nsv });
+        }
+      })),
+      nNoServices: SERVICES.length === 0,
+      nSvcNew: s.svcNew || '',
+      onSvcNew: (ev) => set({ svcNew: ev.target.value }),
+      addSvc: () => {
+        const n = (s.svcNew || '').trim();
+        if (!n) return;
+        const ex = SERVICES.filter((y) => y.name.toLowerCase() === n.toLowerCase())[0];
+        set({ services: ex ? SERVICES : SERVICES.concat([{ name: n }]), nsv: ex ? ex.name : n, svcNew: '', svArm: null });
+      },
+      toggleRepeat: () => set({ nrep: !nrep }),
+      nSummary: whoName + (nsv ? ' · ' + nsv : '') + ' · ' + dinfo(nd).short.split(',')[0] + (hasTime ? ' в ' + nt : '') + ' · ' + (np || '0') + ' BYN, ' + payName + (nrep ? ', постоянный клиент' : ''),
+      nCannot: !canSave,
+      nTitle: s.ed ? 'Перенос записи' : 'Новая запись',
+      nSaveText: canSave ? (s.ed ? 'Сохранить перенос' : 'Записать') : needText,
+      saveNew: saveNew
+    };
+  }
+}
+
+(function(){
+  const root=document.getElementById('root');
+  const tpl=document.getElementById('tpl').content;
+  const comp=new Component({});
+  const EV={onclick:'click',onchange:'change',onpointerdown:'pointerdown',onpointermove:'pointermove',onpointerup:'pointerup',onpointercancel:'pointercancel'};
+  const HOLE=/\{\{\s*([\w$.]+)\s*\}\}/g, WHOLE=/^\s*\{\{\s*([\w$.]+)\s*\}\}\s*$/;
+  function look(sc,path){
+    if(path==='true')return true; if(path==='false')return false;
+    const ps=path.split('.'); let v=sc[ps[0]];
+    for(let i=1;i<ps.length;i++){v=v==null?undefined:v[ps[i]];}
+    return v;
+  }
+  function interp(str,sc){return str.replace(HOLE,(m,p)=>{const v=look(sc,p);return v==null||v===false?'':String(v);});}
+  function build(nodes,sc,out){
+    nodes.forEach((n)=>{
+      if(n.nodeType===3){
+        if(/^\s*$/.test(n.data)&&n.data.indexOf('\n')>=0)return;
+        out.appendChild(document.createTextNode(interp(n.data,sc)));return;
+      }
+      if(n.nodeType!==1)return;
+      const tag=n.localName;
+      if(tag==='sc-if'){
+        const m=WHOLE.exec(n.getAttribute('value')||'');
+        if(m&&look(sc,m[1]))build(n.childNodes,sc,out);
+        return;
+      }
+      if(tag==='sc-for'){
+        const m=WHOLE.exec(n.getAttribute('list')||'');
+        const list=(m&&look(sc,m[1]))||[];
+        const as=n.getAttribute('as')||'item';
+        list.forEach((item)=>{const s2=Object.create(sc);s2[as]=item;build(n.childNodes,s2,out);});
+        return;
+      }
+      const el=document.createElementNS(n.namespaceURI,n.localName);
+      Array.from(n.attributes).forEach((a)=>{
+        const name=a.name,val=a.value;
+        if(name.indexOf('hint-')===0)return;
+        if(EV[name]){const m=WHOLE.exec(val);if(m){const f=look(sc,m[1]);if(typeof f==='function'){(el._h=el._h||{})[EV[name]]=f;}}return;}
+        const m=WHOLE.exec(val);
+        let v;
+        if(m){
+          const raw=look(sc,m[1]);
+          if(name==='value'&&(tag==='input'||tag==='textarea')){el._val=raw==null?'':String(raw);return;}
+          if(name.indexOf('aria-')===0){el.setAttribute(name,String(!!raw&&raw!=='false'));return;}
+          if(raw===false||raw==null)return;
+          if(raw===true){el.setAttribute(name,'');return;}
+          v=String(raw);
+        }else v=interp(val,sc);
+        el.setAttribute(name,v);
+      });
+      if('_val' in el)el.value=el._val;
+      build(n.childNodes,sc,el);
+      out.appendChild(el);
+    });
+  }
+  function same(a,b){return a.nodeType===b.nodeType&&(a.nodeType!==1||(a.localName===b.localName&&a.namespaceURI===b.namespaceURI&&a.getAttribute('data-k')===b.getAttribute('data-k')));}
+  function morph(a,b){
+    if(a.nodeType===3){if(a.data!==b.data)a.data=b.data;return;}
+    Array.from(a.attributes).forEach((at)=>{if(!b.hasAttribute(at.name))a.removeAttribute(at.name);});
+    Array.from(b.attributes).forEach((at)=>{if(a.getAttribute(at.name)!==at.value)a.setAttribute(at.name,at.value);});
+    a._h=b._h;
+    if('_val' in b){a._val=b._val;if(a.value!==b._val&&document.activeElement!==a)a.value=b._val;}
+    kids(a,b);
+  }
+  function kids(a,b){
+    const cn=Array.from(a.childNodes),nn=Array.from(b.childNodes);
+    for(let i=0;i<nn.length;i++){
+      if(i<cn.length){if(same(cn[i],nn[i]))morph(cn[i],nn[i]);else a.replaceChild(nn[i],cn[i]);}
+      else a.appendChild(nn[i]);
+    }
+    while(a.childNodes.length>nn.length)a.removeChild(a.lastChild);
+  }
+  comp._render=function(){
+    const vals=comp.renderVals();
+    const tmp=document.createElement('div');
+    build(Array.from(tpl.childNodes),vals,tmp);
+    kids(root,tmp);
+  };
+  function dispatch(ev){
+    let el=ev.target;
+    while(el&&el!==document){
+      const h=el._h&&el._h[ev.type];
+      if(h){try{Object.defineProperty(ev,'currentTarget',{value:el,configurable:true});}catch(e){} h(ev); if(ev.cancelBubble)break;}
+      el=el.parentNode;
+    }
+  }
+  ['click','change','pointerdown','pointermove','pointerup','pointercancel'].forEach((t)=>root.addEventListener(t,dispatch));
+  psyRestoreFromPrefs().catch(()=>{}).then(()=>psyLicInit()).catch(()=>{}).then(()=>{
+  comp._render();
+  if(comp.componentDidMount)comp.componentDidMount();
+  if(psyIsNative){try{psyPlugin('App').getInfo().then((i)=>comp.setState({appVer:i.version})).catch(()=>{});}catch(e){}}
+  setTimeout(()=>comp.checkUpdate(false),1500);
+  });
+  try{
+    const Cap=window.Capacitor;
+    if(Cap&&Cap.isNativePlatform&&Cap.isNativePlatform()){
+      const App=(Cap.Plugins&&Cap.Plugins.App)||Cap.registerPlugin('App');
+      App.addListener('backButton',()=>{
+        if(comp.handleBack())return;
+        const now=Date.now();
+        if(comp._backT&&now-comp._backT<2000){App.exitApp();return;}
+        comp._backT=now;
+        try{clearTimeout(comp._flashT);}catch(e){}
+        comp.setState({flash:'Нажмите «назад» ещё раз, чтобы выйти'});
+        comp._flashT=setTimeout(()=>comp.setState({flash:''}),2000);
+      });
+    }
+  }catch(e){}
+  if(!psyIsNative&&navigator.storage&&navigator.storage.persist){try{navigator.storage.persist().catch(()=>{});}catch(e){}}
+  if('serviceWorker' in navigator&&!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+})();
+</script>
+</body>
+</html>

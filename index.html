@@ -25,6 +25,7 @@ button,input,textarea{font-family:inherit;color:inherit}
 .app{touch-action:pan-y;position:relative;width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font-family:'Golos Text',system-ui,sans-serif;overflow:hidden}
 .scroll{touch-action:pan-y;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;-ms-overflow-style:none;padding:22px 20px 24px;display:flex;flex-direction:column;gap:16px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media (max-width:420px){.hdr{gap:8px}.hdr>div:last-child{gap:6px!important}.hdr .ibtn{width:40px;height:40px;border-radius:13px}.hdr .ttl{font-size:clamp(22px,6.9vw,30px)}}
 .disp{font-family:'Comfortaa','Golos Text',sans-serif;font-weight:700}
 .ttl{font-family:'Comfortaa','Golos Text',sans-serif;font-weight:700;font-size:30px;line-height:1.05}
 .h2{font-family:'Comfortaa','Golos Text',sans-serif;font-weight:700;font-size:19px;line-height:1.2}
@@ -176,6 +177,11 @@ button{-webkit-tap-highlight-color:transparent}
           <span class="ttl">{{ dayTitle }}</span>
         </div>
         <div style="display: flex; gap: 8px">
+          <sc-if value="{{ hasChannel }}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="ibtn" aria-label="Наш Telegram-канал" onClick="{{ openChannel }}">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4.5L3.5 11.2c-.9.4-.9 1.6 0 1.9l4.3 1.4 1.7 5.1c.2.7 1.1.9 1.6.4l2.5-2.4 4.4 3.2c.6.4 1.4.1 1.6-.6L22.4 5.8c.2-.9-.6-1.6-1.4-1.3z"/><path d="M7.8 14.5L18 7.5l-8 8.3"/></svg>
+            </button>
+          </sc-if>
           <button type="button" class="ibtn" aria-label="Настройки" aria-expanded="{{ themeOpen }}" onClick="{{ toggleTheme }}">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
           </button>
@@ -1159,7 +1165,7 @@ button{-webkit-tap-highlight-color:transparent}
 <script>
 // ---------- Обновления ----------
 // Адрес файла version.json последнего релиза на GitHub. Пока пусто — проверка выключена.
-const PSY_UPDATE_URL = 'https://github.com/Floud1k/bloknote/releases/latest/download/version.json';
+const PSY_UPDATE_URL = 'https://github.com/Floud1k/psynote-app/releases/latest/download/version.json';
 
 // ---------- Хранилище и резервные копии ----------
 // В приложении данные дублируются в Preferences (SharedPreferences Android): их забирает
@@ -1233,6 +1239,8 @@ const PSY_PLANS = [
 ];
 // Куда писать за ключом (например, https://t.me/имя). Пусто — кнопка скрыта.
 const PSY_CONTACT_URL = 'https://t.me/IZBECTEN';
+// Telegram-канал приложения (⚙ → «Наш Telegram-канал»). Пусто — пункт скрыт.
+const PSY_CHANNEL_URL = 'https://t.me/psynoteapp';
 const PSY_CROCK = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
 let psyLic = { status: 'active', disabled: true, dev: '', devBytes: null, today: 0, daysLeft: 0, until: null };
 
@@ -2280,6 +2288,11 @@ class Component extends DCLogic {
           };
         });
       })(),
+      hasChannel: !!PSY_CHANNEL_URL,
+      openChannel: () => {
+        set({ themeOpen: false });
+        try { if (psyIsNative) window.location.href = PSY_CHANNEL_URL; else window.open(PSY_CHANNEL_URL, '_blank'); } catch (e) {}
+      },
       openBuy: () => { try { if (psyIsNative) window.location.href = PSY_CONTACT_URL; else window.open(PSY_CONTACT_URL, '_blank'); } catch (e) {} },
       hasAppVer: !!s.appVer,
       appVer: s.appVer || '',

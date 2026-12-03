@@ -287,3 +287,12 @@ body:not(.show-detail) .detail-pane { display: none; }
 .theses li::marker { color: var(--accent-text); font-weight: 600; }
 .chip-pair { max-width: 100%; }
 .chip-pair .chip { text-align: left; min-width: 0; }
+
+/* ── Выбор техники для сессии (внутри PsyNote) ── */
+.pickbar {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap;
+  margin: .6rem 1rem 0; padding: .55rem .6rem .55rem .9rem; border-radius: 14px;
+  background: var(--accent-soft); color: var(--accent-text); font-size: .92rem;
+}
+.pickbar .btn { min-height: 2.2rem; padding: .3rem .7rem; color: var(--accent-text); }
+@media (min-width: 980px) { .pickbar { max-width: 1248px; margin: .6rem auto 0; } }

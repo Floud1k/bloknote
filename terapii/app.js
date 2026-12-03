@@ -50,6 +50,7 @@ const state = {
   listView: 'search',
   detailId: null,
   doneSteps: new Map(), // id -> Set индексов отмеченных шагов (на время сессии)
+  pick: null, // режим выбора техники для сессии в PsyNote: { label }
 };
 const EXAMPLES = ['Клиентка в остром стрессе, плачет', 'Семейная пара, конфликт из-за денег', 'РПП, срыв, чувство вины', 'Панические атаки', 'Утрата близкого', 'Подросток, гнев', 'Выгорание', 'Первая встреча с ребёнком', 'Узнала об измене', 'Муж пьёт', 'Метафорические карты'];
 
@@ -267,6 +268,7 @@ function renderTechnique(t) {
         : `<span class="pill">${esc(modLabel(t.modality))}</span>`}${t.duration ? `<span class="pill">~${esc(t.duration)} мин</span>` : ''}${(t.formats || []).map((f) => `<span class="pill">${esc(FORMATS[f])}</span>`).join('')}</div>
       ${t.edited ? `<div class="edited-note">Вы изменили эту технику.<button class="btn ghost" data-act="reset" data-id="${esc(t.id)}">Вернуть исходную</button></div>` : ''}
       <div class="card-actions">
+        ${state.pick ? `<button class="btn primary" data-act="pick" data-id="${esc(t.id)}">${ICON.plus}Добавить в сессию</button>` : ''}
         <button class="btn" data-act="fav" data-id="${esc(t.id)}" aria-pressed="${fav}">${ICON.star}${fav ? 'В избранном' : 'В избранное'}</button>
         <a class="btn" href="#/edit/${esc(t.id)}">${ICON.edit}Редактировать</a>
         ${t.custom ? `<button class="btn ghost danger" data-act="delete" data-id="${esc(t.id)}">Удалить</button>` : ''}
@@ -488,6 +490,16 @@ document.addEventListener('click', (e) => {
     case 'host-close':
       closeToHost();
       break;
+    case 'pick': {
+      // Выбрана техника для сессии — отдаём её блокноту, он сам закроет «Терапии».
+      const t = byId.get(id);
+      if (t) { try { window.parent.psyTerPicked({ id: t.id, title: t.title }); } catch {} }
+      break;
+    }
+    case 'pick-cancel':
+      setPick(null);
+      closeToHost();
+      break;
     case 'fmt-toggle':
       el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') !== 'true');
       break;
@@ -554,6 +566,38 @@ function setupEmbed() {
   };
   // Блокнот зовёт это при каждом открытии: подтянуть тему, если её сменили.
   window.podrukoyRefresh = () => applySettings();
+  // Полоска режима выбора техники для сессии.
+  const bar = document.createElement('div');
+  bar.className = 'pickbar';
+  bar.hidden = true;
+  $('.layout').before(bar);
+  // Команды от блокнота: { search: 'запрос' } · { open: id } · { pick: { label, q } } · { pickOff: true }
+  window.podrukoyCmd = (c) => {
+    c = c || {};
+    if (c.pickOff) setPick(null);
+    if (c.pick) setPick(c.pick);
+    const q = c.search != null ? c.search : (c.pick && c.pick.q != null ? c.pick.q : null);
+    if (c.open && byId.has(c.open)) {
+      location.hash = '#/t/' + c.open;
+    } else if (q != null) {
+      state.query = String(q);
+      if (location.hash === '#/' || location.hash === '') route(); else location.hash = '#/';
+      const inp = $('#q');
+      if (inp) inp.value = state.query;
+      renderSearchResults();
+    } else if (c.pick || c.pickOff) {
+      route();
+    }
+  };
+}
+function setPick(p) {
+  state.pick = p || null;
+  const bar = $('.pickbar');
+  if (!bar) return;
+  bar.hidden = !state.pick;
+  bar.innerHTML = state.pick
+    ? `<span>Выберите технику для сессии${state.pick.label ? ` · <b>${esc(state.pick.label)}</b>` : ''}</span><button class="btn ghost" data-act="pick-cancel">Отмена</button>`
+    : '';
 }
 function closeToHost() {
   try { window.parent.psyTerClose(); } catch {}
@@ -582,4 +626,6 @@ applySettings();
 updateOnline();
 addEventListener('hashchange', route);
 route();
+// Сообщаем блокноту, что «Терапии» загрузились и готовы принимать команды.
+if (EMBED) { try { window.parent.psyTerReady(); } catch {} }
 if (innerWidth >= 980 && !location.hash.startsWith('#/t/')) $('#q')?.focus();

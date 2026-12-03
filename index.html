@@ -993,6 +993,12 @@ button{-webkit-tap-highlight-color:transparent}
         <sc-if value="{{ isWorkMode }}" hint-placeholder-val="{{ true }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></sc-if>
         <span>{{ modeLabel }}</span>
       </button>
+      <sc-if value="{{ isWorkMode }}" hint-placeholder-val="{{ true }}">
+      <button type="button" class="thm" onClick="{{ openTer }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 5.5A1.5 1.5 0 015.5 4H10a2 2 0 012 2v14a1.5 1.5 0 00-1.5-1.5h-5A1.5 1.5 0 014 17z"/><path d="M20 5.5A1.5 1.5 0 0018.5 4H14a2 2 0 00-2 2v14a1.5 1.5 0 011.5-1.5h5a1.5 1.5 0 001.5-1.5z"/></svg>
+        <span>Терапии</span>
+      </button>
+      </sc-if>
       <button type="button" class="thm" onClick="{{ openBackup }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3"/></svg>
         <span>Резервная копия</span>
@@ -1162,9 +1168,44 @@ function psyMirror(k, v) {
   if (!psyPrefs) return Promise.resolve();
   try { return psyPrefs.set({ key: k, value: v }).catch(() => {}); } catch (e) { return Promise.resolve(); }
 }
+// ---------- Терапии: база техник (папка terapii/) ----------
+// Открывается поверх блокнота во встроенном окне; состояние сохраняется между открытиями.
+// Данные «Терапий» (избранное, заметки, свои техники) лежат в localStorage под ключом PSY_TER_KEY.
+const PSY_TER_KEY = 'podrukoy.v1';
+function psyTerBox() { return document.getElementById('psy-ter'); }
+function psyTerOpen() {
+  let box = psyTerBox();
+  const dark = localStorage.getItem('psy-theme') !== 'mint';
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'psy-ter';
+    box.setAttribute('role', 'dialog');
+    box.setAttribute('aria-label', 'Терапии');
+    box.style.cssText = 'position:fixed;inset:0;z-index:60;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)';
+    const fr = document.createElement('iframe');
+    fr.src = 'terapii/index.html';
+    fr.title = 'Терапии';
+    fr.style.cssText = 'border:0;display:block;width:100%;height:100%';
+    box.appendChild(fr);
+    document.body.appendChild(box);
+  } else {
+    try { box.firstChild.contentWindow.podrukoyRefresh(); } catch (e) {}
+  }
+  box.style.background = dark ? '#111316' : '#E9F1EC';
+  box.style.display = 'block';
+}
+function psyTerClose() { const b = psyTerBox(); if (b) b.style.display = 'none'; }
+// Кнопка «Назад»: сначала «Терапии» закрывают свою карточку/раздел, потом окно целиком.
+function psyTerBack() {
+  const b = psyTerBox();
+  if (!b || b.style.display === 'none') return false;
+  try { if (b.firstChild.contentWindow.podrukoyBack()) return true; } catch (e) {}
+  psyTerClose();
+  return true;
+}
 async function psyRestoreFromPrefs() {
   if (!psyPrefs) return;
-  for (const k of ['psy-data', 'psy-theme', 'psy-license', 'psy-trial', 'psy-lastseen', 'psy-devid']) {
+  for (const k of ['psy-data', 'psy-theme', 'psy-license', 'psy-trial', 'psy-lastseen', 'psy-devid', PSY_TER_KEY]) {
     try {
       const r = await psyPrefs.get({ key: k });
       const ls = localStorage.getItem(k);
@@ -1395,7 +1436,7 @@ class Component extends DCLogic {
     if (p1 !== p2) { this.setState({ bkMsg: 'Пароли не совпадают', bkErr: true }); return; }
     this.setState({ bkBusy: true, bkMsg: 'Шифрую копию…', bkErr: false });
     try {
-      const payload = JSON.stringify({ data: JSON.parse(localStorage.getItem('psy-data') || '{}'), theme: localStorage.getItem('psy-theme'), savedAt: new Date().toISOString() });
+      const payload = JSON.stringify({ data: JSON.parse(localStorage.getItem('psy-data') || '{}'), theme: localStorage.getItem('psy-theme'), ter: localStorage.getItem(PSY_TER_KEY), savedAt: new Date().toISOString() });
       const text = await psyEncrypt(payload, p1);
       const d = new Date();
       const p = (n) => (n < 10 ? '0' + n : '' + n);
@@ -1444,9 +1485,11 @@ class Component extends DCLogic {
     localStorage.setItem('psy-data', json);
     await psyMirror('psy-data', json);
     if (obj.theme) { localStorage.setItem('psy-theme', obj.theme); await psyMirror('psy-theme', obj.theme); }
+    if (typeof obj.ter === 'string') { localStorage.setItem(PSY_TER_KEY, obj.ter); await psyMirror(PSY_TER_KEY, obj.ter); }
     location.reload();
   }
   handleBack() {
+    if (psyTerBack()) return true;
     const s = Object.assign({}, this._saved || {}, this.state || {});
     const HSCREENS = ['h', 'hst'];
     const screen0 = s.screen || (homeMode ? 'h' : 'today');
@@ -2225,6 +2268,7 @@ class Component extends DCLogic {
       hasAppVer: !!s.appVer,
       appVer: s.appVer || '',
       bkOpen: !!s.bkOpen,
+      openTer: () => { set({ themeOpen: false }); psyTerOpen(); },
       openBackup: () => { this._bkText = null; set({ themeOpen: false, bkOpen: true, bkFile: null, bkMsg: '', bkErr: false, bkArm: false, bkBusy: false }); },
       bkClose: () => { this._bkText = null; set({ bkOpen: false, bkFile: null, bkMsg: '', bkArm: false }); },
       bkExport: () => this.bkExport(),

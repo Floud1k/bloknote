@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Терапии</title>
+  <meta name="description" content="База психотерапевтических и арт-терапевтических техник с умным поиском. Работает без интернета.">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#16181a" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="На главную">
+      <img src="icon.svg" alt="" width="28" height="28">
+      <span>Под рукой</span>
+    </a>
+    <nav class="topnav" aria-label="Разделы">
+      <a href="#/" data-nav="search">Поиск</a>
+      <a href="#/fav" data-nav="fav">Избранное</a>
+      <a href="#/me" data-nav="me">Кабинет</a>
+    </nav>
+    <span class="offline-badge" id="offline" hidden>Офлайн · база доступна</span>
+  </header>
+
+  <main class="layout">
+    <section class="pane list-pane" id="list" aria-label="Список"></section>
+    <section class="pane detail-pane" id="detail" aria-label="Техника"></section>
+  </main>
+
+  <nav class="tabbar" aria-label="Разделы">
+    <a href="#/" data-nav="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Поиск</span></a>
+    <a href="#/fav" data-nav="fav"><svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg><span>Избранное</span></a>
+    <a href="#/me" data-nav="me"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Кабинет</span></a>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

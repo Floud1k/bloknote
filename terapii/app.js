@@ -10,7 +10,7 @@ const lines = (s) => String(s || '').split('\n').map((x) => x.trim()).filter(Boo
 const plural = (n, a, b, c) => { const m = n % 10, h = n % 100; return m === 1 && h !== 11 ? a : m >= 2 && m <= 4 && (h < 10 || h >= 20) ? b : c; };
 const fmtDate = (iso) => new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
 const modLabel = (m) => MODALITIES[m] || m || 'Авторская';
-// Открыто внутри «Записей» (во встроенном окне) или с ?embed для проверки.
+// Открыто внутри PsyNote (бывш. «Записи») (во встроенном окне) или с ?embed для проверки.
 const EMBED = window.parent !== window || new URLSearchParams(location.search).has('embed');
 const ICON = {
   star: '<svg viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>',
@@ -187,7 +187,7 @@ function renderMe() {
     <div class="section-title">Данные</div>
     <div class="settings">
       ${EMBED
-        ? '<div class="setting"><span>Избранное, заметки и ваши техники хранятся на этом устройстве и входят в резервную копию «Записей» (⚙ → «Резервная копия»).</span></div>'
+        ? '<div class="setting"><span>Избранное, заметки и ваши техники хранятся на этом устройстве и входят в резервную копию PsyNote (⚙ → «Резервная копия»).</span></div>'
         : `<div class="setting"><span>Все данные хранятся только на этом устройстве. Сохраните копию, чтобы перенести их или не потерять.</span></div>
       <div class="setting"><button class="btn" data-act="export">Сохранить копию</button><label class="btn">Восстановить из файла<input type="file" accept=".json,application/json" data-act="import" hidden></label></div>`}
     </div>
@@ -540,7 +540,7 @@ function setupEmbed() {
   const fonts = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '../fonts/fonts.css' });
   document.head.append(fonts);
   const brand = $('.brand');
-  brand.outerHTML = `<button class="brand host-back" data-act="host-close" aria-label="Вернуться в Записи">${ICON.back}<span>Терапии</span></button>`;
+  brand.outerHTML = `<button class="brand host-back" data-act="host-close" aria-label="Вернуться в PsyNote">${ICON.back}<span>Терапии</span></button>`;
   // Кнопка «Назад» Android: блокнот спрашивает, обработали ли мы её сами.
   window.podrukoyBack = () => {
     if (document.body.classList.contains('show-detail')) {

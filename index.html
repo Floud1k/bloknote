@@ -165,6 +165,35 @@ html,body{margin:0;height:100%;background:#111316}
 .footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .sheet{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 button{-webkit-tap-highlight-color:transparent}
+#psy-lock{position:fixed;inset:0;z-index:100;background:var(--bg);color:var(--ink);font-family:"Golos Text",system-ui,sans-serif;display:flex;justify-content:center;overflow-y:auto}
+#psy-lock .lk-in{width:100%;max-width:360px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:calc(40px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box}
+#psy-lock .lk-t{font-family:Comfortaa,"Golos Text",sans-serif;font-size:24px;font-weight:700}
+#psy-lock .lk-m{font-size:14px;line-height:1.5;color:var(--muted);text-align:center;min-height:21px}
+#psy-lock .lk-dots{height:22px;display:flex;align-items:center;gap:12px;color:var(--muted);font-size:20px;letter-spacing:2px}
+#psy-lock .lk-dots i{width:14px;height:14px;border-radius:50%;background:var(--p);display:block}
+#psy-lock .lk-pad{display:grid;grid-template-columns:repeat(3,76px);gap:14px;margin-top:6px}
+#psy-lock .lk-pad button{height:66px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:26px;font-weight:600;cursor:pointer}
+#psy-lock .lk-pad button:active{background:var(--m)}
+#psy-lock .lk-ok{min-height:52px;width:256px;border:0;border-radius:16px;background:var(--p);color:var(--pt);font-size:17px;font-weight:700;cursor:pointer}
+#psy-lock .lk-forgot{border:0;background:none;color:var(--muted);font-size:14px;font-weight:600;padding:8px;cursor:pointer;text-align:center}
+#psy-lock .lk-forgot.danger{color:#F26B6B}
+#psy-lock .shake{animation:lkshake .35s}
+@keyframes lkshake{0%,100%{transform:none}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+.trow2{display:flex;flex-direction:column;gap:6px;padding:12px 0;border-bottom:1px solid var(--line)}
+.trow2:last-child{border-bottom:0}
+.snote{display:flex;flex-direction:column;gap:3px;font-size:13.5px;line-height:1.45;background:var(--inp);border-radius:12px;padding:8px 10px;overflow-wrap:anywhere;white-space:pre-wrap}
+.snote b{font-size:12px;color:var(--muted);font-weight:700}
+.gdots{display:flex;gap:5px;flex-wrap:wrap}
+.gdots i{width:12px;height:12px;border-radius:50%;display:block}
+.gdots i.g1{background:var(--p)}.gdots i.g0{background:var(--line)}.gdots i.gm{background:#F26B6B}
+.qz{display:flex;flex-direction:column;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.qz-g{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qz-g .opt{min-height:44px;padding:4px 8px;font-size:13.5px;text-align:center}
+.crn{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.crn:last-child{border-bottom:0}
+.crn b{font-size:15px;white-space:nowrap;color:var(--p)}
+[data-theme="graphite"] .crn b{color:var(--p)}
+.mini{font-size:12.5px;font-weight:600;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -393,16 +422,55 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
       </div>
 
-      <div class="seg">
-        <sc-for list="{{ cTabs }}" as="tb" hint-placeholder-count="3">
-          <button type="button" class="opt" aria-pressed="{{ tb.on }}" onClick="{{ tb.pick }}" style="padding: 0 6px; font-size: 14px; white-space: nowrap">{{ tb.name }}</button>
+      <sc-if value="{{ cHasHw }}" hint-placeholder-val="{{ false }}">
+        <div class="tile" style="background: var(--y); color: var(--yt); padding: 12px 14px; display: flex; flex-direction: column; gap: 3px">
+          <span style="font-size: 12.5px; font-weight: 700; opacity: .85">📝 {{ cHwWhen }}</span>
+          <span style="font-size: 14.5px; font-weight: 600; line-height: 1.45; white-space: pre-wrap">{{ cHw }}</span>
+        </div>
+      </sc-if>
+
+      <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+          <span class="lbl">Пакеты встреч</span>
+          <button type="button" class="opt sm" onClick="{{ pkgToggle }}" aria-pressed="{{ pkgForm }}">+ Пакет</button>
+        </div>
+        <sc-for list="{{ cPkgs }}" as="pk" hint-placeholder-count="1">
+          <div style="display: flex; align-items: center; gap: 8px">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 15px; font-weight: 700">{{ pk.t }}</span>
+              <span class="chip {{ pk.cls }}" style="align-self: flex-start">{{ pk.sub }}</span>
+            </div>
+            <button type="button" class="opt sm" onClick="{{ pk.del }}" style="min-height: 36px">{{ pk.delLbl }}</button>
+          </div>
+        </sc-for>
+        <sc-if value="{{ pkgForm }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; gap: 8px">
+            <div class="field" style="flex: 1; min-width: 0"><input id="pkgn" enterkeyhint="done" type="text" inputmode="numeric" aria-label="Сколько встреч" placeholder="5"><b>встреч</b></div>
+            <div class="field" style="flex: 1; min-width: 0"><input id="pkgp" enterkeyhint="done" type="text" inputmode="decimal" aria-label="Сумма за пакет" placeholder="350"><b>BYN</b></div>
+          </div>
+          <sc-if value="{{ pkgHasErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13.5px; font-weight: 600; color: #F26B6B">{{ pkgErr }}</span></sc-if>
+          <button type="button" class="btn pri" onClick="{{ pkgSave }}" style="min-height: 46px">Клиент оплатил пакет</button>
+          <span class="mini">Деньги попадут в доход сегодняшним днём. Каждая прошедшая встреча спишется с пакета сама.</span>
+        </sc-if>
+      </div>
+
+      <div class="hs">
+        <sc-for list="{{ cTabs }}" as="tb" hint-placeholder-count="4">
+          <button type="button" class="opt" aria-pressed="{{ tb.on }}" onClick="{{ tb.pick }}" style="padding: 0 14px; font-size: 14px; white-space: nowrap; min-height: 42px">{{ tb.name }}</button>
         </sc-for>
       </div>
 
       <sc-if value="{{ tabHist }}" hint-placeholder-val="{{ true }}">
         <div class="card" style="padding: 2px 16px">
           <sc-for list="{{ cHistory }}" as="r" hint-placeholder-count="3">
-            <div class="trow"><span style="font-size: 15px; font-weight: 600">{{ r.date }}</span><span class="chip {{ r.cls }}">{{ r.text }}</span></div>
+            <div class="trow2" onClick="{{ r.open }}" style="cursor: pointer">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px"><span style="font-size: 15px; font-weight: 600">{{ r.date }}</span><span class="chip {{ r.cls }}">{{ r.text }}</span></div>
+              <sc-if value="{{ r.hasNote }}" hint-placeholder-val="{{ false }}">
+                <div class="snote">
+                  <sc-for list="{{ r.note }}" as="nf" hint-placeholder-count="2"><b>{{ nf.k }}</b><span>{{ nf.v }}</span></sc-for>
+                </div>
+              </sc-if>
+            </div>
           </sc-for>
           <sc-if value="{{ cNoHistory }}" hint-placeholder-val="{{ false }}">
             <div class="trow muted" style="font-size: 14px">Встреч ещё не было.</div>
@@ -410,10 +478,78 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
       </sc-if>
 
+      <sc-if value="{{ tabProg }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <span class="h2" style="font-size: 17px">Цели терапии</span>
+            <sc-if value="{{ cNoGoals }}" hint-placeholder-val="{{ true }}">
+              <span class="muted" style="font-size: 13.5px; line-height: 1.45">Запишите 2–3 цели вместе с клиентом. На каждой сессии отмечайте: ближе, так же или дальше.</span>
+            </sc-if>
+            <sc-for list="{{ cGoals }}" as="g" hint-placeholder-count="2">
+              <div style="display: flex; gap: 8px; align-items: flex-start; padding-bottom: 10px; border-bottom: 1px solid var(--line)">
+                <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
+                  <span style="font-size: 15px; font-weight: 700; line-height: 1.35">{{ g.t }}</span>
+                  <div class="gdots"><sc-for list="{{ g.dots }}" as="d" hint-placeholder-count="4"><i class="{{ d.cls }}"></i></sc-for></div>
+                  <span class="mini">{{ g.sum }}</span>
+                </div>
+                <button type="button" class="opt sm" onClick="{{ g.del }}" style="min-height: 36px">{{ g.delLbl }}</button>
+              </div>
+            </sc-for>
+            <div style="display: flex; gap: 8px">
+              <div class="field" style="flex: 1; min-width: 0"><input id="goalnew" enterkeyhint="done" type="text" aria-label="Новая цель" placeholder="Например: спать без тревоги" style="font-size: 15px"></div>
+              <button type="button" class="btn sec" onClick="{{ addGoal }}" style="min-height: 52px; width: auto; padding: 0 16px">Добавить</button>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <span class="h2" style="font-size: 17px">Самочувствие сегодня</span>
+            <span class="mini">Спросите клиента: «Как вы себя чувствуете от 0 до 10?»</span>
+            <div class="hs">
+              <sc-for list="{{ wbBtns }}" as="w" hint-placeholder-count="11">
+                <button type="button" class="opt sm" aria-pressed="{{ w.on }}" onClick="{{ w.pick }}" style="min-width: 42px; padding: 0 8px">{{ w.n }}</button>
+              </sc-for>
+            </div>
+          </div>
+
+          <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+            <span class="h2" style="font-size: 17px">Опросники</span>
+            <span class="mini">Скрининг, а не диагноз. Клиент отвечает за последние 2 недели.</span>
+            <div class="seg">
+              <button type="button" class="opt sm" onClick="{{ openGad }}">GAD-7 · тревога</button>
+              <button type="button" class="opt sm" onClick="{{ openPhq }}">PHQ-9 · депрессия</button>
+            </div>
+          </div>
+
+          <sc-for list="{{ cCharts }}" as="ch" hint-placeholder-count="1">
+            <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+                <span class="h2" style="font-size: 16px">{{ ch.name }}</span>
+                <span><span class="disp" style="font-size: 24px">{{ ch.last }}</span> <span class="mini">{{ ch.max }}</span></span>
+              </div>
+              <span style="font-size: 13.5px; font-weight: 600">{{ ch.lvl }}</span>
+              <svg viewBox="0 0 300 70" width="100%" height="70" preserveAspectRatio="none" aria-hidden="true" style="display: block">
+                <polyline points="{{ ch.pts }}" fill="none" stroke="var(--p)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline>
+                <sc-for list="{{ ch.dots }}" as="dt" hint-placeholder-count="3"><circle cx="{{ dt.x }}" cy="{{ dt.y }}" r="3.5" fill="var(--p)"></circle></sc-for>
+              </svg>
+              <span class="chip {{ ch.tcls }}" style="align-self: flex-start">{{ ch.trend }}</span>
+              <sc-if value="{{ ch.warn }}" hint-placeholder-val="{{ false }}">
+                <button type="button" class="tile" onClick="{{ openCrisis }}" style="border: 0; text-align: left; cursor: pointer; background: #F26B6B22; color: var(--ink); padding: 10px 12px; font-size: 13.5px; font-weight: 600; line-height: 1.45">⚠️ В пункте 9 клиент отметил мысли о смерти или самоповреждении. Оцените суицидальный риск — открыть кризисную памятку ›</button>
+              </sc-if>
+              <sc-for list="{{ ch.items }}" as="it" hint-placeholder-count="2">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                  <span class="mini">{{ it.t }}</span>
+                  <button type="button" class="ibtn" aria-label="Удалить результат" onClick="{{ it.del }}" style="width: 32px; height: 32px; border-radius: 10px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+                </div>
+              </sc-for>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
       <sc-if value="{{ tabTech }}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; flex-direction: column; gap: 10px">
           <sc-if value="{{ cNoTech }}" hint-placeholder-val="{{ false }}">
-            <div class="card muted" style="padding: 14px 16px; font-size: 14px; line-height: 1.5">Пока пусто. Нажмите на запись клиента → «Добавить технику из «Терапий»», а после сессии отметьте, сработала ли она.</div>
+            <div class="card muted" style="padding: 14px 16px; font-size: 14px; line-height: 1.5">Пока пусто. Нажмите на запись клиента → «Добавить технику», а после сессии отметьте, сработала ли она.</div>
           </sc-if>
           <sc-for list="{{ cTech }}" as="ct" hint-placeholder-count="2">
             <button type="button" class="card" onClick="{{ ct.open }}" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; text-align: left; cursor: pointer; color: var(--ink); width: 100%; box-sizing: border-box">
@@ -430,7 +566,10 @@ button{-webkit-tap-highlight-color:transparent}
       <sc-if value="{{ tabNotes }}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; flex-direction: column; gap: 10px">
           <textarea id="note" class="note" rows="2" aria-label="Новая заметка" placeholder="Новая заметка: что важно запомнить" value="{{ noteText }}" onChange="{{ onNote }}"></textarea>
-          <button type="button" class="btn pri" onClick="{{ saveNote }}">Сохранить заметку</button>
+          <div style="display: flex; gap: 8px">
+            <button type="button" class="btn pri" onClick="{{ saveNote }}" style="flex: 1.4">Сохранить заметку</button>
+            <button type="button" class="btn sec" onClick="{{ toSup }}" style="flex: 1; font-size: 14px">На супервизию</button>
+          </div>
           <sc-if value="{{ cHasNoteDates }}" hint-placeholder-val="{{ false }}">
             <div class="hs" style="padding-top: 4px">
               <sc-for list="{{ cNoteDates }}" as="ndt" hint-placeholder-count="3">
@@ -456,6 +595,7 @@ button{-webkit-tap-highlight-color:transparent}
           </sc-for>
         </div>
       </sc-if>
+      <button type="button" class="btn sec" onClick="{{ openCrisis }}" style="min-height: 46px; font-size: 15px; margin-top: 4px">🆘 Кризисная памятка</button>
     </div>
   </sc-if>
 
@@ -514,6 +654,26 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
       </div>
 
+      <sc-if value="{{ hasDebts }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+            <span class="h2" style="font-size: 17px">Вам должны</span>
+            <span class="disp" style="font-size: 20px">{{ debtTotal }}</span>
+          </div>
+          <sc-for list="{{ debtRows }}" as="dr" hint-placeholder-count="2">
+            <div style="display: flex; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid var(--line)">
+              <button type="button" onClick="{{ dr.open }}" style="flex: 1; min-width: 0; border: 0; background: none; padding: 0; text-align: left; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 15px; font-weight: 700">{{ dr.name }} · {{ dr.amount }}</span>
+                <span class="mini">{{ dr.sub }}</span>
+              </button>
+              <sc-if value="{{ dr.canPay }}" hint-placeholder-val="{{ true }}">
+                <button type="button" class="opt sm" onClick="{{ dr.pay }}">Получено</button>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+
       <div class="card" style="padding: 4px 16px 8px">
         <sc-for list="{{ cmpRows }}" as="r" hint-placeholder-count="4">
           <div style="display: flex; flex-direction: column; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line)">
@@ -559,6 +719,27 @@ button{-webkit-tap-highlight-color:transparent}
         </div>
       </div>
 
+
+      <div class="card" style="padding: 14px 16px; display: flex; flex-direction: column; gap: 10px">
+        <span class="h2" style="font-size: 17px">Отчёт за период</span>
+        <div class="hs">
+          <sc-for list="{{ rPers }}" as="rpp" hint-placeholder-count="4">
+            <button type="button" class="opt sm" aria-pressed="{{ rpp.on }}" onClick="{{ rpp.pick }}">{{ rpp.name }}</button>
+          </sc-for>
+        </div>
+        <sc-for list="{{ rRows }}" as="rr" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--line)">
+            <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-size: 14.5px; font-weight: 700">{{ rr.name }}</span><span class="mini">{{ rr.sub }}</span></span>
+            <b style="font-size: 14.5px; white-space: nowrap">{{ rr.income }}</b>
+          </div>
+        </sc-for>
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 14.5px">
+          <div style="display: flex; justify-content: space-between; gap: 10px"><span>Доход · {{ rSessions }}</span><b>{{ rIncome }}</b></div>
+          <div style="display: flex; justify-content: space-between; gap: 10px"><span>Траты</span><b>{{ rExp }}</b></div>
+          <div style="display: flex; justify-content: space-between; gap: 10px"><span>Налог по вашей ставке</span><b>{{ rTax }}</b></div>
+        </div>
+        <button type="button" class="btn sec" onClick="{{ rSave }}" style="min-height: 46px; font-size: 15px">Сохранить отчёт (таблица Excel)</button>
+      </div>
 
       <div class="tile" style="background: var(--l); color: var(--lt); padding: 14px 16px; font-size: 13px; line-height: 1.5; font-weight: 500">Расчёт ориентировочный: ставку и порядок уплаты налога уточните в налоговой или у бухгалтера.</div>
       </sc-if>
@@ -695,6 +876,71 @@ button{-webkit-tap-highlight-color:transparent}
             <span class="muted" style="font-size: 12.5px; font-weight: 600">{{ tr.sub }}</span>
           </div>
         </sc-for>
+      </div>
+
+      <div class="card" style="padding: 18px 16px 16px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px">
+          <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+            <span class="h2">Супервизия и личная терапия</span>
+            <span class="muted" style="font-size: 13px">{{ supYearLbl }}</span>
+          </div>
+          <button type="button" class="opt sm" aria-pressed="{{ supAdd }}" onClick="{{ supToggle }}">+ Запись</button>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+          <sc-for list="{{ supStats }}" as="ss" hint-placeholder-count="4">
+            <div class="tile" style="background: var(--m); color: var(--mt); padding: 10px 12px; display: flex; flex-direction: column; gap: 1px">
+              <span class="disp" style="font-size: 22px; line-height: 1.1">{{ ss.h }} <span style="font-size: 13px">ч</span></span>
+              <span style="font-size: 12.5px; font-weight: 700">{{ ss.name }}</span>
+              <span style="font-size: 12px; font-weight: 600; opacity: .8">{{ ss.sub }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <sc-if value="{{ supAdd }}" hint-placeholder-val="{{ false }}">
+          <div style="display: flex; flex-direction: column; gap: 10px; padding-top: 4px">
+            <div class="hs">
+              <sc-for list="{{ supTypes }}" as="st" hint-placeholder-count="4">
+                <button type="button" class="opt sm" aria-pressed="{{ st.on }}" onClick="{{ st.pick }}">{{ st.name }}</button>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 6px">
+              <sc-for list="{{ supDays }}" as="d" hint-placeholder-count="7">
+                <button type="button" class="day" aria-pressed="{{ d.on }}" onClick="{{ d.pick }}" style="height: 54px"><span>{{ d.wd }}</span>{{ d.n }}</button>
+              </sc-for>
+            </div>
+            <div style="display: flex; gap: 8px">
+              <div class="field" style="flex: 1; min-width: 0"><input id="suph" enterkeyhint="done" type="text" inputmode="decimal" aria-label="Часы" value="1"><b>ч</b></div>
+              <div class="field" style="flex: 1; min-width: 0"><input id="supc" enterkeyhint="done" type="text" inputmode="decimal" aria-label="Стоимость" placeholder="0"><b>BYN</b></div>
+            </div>
+            <div class="field"><input id="supt" enterkeyhint="done" type="text" aria-label="Тема или с кем" placeholder="Тема или с кем, по желанию" style="font-size: 15px"></div>
+            <button type="button" class="opt sm" aria-pressed="{{ supExpOn }}" onClick="{{ supExpToggle }}" style="justify-content: flex-start">{{ supExpLbl }}</button>
+            <sc-if value="{{ supHasErr }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13.5px; font-weight: 600; color: #F26B6B">{{ supErr }}</span></sc-if>
+            <button type="button" class="btn pri" onClick="{{ supSave }}">Сохранить</button>
+          </div>
+        </sc-if>
+        <sc-for list="{{ supList }}" as="sl" hint-placeholder-count="2">
+          <div style="display: flex; align-items: center; gap: 8px; padding-top: 8px; border-top: 1px solid var(--line)">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+              <span style="font-size: 14.5px; font-weight: 700">{{ sl.t }}</span>
+              <span class="mini">{{ sl.sub }}</span>
+            </div>
+            <button type="button" class="ibtn" aria-label="Удалить запись" onClick="{{ sl.del }}" style="width: 34px; height: 34px; border-radius: 10px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          </div>
+        </sc-for>
+        <sc-if value="{{ supHasTopics }}" hint-placeholder-val="{{ false }}">
+          <span class="lbl" style="padding-top: 6px">Темы для супервизии</span>
+          <sc-for list="{{ supTopicRows }}" as="tp" hint-placeholder-count="2">
+            <div style="display: flex; align-items: flex-start; gap: 8px; padding: 8px 0; border-top: 1px solid var(--line)">
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span class="mini">{{ tp.who }}</span>
+                <span style="font-size: 14.5px; font-weight: 600; line-height: 1.4; white-space: pre-wrap; overflow-wrap: anywhere">{{ tp.t }}</span>
+              </div>
+              <button type="button" class="opt sm" onClick="{{ tp.done }}" style="min-height: 36px">✓ Обсудили</button>
+            </div>
+          </sc-for>
+        </sc-if>
+        <sc-if value="{{ supNoList }}" hint-placeholder-val="{{ true }}">
+          <span class="muted" style="font-size: 13.5px; line-height: 1.45">Записывайте часы супервизии и личной терапии — они нужны для сертификации и помогают следить за собой. Темы можно добавлять из заметок клиента.</span>
+        </sc-if>
       </div>
     </div>
   </sc-if>
@@ -1046,6 +1292,35 @@ button{-webkit-tap-highlight-color:transparent}
       <sc-if value="{{ shHasReq }}" hint-placeholder-val="{{ false }}">
         <div class="tile" style="background: var(--l); color: var(--lt); padding: 10px 14px; font-size: 14px; line-height: 1.45"><b>Запрос:</b> {{ shReq }}</div>
       </sc-if>
+      <sc-if value="{{ shHasPrev }}" hint-placeholder-val="{{ false }}">
+        <div class="tile" style="background: var(--y); color: var(--yt); padding: 10px 14px; font-size: 14px; line-height: 1.45; display: flex; flex-direction: column; gap: 4px; white-space: pre-wrap">
+          <span style="font-size: 12.5px; font-weight: 700; opacity: .85">{{ shPrevTitle }}</span>
+          <sc-if value="{{ shPrevHasHw }}" hint-placeholder-val="{{ false }}"><span><b>📝 Спросить про ДЗ:</b> {{ shPrevHw }}</span></sc-if>
+          <sc-if value="{{ shPrevHasPlan }}" hint-placeholder-val="{{ false }}"><span><b>План:</b> {{ shPrevPlan }}</span></sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ shCanPay }}" hint-placeholder-val="{{ true }}">
+        <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+          <span class="lbl">Оплата · {{ shPrice }}</span>
+          <div class="seg">
+            <button type="button" class="opt sm" aria-pressed="{{ shPaid }}" onClick="{{ shSetPaid }}">Оплачено</button>
+            <button type="button" class="opt sm" aria-pressed="{{ shUnpaid }}" onClick="{{ shSetUnpaid }}">Не оплачено</button>
+          </div>
+          <sc-if value="{{ shPaidCash }}" hint-placeholder-val="{{ false }}">
+            <div class="seg">
+              <sc-for list="{{ shPays }}" as="pp" hint-placeholder-count="2">
+                <button type="button" class="opt sm" aria-pressed="{{ pp.on }}" onClick="{{ pp.pick }}">{{ pp.name }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ shHasPkg }}" hint-placeholder-val="{{ false }}">
+            <span class="chip ok" style="align-self: flex-start">{{ shPkg }}</span>
+          </sc-if>
+        </div>
+      </sc-if>
+      <sc-if value="{{ shCanRemind }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="btn sec" onClick="{{ shRemind }}" style="min-height: 46px; font-size: 15px">💬 Напомнить клиенту о встрече</button>
+      </sc-if>
       <div class="card" style="padding: 12px 12px 12px 14px; display: flex; flex-direction: column; gap: 10px">
         <span class="lbl">{{ shTechTitle }}</span>
         <sc-for list="{{ shTech }}" as="tq" hint-placeholder-count="1">
@@ -1068,7 +1343,7 @@ button{-webkit-tap-highlight-color:transparent}
         <sc-if value="{{ shNoTech }}" hint-placeholder-val="{{ true }}">
           <span class="muted" style="font-size: 13.5px; line-height: 1.45">{{ shNoTechText }}</span>
         </sc-if>
-        <button type="button" class="btn sec" onClick="{{ shAddTech }}" style="min-height: 46px; font-size: 15px">+ Добавить технику из «Терапий»</button>
+        <button type="button" class="btn sec" onClick="{{ shAddTech }}" style="min-height: 46px; font-size: 15px">+ Добавить технику</button>
       </div>
       <sc-if value="{{ shCanLoad }}" hint-placeholder-val="{{ false }}">
         <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
@@ -1079,6 +1354,31 @@ button{-webkit-tap-highlight-color:transparent}
             </sc-for>
           </div>
           <span class="muted" style="font-size: 12.5px">1 — легко, 5 — очень тяжело. Видно в «Времени».</span>
+        </div>
+      </sc-if>
+      <sc-if value="{{ shHasGoals }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 10px">
+          <span class="lbl">Цели: как продвинулись</span>
+          <sc-for list="{{ shGoals }}" as="sg" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <span style="font-size: 14.5px; font-weight: 700; line-height: 1.35">{{ sg.t }}</span>
+              <div class="seg">
+                <button type="button" class="opt sm" aria-pressed="{{ sg.a }}" onClick="{{ sg.setA }}">Ближе</button>
+                <button type="button" class="opt sm" aria-pressed="{{ sg.b }}" onClick="{{ sg.setB }}">Так же</button>
+                <button type="button" class="opt sm" aria-pressed="{{ sg.c }}" onClick="{{ sg.setC }}">Дальше</button>
+              </div>
+            </div>
+          </sc-for>
+        </div>
+      </sc-if>
+      <sc-if value="{{ shCanNote }}" hint-placeholder-val="{{ false }}">
+        <div class="card" style="padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+          <span class="lbl">Заметка о сессии</span>
+          <sc-for list="{{ shNote }}" as="nf" hint-placeholder-count="4">
+            <span class="mini" style="padding-top: 2px">{{ nf.lbl }}</span>
+            <textarea class="note" rows="2" aria-label="Заметка: {{ nf.lbl }}" placeholder="{{ nf.ph }}" value="{{ nf.v }}" onChange="{{ nf.on }}" style="min-height: 56px; font-size: 15px"></textarea>
+          </sc-for>
+          <span class="mini">Сохраняется само. Домашнее задание и план появятся перед следующей встречей.</span>
         </div>
       </sc-if>
       <button type="button" class="btn sec" onClick="{{ shOpen }}">Открыть карточку клиента</button>
@@ -1092,7 +1392,7 @@ button{-webkit-tap-highlight-color:transparent}
 
   <sc-if value="{{ themeOpen }}" hint-placeholder-val="{{ false }}">
     <button type="button" class="scrim" aria-label="Закрыть настройки" onClick="{{ toggleTheme }}"></button>
-    <div class="pop" role="group" aria-label="Настройки" style="width: 220px">
+    <div class="pop" role="group" aria-label="Настройки" style="width: 230px; max-height: calc(100% - 96px); overflow-y: auto; box-sizing: border-box">
       <sc-for list="{{ themes }}" as="t" hint-placeholder-count="4">
         <button type="button" class="thm" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}">
           <span class="sdot" data-theme="{{ t.key }}"></span>
@@ -1109,9 +1409,17 @@ button{-webkit-tap-highlight-color:transparent}
       <sc-if value="{{ isWorkMode }}" hint-placeholder-val="{{ true }}">
       <button type="button" class="thm" onClick="{{ openTer }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M4 5.5A1.5 1.5 0 015.5 4H10a2 2 0 012 2v14a1.5 1.5 0 00-1.5-1.5h-5A1.5 1.5 0 014 17z"/><path d="M20 5.5A1.5 1.5 0 0018.5 4H14a2 2 0 00-2 2v14a1.5 1.5 0 011.5-1.5h5a1.5 1.5 0 001.5-1.5z"/></svg>
-        <span>Терапии</span>
+        <span>Техники</span>
+      </button>
+      <button type="button" class="thm" onClick="{{ openCrisis }}">
+        <span style="width: 20px; text-align: center; flex-shrink: 0">🆘</span>
+        <span>Кризисная памятка</span>
       </button>
       </sc-if>
+      <button type="button" class="thm" onClick="{{ openPin }}">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/></svg>
+        <span>Пароль на вход</span>
+      </button>
       <button type="button" class="thm" onClick="{{ openBackup }}">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 15V3M7 10l5 5 5-5"/><path d="M4 15v3a3 3 0 003 3h10a3 3 0 003-3v-3"/></svg>
         <span>Резервная копия</span>
@@ -1201,6 +1509,104 @@ button{-webkit-tap-highlight-color:transparent}
       <sc-if value="{{ licHasMsg }}" hint-placeholder-val="{{ false }}">
         <span style="font-size: 13.5px; font-weight: 600; line-height: 1.45; padding: 0 4px; color: {{ licMsgColor }}">{{ licMsg }}</span>
       </sc-if>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ qzOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ qzClose }}"></button>
+    <div class="sheet" role="dialog" aria-label="Опросник" style="max-height: 94%; overflow-y: auto; box-sizing: border-box">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 0">
+        <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+          <span class="h2" style="font-size: 21px">{{ qzTitle }}</span>
+          <span class="muted" style="font-size: 13.5px; font-weight: 600">{{ qzWho }}</span>
+        </div>
+        <button type="button" class="ibtn" aria-label="Закрыть" onClick="{{ qzClose }}" style="width: 40px; height: 40px; border-radius: 12px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <span style="font-size: 14.5px; font-weight: 600; line-height: 1.45; padding: 0 4px">Как часто за последние 2 недели вас беспокоило следующее?</span>
+      <sc-for list="{{ qzItems }}" as="qi" hint-placeholder-count="3">
+        <div class="qz">
+          <span style="font-size: 15px; font-weight: 700; line-height: 1.4">{{ qi.n }}</span>
+          <div class="qz-g">
+            <sc-for list="{{ qi.opts }}" as="qo" hint-placeholder-count="4">
+              <button type="button" class="opt" aria-pressed="{{ qo.on }}" onClick="{{ qo.pick }}">{{ qo.t }}</button>
+            </sc-for>
+          </div>
+        </div>
+      </sc-for>
+      <span style="font-size: 14.5px; font-weight: 700; padding: 0 4px">{{ qzProgress }}</span>
+      <button type="button" class="btn pri" disabled="{{ qzCannot }}" onClick="{{ qzSave }}">Сохранить результат</button>
+      <span class="mini" style="padding: 0 4px">Результат опросника — повод для разговора и наблюдения, а не диагноз.</span>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ crOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ crClose }}"></button>
+    <div class="sheet" role="dialog" aria-label="Кризисная памятка" style="max-height: 94%; overflow-y: auto; box-sizing: border-box">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 0">
+        <span class="h2" style="font-size: 21px">🆘 Кризисная памятка</span>
+        <button type="button" class="ibtn" aria-label="Закрыть" onClick="{{ crClose }}" style="width: 40px; height: 40px; border-radius: 12px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="tile" style="background: #F26B6B22; color: var(--ink); padding: 12px 14px; font-size: 14.5px; line-height: 1.5; font-weight: 600">Если жизни угрожает опасность прямо сейчас — звоните 103 (скорая) или 112 с мобильного. Не оставляйте клиента одного.</div>
+      <div class="card" style="padding: 4px 14px">
+        <a class="crn" href="tel:103"><span>Скорая помощь</span><b>103</b></a>
+        <a class="crn" href="tel:112"><span>Экстренный вызов с мобильного</span><b>112</b></a>
+        <a class="crn" href="tel:102"><span>Милиция</span><b>102</b></a>
+      </div>
+      <span class="lbl" style="padding: 4px 4px 0">Телефоны доверия, круглосуточно</span>
+      <div class="card" style="padding: 4px 14px">
+        <a class="crn" href="tel:+375173524444"><span>Минск, для взрослых</span><b>8 017 352-44-44</b></a>
+        <a class="crn" href="tel:+375173044370"><span>Минск, для взрослых</span><b>8 017 304-43-70</b></a>
+        <a class="crn" href="tel:+375172630303"><span>Минск, для детей и подростков</span><b>8 017 263-03-03</b></a>
+        <a class="crn" href="tel:88011001611"><span>Детская линия, бесплатно по Беларуси</span><b>8 801 100-16-11</b></a>
+        <a class="crn" href="tel:+375162511013"><span>Брестская область</span><b>8 0162 51-10-13</b></a>
+        <a class="crn" href="tel:+375212616060"><span>Витебская область</span><b>8 0212 61-60-60</b></a>
+        <a class="crn" href="tel:+375232315161"><span>Гомельская область</span><b>8 0232 31-51-61</b></a>
+        <a class="crn" href="tel:88011008801"><span>Домашнее насилие, 8:00–20:00</span><b>8 801 100-88-01</b></a>
+      </div>
+      <span class="mini" style="padding: 0 4px">Номера собраны из открытых источников в декабре 2026 года — проверьте номер своего города и впишите ниже.</span>
+      <span class="lbl" style="padding: 6px 4px 0">Мои контакты на случай кризиса</span>
+      <textarea class="note" rows="3" aria-label="Мои контакты на случай кризиса" placeholder="Супервизор, психиатр, кризисный центр вашего города…" value="{{ crOwn }}" onChange="{{ onCrOwn }}" style="min-height: 70px; font-size: 15px"></textarea>
+      <span class="lbl" style="padding: 6px 4px 0">Если есть суицидальный риск</span>
+      <div class="card" style="padding: 12px 14px 12px 34px; font-size: 14.5px; line-height: 1.55">
+        <ol style="margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px">
+          <li>Спросите прямо: «Вы думаете о том, чтобы покончить с собой?» Прямой вопрос не подталкивает к суициду.</li>
+          <li>Уточните: есть ли план, способ, время, доступ к средствам, были ли попытки раньше.</li>
+          <li>Высокий риск (есть план и средства) — не оставляйте одного, вызывайте 103, свяжитесь с близкими.</li>
+          <li>Составьте вместе план безопасности: признаки кризиса, что помогает, кому звонить, как убрать средства.</li>
+          <li>Договоритесь о следующем контакте в ближайшие дни и направьте к психиатру.</li>
+          <li>Запишите, что сделали, и обсудите случай на супервизии.</li>
+        </ol>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{ pinOpen }}" hint-placeholder-val="{{ false }}">
+    <button type="button" class="scrim" style="z-index: 30" aria-label="Закрыть" onClick="{{ pinClose }}"></button>
+    <div class="sheet" role="dialog" aria-label="Пароль на вход" style="max-height: 90%; overflow-y: auto; box-sizing: border-box">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 2px 4px 0">
+        <span class="h2" style="font-size: 21px">Пароль на вход</span>
+        <button type="button" class="ibtn" aria-label="Закрыть" onClick="{{ pinClose }}" style="width: 40px; height: 40px; border-radius: 12px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <span class="muted" style="font-size: 14px; line-height: 1.5; padding: 0 4px">{{ pinStatus }}</span>
+      <sc-if value="{{ pinIsSet }}" hint-placeholder-val="{{ false }}">
+        <div class="field"><input id="pin0" enterkeyhint="done" type="password" inputmode="numeric" aria-label="Текущий пароль" placeholder="Текущий пароль" autocomplete="off"></div>
+      </sc-if>
+      <div class="field"><input id="pin1" enterkeyhint="done" type="password" inputmode="numeric" aria-label="Новый пароль" placeholder="Новый пароль, 4–8 цифр" autocomplete="new-password"></div>
+      <div class="field"><input id="pin2" enterkeyhint="done" type="password" inputmode="numeric" aria-label="Повторите пароль" placeholder="Повторите пароль" autocomplete="new-password"></div>
+      <button type="button" class="btn pri" disabled="{{ pinBusy }}" onClick="{{ pinSave }}">Сохранить пароль</button>
+      <sc-if value="{{ pinIsSet }}" hint-placeholder-val="{{ false }}">
+        <button type="button" class="btn sec" onClick="{{ pinOff }}" style="color: var(--c)">Выключить пароль</button>
+      </sc-if>
+      <sc-if value="{{ pinHasMsg }}" hint-placeholder-val="{{ false }}">
+        <span style="font-size: 13.5px; font-weight: 600; line-height: 1.45; padding: 0 4px; color: {{ pinMsgColor }}">{{ pinMsg }}</span>
+      </sc-if>
+      <span class="mini" style="padding: 0 4px">Если забудете пароль, его не восстановить: придётся удалить данные и вернуть их из резервной копии. Сделайте копию заранее.</span>
     </div>
   </sc-if>
 
@@ -1312,11 +1718,11 @@ function psyTerOpen(cmd) {
     box = document.createElement('div');
     box.id = 'psy-ter';
     box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', 'Терапии');
+    box.setAttribute('aria-label', 'Техники');
     box.style.cssText = 'position:fixed;inset:0;z-index:60;box-sizing:border-box;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)';
     const fr = document.createElement('iframe');
     fr.src = 'terapii/index.html';
-    fr.title = 'Терапии';
+    fr.title = 'Техники';
     fr.style.cssText = 'border:0;display:block;width:100%;height:100%';
     box.appendChild(fr);
     document.body.appendChild(box);
@@ -1340,9 +1746,140 @@ function psyTerBack() {
   psyTerClose();
   return true;
 }
+// Отправить текст через меню «Поделиться» (Telegram, WhatsApp, Viber…). true — если меню открылось.
+async function psyShareText(text) {
+  try {
+    if (psyIsNative) { await psyPlugin('Share').share({ text: text, dialogTitle: 'Отправить' }); return true; }
+    if (navigator.share) { await navigator.share({ text: text }); return true; }
+  } catch (e) {
+    const m = String((e && e.message) || e || '');
+    if (/cancel|abort/i.test(m) || (e && e.name === 'AbortError')) return true;
+  }
+  try { await navigator.clipboard.writeText(text); return false; } catch (e) { return false; }
+}
+
+// ---------- Пароль на вход ----------
+// Хранится не сам код, а его хеш PBKDF2 (psy-pin). Экран блокировки — отдельный слой поверх всего.
+const PSY_PIN_KEY = 'psy-pin';
+const PSY_RELOCK_MS = 60 * 1000;
+async function psyPinHash(pin, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode('psynote-pin:' + pin), 'PBKDF2', false, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({ name: 'PBKDF2', salt: salt, iterations: iter, hash: 'SHA-256' }, base, 256);
+  return psyB64.enc(new Uint8Array(bits));
+}
+function psyPinGet() { try { const o = JSON.parse(localStorage.getItem(PSY_PIN_KEY) || 'null'); return o && o.h ? o : null; } catch (e) { return null; } }
+async function psyPinSet(pin) {
+  if (!pin) { try { localStorage.removeItem(PSY_PIN_KEY); } catch (e) {} if (psyPrefs) { try { await psyPrefs.remove({ key: PSY_PIN_KEY }); } catch (e) {} } return; }
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  const iter = 120000;
+  psyLsSet(PSY_PIN_KEY, JSON.stringify({ s: psyB64.enc(salt), i: iter, n: pin.length, h: await psyPinHash(pin, salt, iter) }));
+}
+async function psyPinCheck(pin) {
+  const o = psyPinGet();
+  if (!o) return true;
+  try { return (await psyPinHash(pin, psyB64.dec(o.s), o.i || 120000)) === o.h; } catch (e) { return false; }
+}
+let psyLockOn = false;
+let psyHiddenAt = 0;
+function psyLockShow() {
+  if (!psyPinGet() || psyLockOn) return;
+  psyLockOn = true;
+  const theme = localStorage.getItem('psy-theme') === 'mint' ? 'mint' : 'graphite';
+  const box = document.createElement('div');
+  box.id = 'psy-lock';
+  box.setAttribute('data-theme', theme);
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', 'Вход по паролю');
+  const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'];
+  box.innerHTML = '<div class="lk-in"><img src="icon-192.png" width="64" height="64" alt="" style="border-radius:16px">'
+    + '<span class="lk-t">Введите пароль</span><span class="lk-m" aria-live="polite">PsyNote защищён паролем</span>'
+    + '<div class="lk-dots" aria-hidden="true"></div>'
+    + '<div class="lk-pad">' + keys.map((k) => (k ? '<button type="button" data-k="' + k + '" aria-label="' + (k === '⌫' ? 'Стереть' : k) + '">' + k + '</button>' : '<span></span>')).join('') + '</div>'
+    + '<button type="button" class="lk-ok" data-k="ok">Войти</button>'
+    + '<button type="button" class="lk-forgot" data-k="forgot">Забыли пароль?</button></div>';
+  document.body.appendChild(box);
+  const root = document.getElementById('root');
+  if (root) root.inert = true;
+  const ter = document.getElementById('psy-ter');
+  if (ter) ter.inert = true;
+  let val = '';
+  let busy = false;
+  let fails = 0;
+  let waitUntil = 0;
+  const msg = box.querySelector('.lk-m');
+  const dots = box.querySelector('.lk-dots');
+  const draw = () => { dots.innerHTML = val ? Array.from(val).map(() => '<i></i>').join('') : '<span>·&nbsp;·&nbsp;·&nbsp;·</span>'; };
+  draw();
+  const tryIt = async () => {
+    if (busy || !val) return;
+    if (Date.now() < waitUntil) { msg.textContent = 'Подождите ' + Math.ceil((waitUntil - Date.now()) / 1000) + ' с'; return; }
+    busy = true;
+    const ok = await psyPinCheck(val);
+    busy = false;
+    if (ok) {
+      psyLockOn = false;
+      box.remove();
+      if (root) root.inert = false;
+      const t2 = document.getElementById('psy-ter');
+      if (t2) t2.inert = false;
+      return;
+    }
+    fails += 1;
+    val = '';
+    draw();
+    box.querySelector('.lk-in').classList.remove('shake');
+    void box.offsetWidth;
+    box.querySelector('.lk-in').classList.add('shake');
+    if (fails >= 5) { waitUntil = Date.now() + 30000; msg.textContent = 'Слишком много попыток. Подождите 30 секунд.'; }
+    else msg.textContent = 'Неверный пароль';
+  };
+  box.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    const k = b.getAttribute('data-k');
+    if (k === 'ok') { tryIt(); return; }
+    if (k === 'forgot') { psyLockForgot(box); return; }
+    if (k === 'wipe') { psyLockWipe(box); return; }
+    if (k === '⌫') val = val.slice(0, -1);
+    else if (val.length < 12) val += k;
+    draw();
+    const o = psyPinGet();
+    if (o && o.n && val.length === o.n) tryIt();
+  });
+  document.addEventListener('keydown', function onKey(ev) {
+    if (!document.body.contains(box)) { document.removeEventListener('keydown', onKey); return; }
+    if (/^\d$/.test(ev.key) && val.length < 12) { val += ev.key; draw(); }
+    else if (ev.key === 'Backspace') { val = val.slice(0, -1); draw(); }
+    else if (ev.key === 'Enter') tryIt();
+  });
+}
+function psyLockForgot(box) {
+  const m = box.querySelector('.lk-m');
+  m.innerHTML = 'Пароль нельзя восстановить: он хранится только на этом телефоне.<br>Можно удалить все записи из приложения и потом восстановить их из резервной копии (⚙ → «Резервная копия»). Подписка сохранится.';
+  const f = box.querySelector('.lk-forgot');
+  f.textContent = 'Удалить все данные';
+  f.setAttribute('data-k', 'wipe');
+  f.classList.add('danger');
+}
+async function psyLockWipe(box) {
+  const f = box.querySelector('.lk-forgot');
+  if (!f.dataset.armed) { f.dataset.armed = '1'; f.textContent = 'Точно удалить все записи? Нажмите ещё раз'; return; }
+  for (const k of ['psy-data', PSY_TER_KEY, PSY_PIN_KEY]) {
+    try { localStorage.removeItem(k); } catch (e) {}
+    if (psyPrefs) { try { await psyPrefs.remove({ key: k }); } catch (e) {} }
+  }
+  location.reload();
+}
+function psyLockWatch() {
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) psyHiddenAt = Date.now();
+    else if (psyHiddenAt && Date.now() - psyHiddenAt > PSY_RELOCK_MS) psyLockShow();
+  });
+}
+
 async function psyRestoreFromPrefs() {
   if (!psyPrefs) return;
-  for (const k of ['psy-data', 'psy-theme', 'psy-license', 'psy-trial', 'psy-trial-days', 'psy-lastseen', 'psy-devid', PSY_TER_KEY]) {
+  for (const k of ['psy-data', 'psy-theme', 'psy-license', 'psy-trial', 'psy-trial-days', 'psy-lastseen', 'psy-devid', PSY_TER_KEY, PSY_PIN_KEY]) {
     try {
       const r = await psyPrefs.get({ key: k });
       const ls = localStorage.getItem(k);
@@ -1470,18 +2007,20 @@ async function psyDecrypt(fileText, pass) {
   const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: psyB64.dec(o.iv) }, key, psyB64.dec(o.ct));
   return new TextDecoder().decode(pt);
 }
-async function psySaveFile(name, text) {
+async function psySaveFile(name, text, mime) {
+  mime = mime || 'application/json';
+  const title = mime === 'application/json' ? 'Резервная копия PsyNote' : name;
   if (psyIsNative) {
     const r = await psyPlugin('Filesystem').writeFile({ path: name, data: text, directory: 'CACHE', encoding: 'utf8' });
-    await psyPlugin('Share').share({ title: 'Резервная копия PsyNote', files: [r.uri], dialogTitle: 'Куда сохранить копию' });
+    await psyPlugin('Share').share({ title: title, files: [r.uri], dialogTitle: 'Куда сохранить файл' });
     return;
   }
   try {
-    const file = new File([text], name, { type: 'application/json' });
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'Резервная копия PsyNote' }); return; }
+    const file = new File([text], name, { type: mime });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: title }); return; }
   } catch (e) { if (e && e.name === 'AbortError') throw new Error('cancel'); }
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  a.href = URL.createObjectURL(new Blob([text], { type: mime }));
   a.download = name;
   document.body.appendChild(a);
   a.click();
@@ -1575,6 +2114,25 @@ class Component extends DCLogic {
     }
   }
   bkVal(id) { const el = document.getElementById(id); return el ? el.value : ''; }
+  async pinSave() {
+    const old = this.bkVal('pin0');
+    const p1 = this.bkVal('pin1').trim();
+    const p2 = this.bkVal('pin2').trim();
+    if (psyPinGet() && !(await psyPinCheck(old))) { this.setState({ pinMsg: 'Текущий пароль неверный', pinErr: true }); return; }
+    if (!/^\d{4,8}$/.test(p1)) { this.setState({ pinMsg: 'Пароль — от 4 до 8 цифр', pinErr: true }); return; }
+    if (p1 !== p2) { this.setState({ pinMsg: 'Пароли не совпадают', pinErr: true }); return; }
+    this.setState({ pinBusy: true });
+    await psyPinSet(p1);
+    ['pin0', 'pin1', 'pin2'].forEach((id) => { const el = document.getElementById(id); if (el) el.value = ''; });
+    this.setState({ pinBusy: false, pinMsg: 'Пароль сохранён. Запомните его: восстановить пароль нельзя.', pinErr: false });
+  }
+  async pinOff() {
+    if (!(await psyPinCheck(this.bkVal('pin0')))) { this.setState({ pinMsg: 'Введите текущий пароль, чтобы выключить его', pinErr: true }); return; }
+    await psyPinSet('');
+    const el = document.getElementById('pin0');
+    if (el) el.value = '';
+    this.setState({ pinMsg: 'Пароль выключен', pinErr: false });
+  }
   async bkExport() {
     const p1 = this.bkVal('bkp1');
     const p2 = this.bkVal('bkp2');
@@ -1640,7 +2198,11 @@ class Component extends DCLogic {
     const HSCREENS = ['h', 'hst'];
     const screen0 = s.screen || (homeMode ? 'h' : 'today');
     const screen = homeMode ? (HSCREENS.indexOf(screen0) >= 0 ? screen0 : 'h') : (HSCREENS.indexOf(screen0) >= 0 ? 'today' : screen0);
+    if (psyLockOn) return true;
     if (s.themeOpen) { this.setState({ themeOpen: false }); return true; }
+    if (s.qz) { this.setState({ qz: null }); return true; }
+    if (s.crOpen) { this.setState({ crOpen: false }); return true; }
+    if (s.pinOpen) { this.setState({ pinOpen: false, pinMsg: '' }); return true; }
     if (s.licOpen) { this.setState({ licOpen: false, licMsg: '' }); return true; }
     if (s.hAdd) { this.setState({ hAdd: false }); return true; }
     if (s.hmode === 'home') { if (screen === 'hst') { this.setState({ screen: 'h', dir: 'sr' }); return true; } return false; }
@@ -1657,7 +2219,7 @@ class Component extends DCLogic {
       try { this._saved = JSON.parse(window.localStorage.getItem('psy-data') || '{}') || {}; } catch (e) { this._saved = {}; }
     }
     const s = Object.assign({}, this._saved, this.state || {});
-    const KEYS = ['clients', 'sessions', 'nid', 'exp', 'rate', 'base', 'slots', 'services', 'dnotes', 'hmode', 'hexp', 'hbudget'];
+    const KEYS = ['clients', 'sessions', 'nid', 'exp', 'rate', 'base', 'slots', 'services', 'dnotes', 'hmode', 'hexp', 'hbudget', 'sup', 'supTopics', 'crisisOwn'];
     const set = (p) => {
       this.setState(p);
       try {
@@ -1820,7 +2382,7 @@ class Component extends DCLogic {
 
     const nowD = new Date();
     const nowMin = nowD.getHours() * 60 + nowD.getMinutes();
-    const enriched = sessions.filter((x) => !x.cx).map((x) => {
+    let enriched = sessions.filter((x) => !x.cx).map((x) => {
       const st = toMin(x.t);
       const day = diffOf(x.date);
       const abs = day * 1440 + st;
@@ -1830,6 +2392,36 @@ class Component extends DCLogic {
     const nextS = enriched.filter((e) => e.status !== 'done' && !e.ns)[0];
     const nameOf = (e) => (e.client ? e.client.name : '—');
     const modeOf = (e) => e.mode || (e.client ? e.client.mode : 'Онлайн') || 'Онлайн';
+
+    // ---------- Пакеты встреч ----------
+    // client.pkgs: [{ id, n, price, date }]. Деньги за пакет — доход в день покупки; прошедшие
+    // неоплаченные встречи после покупки списываются с пакета сами (session.pkg = id пакета, paid = true).
+    const pkgUsed = {};
+    sessions.forEach((x) => { if (x.pkg && !x.cx) pkgUsed[x.pkg] = (pkgUsed[x.pkg] || 0) + 1; });
+    const pkgAssign = {};
+    clients.forEach((c) => {
+      const left = (c.pkgs || []).slice().sort((a, b) => (a.date < b.date ? -1 : 1)).map((p) => ({ p: p, left: p.n - (pkgUsed[p.id] || 0) }));
+      if (!left.some((x) => x.left > 0)) return;
+      enriched.filter((e) => e.cid === c.id && e.status === 'done' && !e.ns && !e.paid && !e.pkg && !e.nopkg).forEach((e) => {
+        const it = left.filter((x) => x.left > 0 && e.date >= x.p.date)[0];
+        if (!it) return;
+        it.left -= 1;
+        pkgAssign[e.id] = it.p.id;
+      });
+    });
+    if (Object.keys(pkgAssign).length) {
+      const mark = (x) => (pkgAssign[x.id] ? Object.assign({}, x, { paid: true, pkg: pkgAssign[x.id] }) : x);
+      sessions = sessions.map(mark);
+      enriched = enriched.map(mark);
+      Object.keys(pkgAssign).forEach((k) => { pkgUsed[pkgAssign[k]] = (pkgUsed[pkgAssign[k]] || 0) + 1; });
+      set({ clients: clients, sessions: sessions, exp: exps, nid: nidNow });
+    }
+    const incOf = (e) => (e.pkg ? 0 : e.price);
+    const pkgSales = [];
+    clients.forEach((c) => (c.pkgs || []).forEach((p) => pkgSales.push({ cid: c.id, date: p.date, price: num(p.price) })));
+    const pkgIncome = (pred) => pkgSales.filter(pred).reduce((a, p) => a + p.price, 0);
+    // Предыдущая встреча клиента с заметкой — откуда берём домашнее задание и план.
+    const prevNoteOf = (cid, beforeAbs) => enriched.filter((e) => e.cid === cid && e.abs < beforeAbs && e.note && (String(e.note.hw || '').trim() || String(e.note.plan || '').trim())).sort((a, b) => b.abs - a.abs)[0] || null;
 
     const HSCREENS = ['h', 'hst'];
     const screen0 = s.screen || (homeMode ? 'h' : 'today');
@@ -1901,7 +2493,7 @@ class Component extends DCLogic {
       price: fmt(e.price),
       pay: () => set({ sessions: sessions.map((x) => (x.id === e.id ? Object.assign({}, x, { paid: true }) : x)) })
     }));
-    const receivedN = daySess.filter((e) => e.paid).reduce((a, e) => a + e.price, 0);
+    const receivedN = daySess.filter((e) => e.paid).reduce((a, e) => a + incOf(e), 0) + pkgIncome((p) => p.date === dinfo(sd).key);
     const taken = daySess.map((e) => e.t);
     const freeSlots = SLOTS.filter((t) => taken.indexOf(t) < 0 && (sd > 0 || toMin(t) > nowMin)).map((t) => ({
       t: t,
@@ -1918,7 +2510,7 @@ class Component extends DCLogic {
       const done = doneAll.filter((e) => !e.ns);
       const P = c.past || {};
       const meetings = (P.count || 0) + done.length;
-      const received = (P.received || 0) + done.filter((e) => e.paid).reduce((a, e) => a + e.price, 0);
+      const received = (P.received || 0) + done.filter((e) => e.paid).reduce((a, e) => a + incOf(e), 0) + pkgIncome((p) => p.cid === c.id);
       const debt = (P.debt || 0) + done.filter((e) => !e.paid).reduce((a, e) => a + e.price, 0);
       const up = cs.filter((e) => e.status !== 'done')[0];
       return { cs: cs, doneAll: doneAll, done: done, meetings: meetings, received: received, debt: debt, up: up };
@@ -1954,11 +2546,18 @@ class Component extends DCLogic {
     // ---------- Карточка клиента ----------
     const sel = cmap[s.sel] || clients[0] || { id: '', name: '', contact: '', mode: 'Онлайн', past: { count: 0, received: 0, debt: 0, last: [] }, notes: [] };
     const cst = cstats(sel);
-    const cHistory = cst.doneAll.slice().reverse().map((e) => ({
-      date: dinfo(e.day).dm,
-      text: e.ns ? (isF(sel.name) ? 'Не пришла' : 'Не пришёл') : (e.svc ? e.svc + ' · ' : '') + (e.paid ? (e.pay === 'card' ? 'Перевод' : 'Наличные') + ' · ' + fmt(e.price) + ' BYN' : 'Ждём оплаты'),
-      cls: e.ns ? 'info' : (e.paid ? 'ok' : 'wait')
-    })).concat(((sel.past || {}).last || []).map((d) => ({ date: d, text: 'Оплачено', cls: 'ok' })));
+    const NOTE_F = [['did', 'Что делали'], ['obs', 'Наблюдения'], ['hw', 'Домашнее задание'], ['plan', 'План на следующую встречу']];
+    const cHistory = cst.doneAll.slice().reverse().map((e) => {
+      const nt = NOTE_F.filter((f) => e.note && String(e.note[f[0]] || '').trim()).map((f) => ({ k: f[1], v: String(e.note[f[0]]).trim() }));
+      return {
+        date: dinfo(e.day).dm,
+        text: e.ns ? (isF(sel.name) ? 'Не пришла' : 'Не пришёл') : (e.svc ? e.svc + ' · ' : '') + (e.pkg ? 'Пакет' : (e.paid ? (e.pay === 'card' ? 'Перевод' : 'Наличные') + ' · ' + fmt(e.price) + ' BYN' : 'Ждём оплаты')),
+        cls: e.ns ? 'info' : (e.paid ? 'ok' : 'wait'),
+        hasNote: nt.length > 0,
+        note: nt,
+        open: () => set({ act: e.id, actArm: false })
+      };
+    }).concat(((sel.past || {}).last || []).map((d) => ({ date: d, text: 'Оплачено', cls: 'ok', hasNote: false, note: [], open: () => {} })));
     const noteText = s.noteText || '';
     const ctab = s.ctab || 'hist';
     // Техники, которые пробовали с клиентом: последний результат и сколько раз использовали.
@@ -1983,6 +2582,120 @@ class Component extends DCLogic {
           open: () => psyTerOpen({ open: o.id })
         }));
     })();
+
+    const patchClient = (cid, fn) => set({ clients: clients.map((c) => (c.id === cid ? Object.assign({}, c, fn(c)) : c)) });
+    const patchSess = (id, fn) => set({ sessions: sessions.map((x) => (x.id === id ? Object.assign({}, x, fn(x)) : x)) });
+    const shortDate = (key) => { const off = diffOf(key); if (off === 0) return 'сегодня'; if (off === -1) return 'вчера'; return +key.slice(8) + ' ' + MG[+key.slice(5, 7) - 1] + (+key.slice(0, 4) !== T0.getFullYear() ? ' ' + key.slice(0, 4) : ''); };
+
+    // ---------- Цели терапии ----------
+    // client.goals: [{ id, t }]; отметка на сессии: session.gm = { [goalId]: 1 ближе | 0 так же | -1 дальше }.
+    const GM_NAME = { 1: 'ближе', 0: 'так же', '-1': 'дальше' };
+    const cGoals = (sel.goals || []).map((g) => {
+      const marks = cst.cs.filter((e) => e.gm && (e.gm[g.id] === 1 || e.gm[g.id] === 0 || e.gm[g.id] === -1)).sort((a, b) => a.abs - b.abs).map((e) => e.gm[g.id]);
+      const cnt = (v) => marks.filter((m) => m === v).length;
+      return {
+        t: g.t,
+        dots: marks.slice(-12).map((m) => ({ cls: m === 1 ? 'g1' : (m === -1 ? 'gm' : 'g0') })),
+        sum: marks.length ? 'ближе ' + cnt(1) + ' · так же ' + cnt(0) + ' · дальше ' + cnt(-1) : 'Отмечайте на каждой сессии: нажмите на запись клиента',
+        delLbl: s.gArm === g.id ? 'Удалить?' : '✕',
+        del: () => { if (s.gArm !== g.id) { set({ gArm: g.id }); return; } set({ gArm: null }); patchClient(sel.id, (c) => ({ goals: (c.goals || []).filter((x) => x.id !== g.id) })); }
+      };
+    });
+
+    // ---------- Шкалы и опросники ----------
+    // client.scales: [{ id, type: 'gad7' | 'phq9' | 'wb', date, score, i9 }]
+    const QZ_OPTS = ['Ни разу', 'Несколько дней', 'Больше половины дней', 'Почти каждый день'];
+    const QZ = {
+      gad7: { name: 'GAD-7 · тревога', short: 'GAD-7', max: 21, items: [
+        'Нервозность, тревога или ощущение «на взводе»',
+        'Не получается остановить или контролировать беспокойство',
+        'Слишком сильное беспокойство по разным поводам',
+        'Трудно расслабиться',
+        'Такое беспокойство, что трудно усидеть на месте',
+        'Легко раздражаетесь или злитесь',
+        'Страх, будто может случиться что-то ужасное'
+      ], levels: [[4, 'минимальная тревога'], [9, 'лёгкая тревога'], [14, 'умеренная тревога'], [21, 'выраженная тревога']] },
+      phq9: { name: 'PHQ-9 · депрессия', short: 'PHQ-9', max: 27, items: [
+        'Мало интереса или удовольствия от обычных занятий',
+        'Подавленность, уныние или безнадёжность',
+        'Трудно заснуть, сон прерывистый — или слишком долгий',
+        'Усталость, мало сил',
+        'Плохой аппетит или переедание',
+        'Плохое мнение о себе: кажется, что вы неудачник или подвели себя или близких',
+        'Трудно сосредоточиться, например на чтении или фильме',
+        'Движения и речь заметно замедлены — или, наоборот, такое беспокойство, что трудно усидеть на месте',
+        'Мысли, что лучше было бы умереть, или мысли причинить себе вред'
+      ], levels: [[4, 'минимальные симптомы'], [9, 'лёгкая депрессия'], [14, 'умеренная депрессия'], [19, 'умеренно тяжёлая депрессия'], [27, 'тяжёлая депрессия']] }
+    };
+    const lvlOf = (type, sc) => { const q = QZ[type]; if (!q) return ''; return (q.levels.filter((l) => sc <= l[0])[0] || q.levels[q.levels.length - 1])[1]; };
+    const scales = sel.scales || [];
+    const todayKey = DAYS[0].key;
+    const wbToday = scales.filter((x) => x.type === 'wb' && x.date === todayKey)[0];
+    const chartOf = (type, max, name) => {
+      const list = scales.filter((x) => x.type === type).sort((a, b) => (a.date < b.date ? -1 : (a.date > b.date ? 1 : String(a.id).localeCompare(String(b.id)))));
+      if (!list.length) return null;
+      const pts = list.slice(-12);
+      const W = 300, H = 70;
+      const xy = pts.map((p, i) => [pts.length === 1 ? W / 2 : Math.round(8 + i * (W - 16) / (pts.length - 1)), Math.round(H - 6 - (p.score / max) * (H - 12))]);
+      const last = list[list.length - 1];
+      const first = list[0];
+      const d = last.score - first.score;
+      const better = type === 'wb' ? d > 0 : d < 0;
+      return {
+        name: name,
+        last: String(last.score),
+        max: '/ ' + max,
+        lvl: type === 'wb' ? 'самочувствие ' + shortDate(last.date) : lvlOf(type, last.score) + ' · ' + shortDate(last.date),
+        trend: list.length > 1 ? (d === 0 ? 'без изменений с ' + shortDate(first.date) : (better ? 'лучше' : 'хуже') + ' на ' + Math.abs(d) + ' с ' + shortDate(first.date)) : 'первое измерение',
+        tcls: list.length > 1 && d !== 0 ? (better ? 'ok' : 'wait') : 'info',
+        pts: xy.map((p) => p.join(',')).join(' '),
+        dots: xy.map((p) => ({ x: p[0], y: p[1] })),
+        warn: type === 'phq9' && last.i9 > 0,
+        items: list.slice().reverse().slice(0, 6).map((x) => ({
+          t: shortDate(x.date) + ' — ' + x.score + (type === 'wb' ? '' : ' (' + lvlOf(type, x.score) + ')'),
+          del: () => patchClient(sel.id, (c) => ({ scales: (c.scales || []).filter((y) => y.id !== x.id) }))
+        }))
+      };
+    };
+    const cCharts = [chartOf('wb', 10, 'Самочувствие 0–10'), chartOf('gad7', 21, 'GAD-7 · тревога'), chartOf('phq9', 27, 'PHQ-9 · депрессия')].filter(Boolean);
+    const qz = s.qz && QZ[s.qz.type] ? s.qz : null;
+    const qzDef = qz ? QZ[qz.type] : null;
+    const qzAns = qz ? qz.ans || [] : [];
+    const qzDone = qzDef ? qzDef.items.every((x, i) => typeof qzAns[i] === 'number') : false;
+    const qzScore = qzDef ? qzDef.items.reduce((a, x, i) => a + (typeof qzAns[i] === 'number' ? qzAns[i] : 0), 0) : 0;
+
+    // ---------- Пакеты клиента ----------
+    const cPkgs = (sel.pkgs || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)).map((p) => {
+      const used = pkgUsed[p.id] || 0;
+      return {
+        t: p.n + ' ' + plural(p.n, ['встреча', 'встречи', 'встреч']) + ' · ' + fmt(num(p.price)) + ' BYN',
+        sub: 'куплен ' + shortDate(p.date) + ' · ' + (used >= p.n ? 'использован полностью' : 'осталось ' + (p.n - used) + ' из ' + p.n),
+        cls: used >= p.n ? 'info' : 'ok',
+        delLbl: s.pkArm === p.id ? 'Удалить?' : '✕',
+        del: () => {
+          if (s.pkArm !== p.id) { set({ pkArm: p.id }); return; }
+          set({ pkArm: null, clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { pkgs: (c.pkgs || []).filter((x) => x.id !== p.id) }) : c)), sessions: sessions.map((x) => (x.pkg === p.id ? Object.assign({}, x, { pkg: undefined, paid: false }) : x)) });
+        }
+      };
+    });
+    const pkgLeftOf = (cid) => (cmap[cid] ? (cmap[cid].pkgs || []).reduce((a, p) => a + Math.max(0, p.n - (pkgUsed[p.id] || 0)), 0) : 0);
+    const cHwPrev = prevNoteOf(sel.id, 1e12);
+
+    // ---------- Долги ----------
+    const debtList = clients.map((c) => ({ c: c, st: cstats(c) })).filter((x) => x.st.debt > 0).sort((a, b) => b.st.debt - a.st.debt);
+    const debtTotal = debtList.reduce((a, x) => a + x.st.debt, 0);
+
+    // ---------- Супервизия и личная терапия ----------
+    const SUPT = [{ key: 'sup', name: 'Супервизия' }, { key: 'ther', name: 'Личная терапия' }, { key: 'int', name: 'Интервизия' }, { key: 'edu', name: 'Обучение' }];
+    const supName = {};
+    SUPT.forEach((t) => { supName[t.key] = t.name; });
+    const sup = s.sup || [];
+    const supYear = String(T0.getFullYear());
+    const supY = sup.filter((x) => String(x.date).slice(0, 4) === supYear);
+    const supTopics = s.supTopics || [];
+    const supType = s.supType || 'sup';
+    const supDay = s.supDay == null ? 0 : s.supDay;
+    const supExp = s.supExp !== false;
 
     // ---------- Новая запись ----------
     const nc = s.nc === undefined ? null : s.nc;
@@ -2074,7 +2787,7 @@ class Component extends DCLogic {
       const done = enriched.filter((e) => e.status === 'done' && !e.ns && e.date.slice(0, 7) === key);
       return {
         sessions: done.length,
-        income: done.filter((e) => e.paid).reduce((a, e) => a + e.price, 0),
+        income: done.filter((e) => e.paid).reduce((a, e) => a + incOf(e), 0) + pkgIncome((p) => String(p.date).slice(0, 7) === key),
         wait: done.filter((e) => !e.paid).reduce((a, e) => a + e.price, 0)
       };
     };
@@ -2097,6 +2810,27 @@ class Component extends DCLogic {
     const mtab = s.mtab || 'ov';
     const newName = s.newName || '';
     const newAmt = s.newAmt || '';
+
+    // ---------- Отчёт для налоговой ----------
+    const qS = Math.floor(T0.getMonth() / 3) * 3;
+    const ymKey = (y, m) => { const d = new Date(y, m, 1); return d.getFullYear() + '-' + pad(d.getMonth() + 1); };
+    const RPER = [
+      { key: 'q0', name: (qS / 3 + 1) + ' кв. ' + T0.getFullYear(), months: [0, 1, 2].map((i) => ymKey(T0.getFullYear(), qS + i)) },
+      { key: 'q1', name: (((qS / 3 + 3) % 4) + 1) + ' кв. ' + (qS === 0 ? T0.getFullYear() - 1 : T0.getFullYear()), months: [0, 1, 2].map((i) => ymKey(T0.getFullYear(), qS - 3 + i)) },
+      { key: 'y0', name: T0.getFullYear() + ' год', months: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ymKey(T0.getFullYear(), i)) },
+      { key: 'y1', name: (T0.getFullYear() - 1) + ' год', months: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((i) => ymKey(T0.getFullYear() - 1, i)) }
+    ];
+    const rp = RPER.filter((r) => r.key === s.rper)[0] || RPER[0];
+    const rRows = rp.months.filter((k) => k <= curMKey).map((k) => {
+      const ms = monthStats(k);
+      const ex = (exps[k] || []).reduce((a, x) => a + num(x.amount), 0);
+      const bs = base === 'income' ? ms.income : Math.max(0, ms.income - ex);
+      const tx = Math.round(bs * num(rateStr)) / 100;
+      const mo = +k.slice(5, 7) - 1;
+      return { name: MN[mo].charAt(0).toUpperCase() + MN[mo].slice(1) + ' ' + k.slice(0, 4), sessions: ms.sessions, income: ms.income, exp: ex, tax: tx };
+    });
+    const rTot = rRows.reduce((a, r) => ({ sessions: a.sessions + r.sessions, income: a.income + r.income, exp: a.exp + r.exp, tax: a.tax + r.tax }), { sessions: 0, income: 0, exp: 0, tax: 0 });
+    const r2c = (n) => (Math.round(n * 100) / 100).toFixed(2).replace('.', ',');
 
     // ---------- Время ----------
     const tper = s.tper || 'week';
@@ -2182,7 +2916,7 @@ class Component extends DCLogic {
       const list = (byDate[key] || []).filter((e) => !e.ns);
       const n = list.length;
       calCount += n;
-      calIncome += list.filter((e) => e.paid).reduce((a, e) => a + e.price, 0);
+      calIncome += list.filter((e) => e.paid).reduce((a, e) => a + incOf(e), 0) + pkgIncome((p) => p.date === key);
       const off = diffOf(key);
       calCells.push({
         empty: false,
@@ -2337,7 +3071,7 @@ class Component extends DCLogic {
       const dy = ev.clientY - this._sy;
       this._sx = null;
       if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      if (s.themeOpen || s.act || s.bkOpen || s.licOpen || s.hAdd || psyLic.status === 'expired') return;
+      if (s.themeOpen || s.act || s.bkOpen || s.licOpen || s.hAdd || s.qz || s.crOpen || s.pinOpen || psyLic.status === 'expired') return;
       if (homeMode) { const hi = HSCREENS.indexOf(screen); const hj = dx < 0 ? hi + 1 : hi - 1; if (hj >= 0 && hj < HSCREENS.length) go(HSCREENS[hj]); return; }
       if (screen === 'new') { if (dx > 0) leaveNew(); return; }
       if (screen === 'cal') { set({ calM: mShift(calM, dx < 0 ? 1 : -1) }); return; }
@@ -2433,6 +3167,214 @@ class Component extends DCLogic {
         on: !!actS && actS.load === n,
         pick: () => { if (actS) set({ sessions: sessions.map((x) => (x.id === actS.id ? Object.assign({}, x, { load: x.load === n ? undefined : n }) : x)) }); }
       })),
+      // ---------- Запись: ДЗ и план с прошлой встречи, заметка, цели, напоминание, пакет ----------
+      ...(() => {
+        const pv = actS ? prevNoteOf(actS.cid, actS.abs) : null;
+        const can = !!actS && actS.status !== 'later' && !actS.ns;
+        const goals = actS && actS.client ? actS.client.goals || [] : [];
+        const left = actS ? pkgLeftOf(actS.cid) : 0;
+        return {
+          shHasPrev: !!pv,
+          shPrevTitle: pv ? 'С прошлой встречи (' + shortDate(pv.date) + ')' : '',
+          shPrevHw: pv ? String(pv.note.hw || '').trim() : '',
+          shPrevHasHw: !!(pv && String(pv.note.hw || '').trim()),
+          shPrevPlan: pv ? String(pv.note.plan || '').trim() : '',
+          shPrevHasPlan: !!(pv && String(pv.note.plan || '').trim()),
+          shCanNote: can,
+          shNote: can ? NOTE_F.map((f) => ({
+            lbl: f[1],
+            v: actS.note ? String(actS.note[f[0]] || '') : '',
+            ph: { did: 'Какие техники и темы, что происходило', obs: 'Состояние клиента, реакции, инсайты', hw: 'Что клиент делает до следующей встречи', plan: 'С чего начать в следующий раз' }[f[0]],
+            on: (ev) => patchSess(actS.id, (x) => ({ note: Object.assign({}, x.note || {}, { [f[0]]: ev.target.value }) }))
+          })) : [],
+          shHasGoals: can && goals.length > 0,
+          shGoals: can ? goals.map((g) => {
+            const v = actS.gm ? actS.gm[g.id] : undefined;
+            const put = (n) => patchSess(actS.id, (x) => { const gm = Object.assign({}, x.gm || {}); if (gm[g.id] === n) delete gm[g.id]; else gm[g.id] = n; return { gm: gm }; });
+            return { t: g.t, a: v === 1, b: v === 0, c: v === -1, setA: () => put(1), setB: () => put(0), setC: () => put(-1) };
+          }) : [],
+          shCanRemind: !!actS && actS.status === 'later',
+          shRemind: () => {
+            if (!actS) return;
+            const first = String(nameOf(actS)).trim().split(/\s+/)[0];
+            const di = dinfo(actS.day);
+            const when = actS.day === 0 ? 'сегодня' : (actS.day === 1 ? 'завтра' : di.full.toLowerCase() + ', ' + di.dm);
+            const txt = 'Здравствуйте, ' + first + '! Напоминаю о нашей встрече ' + when + ' в ' + actS.t + (modeOf(actS) === 'Онлайн' ? ' (онлайн)' : '') + '. Если планы изменились, напишите, пожалуйста. До встречи!';
+            psyShareText(txt).then((ok) => { if (!ok) flashMsg('Текст напоминания скопирован — вставьте его в мессенджер'); });
+          },
+          // Оплата: можно отметить любую запись, в том числе будущую у постоянного клиента (предоплата).
+          shCanPay: !!actS && !actS.ns,
+          shPrice: actS ? fmt(actS.price) + ' BYN' : '',
+          shPaid: !!actS && !!actS.paid,
+          shUnpaid: !!actS && !actS.paid,
+          shPaidCash: !!actS && !!actS.paid && !actS.pkg,
+          shSetPaid: () => { if (actS && !actS.paid) patchSess(actS.id, () => ({ paid: true, nopkg: true })); },
+          shSetUnpaid: () => { if (actS && actS.paid) patchSess(actS.id, () => ({ paid: false, pkg: undefined, nopkg: true })); },
+          shPays: [{ key: 'cash', name: 'Наличные' }, { key: 'card', name: 'Перевод' }].map((p) => ({
+            name: p.name,
+            on: !!actS && (actS.pay || 'cash') === p.key,
+            pick: () => { if (actS) patchSess(actS.id, () => ({ pay: p.key })); }
+          })),
+          shHasPkg: left > 0 || !!(actS && actS.pkg),
+          shPkg: actS && actS.pkg ? 'Оплачено из пакета встреч' + (left ? ' · осталось ' + left : '') : 'В пакете клиента осталось ' + left + ' ' + plural(left, ['встреча', 'встречи', 'встреч'])
+        };
+      })(),
+
+      // ---------- Карточка клиента: прогресс, пакеты, ДЗ ----------
+      cHasHw: !!(cHwPrev && String(cHwPrev.note.hw || '').trim()),
+      cHw: cHwPrev ? String(cHwPrev.note.hw || '').trim() : '',
+      cHwWhen: cHwPrev ? 'Домашнее задание · ' + shortDate(cHwPrev.date) : '',
+      cGoals: cGoals,
+      cNoGoals: cGoals.length === 0,
+      addGoal: () => {
+        const el = document.getElementById('goalnew');
+        const t = ((el && el.value) || '').trim();
+        if (!t) return;
+        if (el) el.value = '';
+        patchClient(sel.id, (c) => ({ goals: (c.goals || []).concat([{ id: 'g' + Date.now(), t: t }]) }));
+      },
+      wbBtns: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => ({
+        n: String(n),
+        on: !!wbToday && wbToday.score === n,
+        pick: () => patchClient(sel.id, (c) => ({ scales: (c.scales || []).filter((x) => !(x.type === 'wb' && x.date === todayKey)).concat(wbToday && wbToday.score === n ? [] : [{ id: 'w' + Date.now(), type: 'wb', date: todayKey, score: n }]) }))
+      })),
+      cCharts: cCharts,
+      cNoCharts: cCharts.length === 0,
+      openGad: () => set({ qz: { type: 'gad7', cid: sel.id, ans: [] } }),
+      openPhq: () => set({ qz: { type: 'phq9', cid: sel.id, ans: [] } }),
+      qzOpen: !!qz,
+      qzTitle: qzDef ? qzDef.name : '',
+      qzWho: qz && cmap[qz.cid] ? cmap[qz.cid].name : '',
+      qzItems: qzDef ? qzDef.items.map((t, i) => ({
+        n: (i + 1) + '. ' + t,
+        opts: QZ_OPTS.map((o, v) => ({ t: o, on: qzAns[i] === v, pick: () => { const a = qzAns.slice(); a[i] = v; set({ qz: Object.assign({}, qz, { ans: a }) }); } }))
+      })) : [],
+      qzProgress: qzDef ? (qzDone ? 'Сумма: ' + qzScore + ' из ' + qzDef.max + ' — ' + lvlOf(qz.type, qzScore) : 'Отвечено ' + qzDef.items.filter((x, i) => typeof qzAns[i] === 'number').length + ' из ' + qzDef.items.length) : '',
+      qzCannot: !qzDone,
+      qzSave: () => {
+        if (!qz || !qzDone) return;
+        const rec = { id: 'q' + Date.now(), type: qz.type, date: todayKey, score: qzScore };
+        if (qz.type === 'phq9') rec.i9 = qzAns[8] || 0;
+        set({ qz: null, ctab: 'prog', clients: clients.map((c) => (c.id === qz.cid ? Object.assign({}, c, { scales: (c.scales || []).concat([rec]) }) : c)) });
+      },
+      qzClose: () => set({ qz: null }),
+      cPkgs: cPkgs,
+      cHasPkgs: cPkgs.length > 0,
+      pkgForm: !!s.pkgForm,
+      pkgToggle: () => set({ pkgForm: !s.pkgForm, pkgErr: '' }),
+      pkgErr: s.pkgErr || '',
+      pkgHasErr: !!s.pkgErr,
+      pkgSave: () => {
+        const n = Math.round(num((document.getElementById('pkgn') || {}).value));
+        const pr = num((document.getElementById('pkgp') || {}).value);
+        if (!n || n > 100) { set({ pkgErr: 'Сколько встреч в пакете?' }); return; }
+        if (!pr) { set({ pkgErr: 'Впишите, сколько клиент заплатил за пакет' }); return; }
+        set({ pkgForm: false, pkgErr: '', clients: clients.map((c) => (c.id === sel.id ? Object.assign({}, c, { pkgs: (c.pkgs || []).concat([{ id: 'p' + Date.now(), n: n, price: pr, date: todayKey }]) }) : c)) });
+      },
+      toSup: () => {
+        const el = document.getElementById('note');
+        const tx = ((el && el.value) || noteText).trim();
+        if (!tx) { flashMsg('Сначала напишите в поле заметки, что хотите обсудить на супервизии'); return; }
+        if (el) el.value = '';
+        flashMsg('Тема добавлена: «Время» → «Супервизия и личная терапия»', { supTopics: supTopics.concat([{ id: 's' + Date.now(), cid: sel.id, date: todayKey, t: tx }]), noteText: '' });
+      },
+
+      // ---------- Долги ----------
+      hasDebts: debtList.length > 0,
+      debtTotal: fmt(debtTotal) + ' BYN',
+      debtRows: debtList.map((x) => {
+        const ids = {};
+        x.st.done.filter((e) => !e.paid).forEach((e) => { ids[e.id] = true; });
+        const n = Object.keys(ids).length;
+        return {
+          name: x.c.name,
+          amount: fmt(x.st.debt) + ' BYN',
+          sub: n ? n + ' ' + plural(n, ['встреча', 'встречи', 'встреч']) + ' без оплаты' : 'долг с прошлых встреч',
+          canPay: n > 0,
+          open: () => openClient(x.c.id),
+          pay: () => set({ sessions: sessions.map((y) => (ids[y.id] ? Object.assign({}, y, { paid: true }) : y)) })
+        };
+      }),
+
+      // ---------- Супервизия ----------
+      supStats: SUPT.map((t) => {
+        const l = supY.filter((x) => x.type === t.key);
+        const h = l.reduce((a, x) => a + num(x.h), 0);
+        return { name: t.name, h: fmt(Math.round(h * 10) / 10), cost: l.reduce((a, x) => a + num(x.cost), 0) };
+      }).map((x) => ({ name: x.name, h: x.h, sub: x.cost ? fmt(x.cost) + ' BYN' : '' })),
+      supYearLbl: 'Часы за ' + supYear + ' год',
+      supAdd: !!s.supAdd,
+      supToggle: () => set({ supAdd: !s.supAdd, supErr: '' }),
+      supTypes: SUPT.map((t) => ({ name: t.name, on: t.key === supType, pick: () => set({ supType: t.key }) })),
+      supDays: [-6, -5, -4, -3, -2, -1, 0].map((o) => { const d = dinfo(o); return { wd: o === 0 ? 'Сег' : (o === -1 ? 'Вчр' : d.wd), n: d.n, on: o === supDay, pick: () => set({ supDay: o }) }; }),
+      supExpOn: supExp,
+      supExpLbl: supExp ? '✓ Добавить стоимость в траты месяца' : 'Не добавлять в траты (нажмите, чтобы добавить)',
+      supExpToggle: () => set({ supExp: !supExp }),
+      supHasErr: !!s.supErr,
+      supErr: s.supErr || '',
+      supSave: () => {
+        const h = num((document.getElementById('suph') || {}).value);
+        const cost = num((document.getElementById('supc') || {}).value);
+        const t = String((document.getElementById('supt') || {}).value || '').trim();
+        if (!h) { set({ supErr: 'Сколько часов длилась встреча?' }); return; }
+        const date = keyOf(dAt(supDay));
+        const patch = { supAdd: false, supErr: '', sup: sup.concat([{ id: 'v' + Date.now(), type: supType, date: date, h: h, cost: cost, t: t }]) };
+        if (cost && supExp) {
+          const all = Object.assign({}, exps);
+          all[date.slice(0, 7)] = (all[date.slice(0, 7)] || []).concat([{ name: supName[supType] + (t ? ': ' + t : ''), amount: String(cost) }]);
+          patch.exp = all;
+        }
+        set(patch);
+      },
+      supList: sup.slice().sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 6).map((x) => ({
+        t: (supName[x.type] || 'Встреча') + ' · ' + fmt(num(x.h)) + ' ч' + (num(x.cost) ? ' · ' + fmt(num(x.cost)) + ' BYN' : ''),
+        sub: shortDate(x.date) + (x.t ? ' · ' + x.t : ''),
+        del: () => set({ sup: sup.filter((y) => y.id !== x.id) })
+      })),
+      supNoList: sup.length === 0,
+      supTopicRows: supTopics.map((x) => ({
+        who: cmap[x.cid] ? cmap[x.cid].name : 'Без клиента',
+        t: x.t,
+        done: () => set({ supTopics: supTopics.filter((y) => y.id !== x.id) })
+      })),
+      supHasTopics: supTopics.length > 0,
+
+      // ---------- Кризисная памятка ----------
+      crOpen: !!s.crOpen,
+      openCrisis: () => set({ crOpen: true, themeOpen: false, qz: null }),
+      crClose: () => set({ crOpen: false }),
+      crOwn: s.crisisOwn || '',
+      onCrOwn: (ev) => set({ crisisOwn: ev.target.value }),
+
+      // ---------- Пароль на вход ----------
+      pinOpen: !!s.pinOpen,
+      pinIsSet: !!psyPinGet(),
+      pinNotSet: !psyPinGet(),
+      pinStatus: psyPinGet() ? 'Пароль включён: PsyNote спросит его при запуске и через минуту после сворачивания.' : 'Пароль выключен. Придумайте код из 4–8 цифр — его будут спрашивать при входе.',
+      openPin: () => set({ pinOpen: true, themeOpen: false, pinMsg: '', pinErr: false }),
+      pinClose: () => set({ pinOpen: false, pinMsg: '' }),
+      pinSave: () => this.pinSave(),
+      pinOff: () => this.pinOff(),
+      pinHasMsg: !!s.pinMsg,
+      pinMsg: s.pinMsg || '',
+      pinMsgColor: s.pinErr ? '#F26B6B' : 'var(--mt)',
+      pinBusy: !!s.pinBusy,
+
+      // ---------- Отчёт ----------
+      rPers: RPER.map((r) => ({ name: r.name, on: r.key === rp.key, pick: () => set({ rper: r.key }) })),
+      rRows: rRows.map((r) => ({ name: r.name, sub: r.sessions + ' ' + plural(r.sessions, ['сессия', 'сессии', 'сессий']), income: fmt(r.income) + ' BYN' })),
+      rIncome: fmt(rTot.income) + ' BYN',
+      rExp: fmt(rTot.exp) + ' BYN',
+      rTax: fmt(Math.round(rTot.tax * 100) / 100) + ' BYN',
+      rSessions: rTot.sessions + ' ' + plural(rTot.sessions, ['сессия', 'сессии', 'сессий']),
+      rSave: () => {
+        const head = 'PsyNote — отчёт о доходах: ' + rp.name + '\nСтавка налога: ' + rateStr + '%, база: ' + (base === 'income' ? 'доход' : 'доход минус траты') + '\n\n';
+        const lines = ['Месяц;Сессий;Доход, BYN;Траты, BYN;Налог, BYN'].concat(rRows.map((r) => [r.name, r.sessions, r2c(r.income), r2c(r.exp), r2c(r.tax)].join(';')));
+        lines.push(['Итого', rTot.sessions, r2c(rTot.income), r2c(rTot.exp), r2c(rTot.tax)].join(';'));
+        const name = 'psynote-otchet-' + rp.key.replace('q0', 'kvartal').replace('q1', 'pr-kvartal').replace('y0', 'god').replace('y1', 'pr-god') + '-' + todayKey + '.csv';
+        psySaveFile(name, '﻿' + head + lines.join('\n') + '\n', 'text/csv').then(() => flashMsg('Отчёт сохранён: ' + name, { screen: 'money' })).catch((e) => { if (!/cancel/i.test(String((e && e.message) || e))) flashMsg('Не получилось сохранить отчёт', { screen: 'money' }); });
+      },
+
       slide: s.dir === 'sl' ? 'slide-l' : (s.dir === 'sr' ? 'slide-r' : ''),
       pNet: pc(netN),
       pExp: pc(expN),
@@ -2678,7 +3620,8 @@ class Component extends DCLogic {
         });
         return groups;
       })(),
-      cTabs: [{ key: 'hist', name: 'История' }, { key: 'tech', name: 'Техники' + (cTechList.length ? ' · ' + cTechList.length : '') }, { key: 'notes', name: 'Заметки · ' + sel.notes.length }].map((x) => ({
+      tabProg: ctab === 'prog',
+      cTabs: [{ key: 'hist', name: 'История' }, { key: 'prog', name: 'Прогресс' }, { key: 'tech', name: 'Техники' + (cTechList.length ? ' · ' + cTechList.length : '') }, { key: 'notes', name: 'Заметки · ' + sel.notes.length }].map((x) => ({
         name: x.name,
         on: x.key === ctab,
         pick: () => set({ ctab: x.key })
@@ -2962,7 +3905,9 @@ class Component extends DCLogic {
   ['click','change','pointerdown','pointermove','pointerup','pointercancel'].forEach((t)=>root.addEventListener(t,dispatch));
   // Enter в однострочном поле — просто закрыть клавиатуру (значение сохранится через change)
   root.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&e.target&&e.target.tagName==='INPUT'){e.preventDefault();e.target.blur();}});
-  psyRestoreFromPrefs().catch(()=>{}).then(()=>psyLicInit()).catch(()=>{}).then(()=>{
+  psyLockShow();
+  psyLockWatch();
+  psyRestoreFromPrefs().catch(()=>{}).then(()=>{psyLockShow();return psyLicInit();}).catch(()=>{}).then(()=>{
   comp._render();
   if(comp.componentDidMount)comp.componentDidMount();
   if(psyIsNative){try{psyPlugin('App').getInfo().then((i)=>comp.setState({appVer:i.version})).catch(()=>{});}catch(e){}}

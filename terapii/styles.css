@@ -194,6 +194,11 @@ body:not(.show-detail) .detail-pane { display: none; }
 .limits li + li { margin-top: .35rem; }
 .edited-note { font-size: .85rem; color: var(--muted); background: var(--surface-2); border-radius: 10px; padding: .5rem .8rem; margin-bottom: 1rem; display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
 
+.share-box { background: var(--surface-2); border-radius: 12px; padding: .9rem 1rem; margin-top: 1rem; }
+.share-box h2 { margin-top: 0; }
+.share-box textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--border); background: var(--bg); color: inherit; border-radius: 10px; padding: .65rem .8rem; outline: none; resize: vertical; font: inherit; line-height: 1.5; }
+.share-box textarea:focus { border-color: var(--focus); }
+.share-box .row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .6rem; }
 .notes textarea, .form textarea, .form input, .form select {
   width: 100%; border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: .65rem .8rem; outline: none; resize: vertical;
 }

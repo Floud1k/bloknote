@@ -18,6 +18,7 @@ const ICON = {
   edit: '<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>',
   filter: '<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
   plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  send: '<svg viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></svg>',
   search: '<svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
 };
 
@@ -192,7 +193,7 @@ function renderMe() {
         : `<div class="setting"><span>Все данные хранятся только на этом устройстве. Сохраните копию, чтобы перенести их или не потерять.</span></div>
       <div class="setting"><button class="btn" data-act="export">Сохранить копию</button><label class="btn">Восстановить из файла<input type="file" accept=".json,application/json" data-act="import" hidden></label></div>`}
     </div>
-    <p class="about">${EMBED ? '«Терапии»' : '«Под рукой»'} — справочник техник для практикующих психологов: ${TECHNIQUES.length} ${plural(TECHNIQUES.length, 'техника', 'техники', 'техник')} в базе, работает без интернета.
+    <p class="about">${EMBED ? '«Техники»' : '«Под рукой»'} — справочник техник для практикующих психологов: ${TECHNIQUES.length} ${plural(TECHNIQUES.length, 'техника', 'техники', 'техник')} в базе, работает без интернета.
     Карточки — опора для специалиста и не заменяют профессиональную подготовку, супервизию и оценку рисков.</p>`;
 }
 
@@ -253,6 +254,20 @@ function similarTo(t) {
     .filter((x) => x.s >= 3).sort((a, b) => b.s - a.s).slice(0, 4);
 }
 
+// Текст упражнения для клиента: без ограничений и вопросов для психолога.
+function clientText(t) {
+  const out = [t.title, '', 'Зачем: ' + t.goal];
+  if (t.materials?.length) out.push('Понадобится: ' + t.materials.join(', '));
+  if (t.steps?.length) out.push('', 'Как выполнять:', ...t.steps.map((s, i) => `${i + 1}. ${s}`));
+  return out.join('\n');
+}
+
+async function shareText(text) {
+  if (EMBED) { try { if (await window.parent.psyShareText(text)) return; } catch {} }
+  try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); toast('Текст скопирован — вставьте его в мессенджер'); } catch { toast('Не получилось — скопируйте текст вручную'); }
+}
+
 function renderTechnique(t) {
   const fav = store.isFav(t.id);
   const done = state.doneSteps.get(t.id) || new Set();
@@ -270,9 +285,15 @@ function renderTechnique(t) {
       <div class="card-actions">
         ${state.pick ? `<button class="btn primary" data-act="pick" data-id="${esc(t.id)}">${ICON.plus}Добавить в сессию</button>` : ''}
         <button class="btn" data-act="fav" data-id="${esc(t.id)}" aria-pressed="${fav}">${ICON.star}${fav ? 'В избранном' : 'В избранное'}</button>
+        <button class="btn" data-act="share-open" data-id="${esc(t.id)}">${ICON.send}Отправить клиенту</button>
         <a class="btn" href="#/edit/${esc(t.id)}">${ICON.edit}Редактировать</a>
         ${t.custom ? `<button class="btn ghost danger" data-act="delete" data-id="${esc(t.id)}">Удалить</button>` : ''}
       </div>
+      ${state.shareId === t.id ? `<section class="share-box"><h2>Инструкция для клиента</h2>
+        <p class="steps-hint" style="margin-top:0">Шаги написаны для психолога — перед отправкой поправьте текст под клиента.</p>
+        <textarea id="share-text" rows="10">${esc(clientText(t))}</textarea>
+        <div class="row"><button class="btn primary" data-act="share-send">${ICON.send}Отправить</button><button class="btn" data-act="share-copy">Скопировать</button><button class="btn ghost" data-act="share-close">Закрыть</button></div>
+      </section>` : ''}
 
       <section><h2>Цель</h2><p class="goal">${esc(t.goal)}</p></section>
       <section><h2>Материалы</h2>${t.materials?.length ? list(t.materials) : '<p style="margin:0">Не требуются</p>'}</section>
@@ -496,6 +517,21 @@ document.addEventListener('click', (e) => {
       if (t) { try { window.parent.psyTerPicked({ id: t.id, title: t.title }); } catch {} }
       break;
     }
+    case 'share-open':
+      state.shareId = id;
+      route();
+      setTimeout(() => { const b = $('.share-box'); if (b) b.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 30);
+      break;
+    case 'share-close':
+      state.shareId = null;
+      route();
+      break;
+    case 'share-send':
+      shareText($('#share-text').value);
+      break;
+    case 'share-copy':
+      navigator.clipboard.writeText($('#share-text').value).then(() => toast('Текст скопирован'), () => toast('Выделите текст и скопируйте вручную'));
+      break;
     case 'pick-cancel':
       setPick(null);
       closeToHost();
@@ -548,11 +584,11 @@ function applySettings() {
 // Блокнот открывает эту страницу во встроенном окне (iframe) из меню ⚙ → «Терапии».
 function setupEmbed() {
   document.documentElement.dataset.embed = '1';
-  document.title = 'Терапии';
+  document.title = 'Техники';
   const fonts = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '../fonts/fonts.css' });
   document.head.append(fonts);
   const brand = $('.brand');
-  brand.outerHTML = `<button class="brand host-back" data-act="host-close" aria-label="Вернуться в PsyNote">${ICON.back}<span>Терапии</span></button>`;
+  brand.outerHTML = `<button class="brand host-back" data-act="host-close" aria-label="Вернуться в PsyNote">${ICON.back}<span>Техники</span></button>`;
   // Кнопка «Назад» Android: блокнот спрашивает, обработали ли мы её сами.
   window.podrukoyBack = () => {
     if (document.body.classList.contains('show-detail')) {
